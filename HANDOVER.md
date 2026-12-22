@@ -681,8 +681,8 @@ branch. Full report: `docs/SOURCE_ONLY_MIGRATION_REPORT.md`.
   verifies hashes, applies `vendor/patches/ns-3.44-hospital.patch` (reproduces the vendored `ap-wifi-mac.cc` and
   `mpdu-aggregator.cc` byte-for-byte) and builds the optimized modules; then run `build_ns3.sh`.
 - **Reproduction:** `scripts/reproduce_all_results.py` (dry-run default; writes only to `reproduction-outputs/`),
-  `scripts/generate_all_graphs.py`, `scripts/verify_environment.py`, `scripts/setup_linux.sh`,
-  `scripts/setup_windows.ps1`. Guides: `docs/COMPLETE_*_GUIDE.docx`, `docs/LINUX_MIGRATION_AND_EXECUTION_GUIDE.docx`,
+  `scripts/generate_all_graphs.py`, `scripts/verify_environment.py`, `scripts/setup_linux.sh`
+  (Arch Linux). Guides: `docs/COMPLETE_*_GUIDE.docx`, `docs/LINUX_MIGRATION_AND_EXECUTION_GUIDE.docx`,
   `docs/RESEARCH_RESULTS_INDEX.docx`.
 - **Correction:** `docs/storage-audit/LINUX_MIGRATION.md` says `.venv/` is Windows-specific. It is the original
   Omarchy **Linux** environment (`pyvenv.cfg` home `/home/ideapad/...`); it cannot run on Windows and should be

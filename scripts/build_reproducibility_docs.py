@@ -211,17 +211,12 @@ def setup_guide(out: Path):
         ["C++", "g++ with C++20, CMake, make/ninja", "ns-3 builds"],
         ["tmux", "any", "detached training and long simulations"],
         ["ngspice", "optional", "only to re-run the rectenna circuit sweep"]])
-    d.h("7. Windows setup (Python experiments only)")
-    d.p("Native Windows runs the Python simulator, training and tests. It cannot build or run the ns-3 packet "
-        "simulator (verified during the migration: no compiler, no WSL). Use the CachyOS laptop or WSL2 for ns-3.")
-    d.code(f"""git clone --branch {BRANCH} {REPO}
-cd Hospital-RIS
-powershell -ExecutionPolicy Bypass -File scripts\\setup_windows.ps1
-.venv-windows\\Scripts\\python.exe scripts\\verify_environment.py
-.venv-windows\\Scripts\\python.exe scripts\\reproduce_all_results.py --list""")
-    d.p("setup_windows.ps1 creates .venv-windows (never .venv), installs requirements.lock.txt without the Linux-only "
-        "ns3/cppyy packages, then installs the project in editable mode without dependencies.")
-    d.h("8. CachyOS and Arch Linux setup")
+    d.h("7. Platform")
+    d.p("The project is developed and executed on Arch Linux (Omarchy, and CachyOS for the migrated laptop). All "
+        "research results, training runs, ns-3 packet simulations and the recorded test suites (2026-12-20: 218 "
+        "project tests and 113 ns-3 tests passed) were produced on Arch Linux. The code uses Linux-only modules "
+        "(fcntl, resource), tmux and a native g++/CMake ns-3 build, so Arch Linux is the supported platform.")
+    d.h("8. Arch Linux / CachyOS setup")
     d.code(f"""sudo pacman -S --needed git
 git clone --branch {BRANCH} {REPO} ~/Hospital-RIS
 cd ~/Hospital-RIS
@@ -278,9 +273,8 @@ PYTHONPATH="NS-3 Simulation/src:$PWD" .venv/bin/python -m pytest -q "NS-3 Simula
         ["'build ns-3 first' test skips", "hospital-ns3 not built", "setup_ns3_vendor.sh then build_ns3.sh"],
         ["Patched ns-3.44 libraries missing", "vendor not built", "Run setup_ns3_vendor.sh (it builds libraries)"],
         ["upstream file mismatch", "Archive is not ns-3.44", "Supply the original archive with --tarball"],
-        ["fcntl / tmux errors on Windows", "Linux-only modules", "Run on Linux or WSL2"],
         ["Website ports busy", "8501/8502 in use", "Stop the other service; smoke tests refuse to disturb it"],
-        [".venv was created on Windows", "Copied environment", "Move it aside; never reuse across OSes"]])
+        [".venv copied from another machine", "Copied environment", "Move it aside; recreate with setup_linux.sh"]])
     d.save(out / "COMPLETE_PROJECT_SETUP_GUIDE.docx")
 
 
@@ -438,8 +432,8 @@ def linux_guide(out: Path):
             "CachyOS / Arch Linux, AMD Ryzen 7, 16 GB RAM, 120 GB partition, DankMaterialShell")
     d.h("1. Before you start")
     d.bullets([
-        "Do not copy .venv or .project-python from Windows or from another machine; recreate them.",
-        "Clone the source-only repository. Copy research results from the Windows laptop separately (they are not "
+        "Do not copy .venv or .project-python from another machine; recreate them with scripts/setup_linux.sh.",
+        "Clone the source-only repository. Copy research results from the original Arch Linux workstation separately (they are not "
         "in Git); keep them read-only and outside the clone, or under outputs/ in a separate copy.",
         "DankMaterialShell is irrelevant to the workflow; everything runs in a terminal. Disable suspend/sleep "
         "for overnight runs (the trainer needs the OS awake)."])

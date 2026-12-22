@@ -10,7 +10,7 @@ original laptop. Start here:
 
 | Need | Read / run |
 |---|---|
-| Install (Windows, CachyOS/Arch) | `docs/COMPLETE_PROJECT_SETUP_GUIDE.docx`, `scripts/setup_linux.sh`, `scripts/setup_windows.ps1` |
+| Install (Arch Linux / CachyOS) | `docs/COMPLETE_PROJECT_SETUP_GUIDE.docx`, `scripts/setup_linux.sh` |
 | Reproduce results | `docs/COMPLETE_RESULTS_REPRODUCTION_GUIDE.docx`, `scripts/reproduce_all_results.py` |
 | Linux laptop workflow | `docs/LINUX_MIGRATION_AND_EXECUTION_GUIDE.docx` |
 | Where existing results live | `docs/RESEARCH_RESULTS_INDEX.docx` |

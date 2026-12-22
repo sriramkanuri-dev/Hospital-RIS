@@ -17,7 +17,7 @@ and reference checkpoints (every `best.pt`, selected `latest.pt`,
 
 | New or restored path | Purpose |
 |---|---|
-| `docs/COMPLETE_PROJECT_SETUP_GUIDE.docx` | Installation on Windows and CachyOS/Arch, ns-3 build, troubleshooting |
+| `docs/COMPLETE_PROJECT_SETUP_GUIDE.docx` | Installation on Arch Linux / CachyOS, ns-3 build, troubleshooting |
 | `docs/COMPLETE_RESULTS_REPRODUCTION_GUIDE.docx` | Every supported experiment: inputs, seeds, commands, expected results, limits |
 | `docs/LINUX_MIGRATION_AND_EXECUTION_GUIDE.docx` | Ryzen 7 / 16 GB CachyOS workflow, tmux, resume, storage |
 | `docs/RESEARCH_RESULTS_INDEX.docx` | Laptop result folders, generators, seeds, reproducibility status |
@@ -26,7 +26,7 @@ and reference checkpoints (every `best.pt`, selected `latest.pt`,
 | `scripts/reproduce_all_results.py` | Dry-run/smoke/full reproduction into `reproduction-outputs/` |
 | `scripts/generate_all_graphs.py` | Figures from a reproduction run |
 | `scripts/verify_environment.py` | Read-only environment and input check |
-| `scripts/setup_linux.sh`, `scripts/setup_windows.ps1` | Environment setup |
+| `scripts/setup_linux.sh` | Arch Linux environment setup |
 | `scripts/build_reproducibility_docs.py` | Regenerates the four DOCX guides |
 | `NS-3 Simulation/scripts/setup_ns3_vendor.sh` | Fetch, verify, patch and build ns-3.44 |
 | `NS-3 Simulation/vendor/patches/ns-3.44-hospital.patch`, `vendor/ns-3.44.sha256` | Local ns-3 Wi-Fi fixes and upstream hashes |

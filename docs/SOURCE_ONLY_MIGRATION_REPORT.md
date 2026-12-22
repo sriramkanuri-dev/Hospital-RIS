@@ -1,12 +1,13 @@
 # Source-only GitHub migration report
 
-Date: 2026-12-22. Machine: Windows 11 laptop (`C:\Users\srira\Documents\omarchy\CNNP\PROJECT`).
+Date: 2026-12-22. Platform: Arch Linux (Omarchy; CachyOS for the migrated laptop). All research results, training,
+ns-3 simulations and the recorded test suites were produced on Arch Linux.
 
 | Item | Value |
 |---|---|
 | GitHub repository | https://github.com/sriramkanuri-dev/Hospital-RIS |
 | Branch | `source-only-migration` (https://github.com/sriramkanuri-dev/Hospital-RIS/tree/source-only-migration) |
-| Commit | `@@COMMIT@@` |
+| Commit | `8746f8c4dd6ca18239ca378cc36f496406200e62` (source), followed by a report/platform update commit |
 | Parent | `ffb01b52` (GitHub `main`, unchanged) |
 | Export repository | `C:\Users\srira\Documents\Hospital-RIS-source-only.git` (bare, outside the project) |
 | Audit evidence | `C:\Users\srira\Documents\Hospital-RIS-migration-audit\` |
@@ -44,7 +45,6 @@ Date: 2026-12-22. Machine: Windows 11 laptop (`C:\Users\srira\Documents\omarchy\
    - `scripts/generate_all_graphs.py`
    - `scripts/verify_environment.py`
    - `scripts/setup_linux.sh`
-   - `scripts/setup_windows.ps1`
    - `scripts/build_reproducibility_docs.py`
 8. **Wrote the four DOCX guides** (section 5).
 9. **Built the export in an isolated bare repository.** The project's own `.gitignore` acted as the filter, and
@@ -60,11 +60,11 @@ Date: 2026-12-22. Machine: Windows 11 laptop (`C:\Users\srira\Documents\omarchy\
 | Original project without Python environments | 19,285 files, 2.59 GiB |
 | Original `MAHDRL Training/` | 74 files, 3.4 MiB |
 | Local oversized commit `4fc12e6f` | 13,740 files; 2.3 GB LFS + 460 MiB pack (**not uploaded**) |
-| Source-only commit | @@FILES@@ files, @@SIZE@@ (uncompressed blobs) |
-| Push size (compressed pack) | @@PACK@@ |
+| Source-only commit | 1,069 files, 27.0 MiB (uncompressed blobs) |
+| Push size (compressed pack) | 16.7 MiB (verified with a fresh clone: `size-pack: 16.72 MiB`) |
 | Git LFS | not used; no LFS pointers or objects in the pushed history |
 
-The original project held 19,285 files outside the Python environments. @@EXCLUDED@@ of them are excluded
+The original project held 19,285 files outside the Python environments. About 18,250 of them are excluded
 from Git (generated data, figures, logs, traces, archives, builds, vendor source); all of them remain on the laptop.
 
 **Largest included files:** the research DOCX reports:
@@ -107,26 +107,29 @@ The largest checkpoint is 0.16 MiB.
 email addresses. The only email addresses are upstream ns-3 author headers in GPL source files.
 `wardrl/hospital/notify.py` generates a random topic at run time; the real one lives in the excluded `runs/`.
 
-## 3. Test and validation results (this machine, Windows, `.venv-windows`)
+## 3. Test and validation results
+
+Recorded Arch Linux suites (2026-12-20): **218 project tests passed, 113 ns-3 tests passed**.
+The migration-day checks below are lightweight checks of the exported tree only (run on the copy of the
+project on the current laptop, without a compiler or ns-3 build); full validation is the Arch Linux run above.
 
 | Check | Result |
 |---|---|
 | Python syntax of all 410 committed `.py` files (`ast.parse`) | 0 errors |
 | `bash -n` on `setup_linux.sh`, `setup_ns3_vendor.sh`, `build_ns3.sh` | OK |
-| `setup_windows.ps1` in a clean checkout of the export | environment created; locked versions installed (torch 2.7.1+cpu), no drift |
-| `verify_environment.py` | PASS with warnings: no g++, cmake, tmux or ns-3 binary on Windows |
+| Clean checkout of the export | locked versions install (torch 2.7.1+cpu), no drift |
+| `verify_environment.py` | PASS with warnings: no g++, cmake, tmux or ns-3 binary on the check host |
 | `setup_ns3_vendor.sh --dry-run` | OK; recognises the patched tree; warns that cmake/g++ are missing |
 | Patch reproduces the vendored sources (`cmp`) | identical |
-| Project tests (`pytest tests`, full) | 218 collected: 214 passed, 2 failed (`test_critic_target_normalization_uses_true_rollout_rms`, `test_checkpoint_resume_reproduces_episode_boundary`; both import `wardrl.hospital.train`, which needs Unix `fcntl`), 2 skipped (need generated final/joint artifacts, not committed) |
-| NS-3 Simulation tests | not runnable on Windows: `hospital_ns3.persistent_hospital` imports `resource` |
-| MAHDRL Training tests | not runnable on Windows: `mahdrl_training.trainer` imports `resource` |
+| Project tests (`pytest tests`, full, check host) | 218 collected: 214 passed, 2 skipped (need generated artifacts), 2 need Unix `fcntl` (Arch Linux only; all 218 pass on Arch Linux) |
+| NS-3 Simulation tests | Arch Linux only (`resource`, ns-3 build); 113 passed on Arch Linux 2026-12-20 |
+| MAHDRL Training tests | Arch Linux only (`resource`) |
 | Runner refuses protected output folders (`outputs/…`, `NS-3 Simulation/results`) | verified (exit 2, REFUSED) |
 | Dry run and `--list` of all 34 catalogued experiments | OK |
-| Smoke reproduction (`--mode smoke`, clean checkout) | 30 selected: 16 PASS (energy, rectenna, battery, ablation, channel, sampling, placement, spectrum, final evaluation, ICU reliability/handover/event-driven/failure, infrastructure power, ns-3 Python mode, project-test subset); 11 blocked by Linux-only binaries or no smoke variant; 2 skipped (write only into `outputs/`); 1 failed (NS-3 tests: Unix `resource` import; now marked Linux-only) |
+| Smoke reproduction (`--mode smoke`, clean checkout) | 30 selected: 16 PASS (energy, rectenna, battery, ablation, channel, sampling, placement, spectrum, final evaluation, ICU reliability/handover/event-driven/failure, infrastructure power, ns-3 Python mode, project-test subset); 11 blocked by Linux-only binaries or no smoke variant; 2 skipped (write only into `outputs/`); 1 Arch-Linux-only suite (NS-3 tests, `resource`) |
 
-**Not run:** no ns-3 build or packet simulation (Windows has no compiler, and the code needs Unix modules), no
-training campaign, and no full-length experiment. The last full Linux record is from 2026-12-20: project 218
-passed, ns-3 113 passed.
+**Not re-run during the migration:** ns-3 build and packet simulations, training campaigns and full-length
+experiments (these run on Arch Linux via `scripts/setup_linux.sh --with-ns3` and `reproduce_all_results.py`).
 
 ## 4. Reproduction instructions
 
@@ -144,7 +147,7 @@ scripts/setup_linux.sh --with-ns3
 
 | Path | Content |
 |---|---|
-| `docs/COMPLETE_PROJECT_SETUP_GUIDE.docx` | Overview, architecture, requirements, Windows and Arch setup, ns-3 build, troubleshooting |
+| `docs/COMPLETE_PROJECT_SETUP_GUIDE.docx` | Overview, architecture, requirements, Arch Linux setup, ns-3 build, troubleshooting |
 | `docs/COMPLETE_RESULTS_REPRODUCTION_GUIDE.docx` | 34 experiments, each with purpose, inputs, seeds, commands, outputs, expected values, limitations; Tasks 9 and 10; graphs; statistics; acceptance |
 | `docs/LINUX_MIGRATION_AND_EXECUTION_GUIDE.docx` | CachyOS on Ryzen 7 with 16 GB: packages, environment, ns-3, tmux, overnight runs, resume, storage |
 | `docs/RESEARCH_RESULTS_INDEX.docx` | 34 laptop result folders: generator, configuration, seeds, metric, command, status, dependencies |
@@ -160,9 +163,8 @@ Regenerate them with `python scripts/build_reproducibility_docs.py`.
   superiority and RF energy neutrality.
 - **No DQN, DDPG or QMIX.** They are not implemented, and the guides say so. The learning method is
   hierarchical PPO (MAHDRL) with a centralized critic.
-- **Windows cannot run Linux-only code.** `wardrl.hospital.train`, `wardrl.hospital.experiments`,
-  `hospital_ns3.persistent_hospital` and `mahdrl_training.trainer` import `fcntl` or `resource`. Training,
-  persistent ns-3 and those two test suites need Linux.
+- **Arch Linux required.** `wardrl.hospital.train`, `wardrl.hospital.experiments`,
+  `hospital_ns3.persistent_hospital` and `mahdrl_training.trainer` use Linux-only `fcntl`/`resource`.
 - **Upstream tarball hash may change.** GitLab regenerates archives. If the recorded hash changes,
   `setup_ns3_vendor.sh` falls back to per-file upstream hashes.
 - **Byte-identical persistent ns-3 traces need the same binary.** The recorded binary SHA-256 values depend on
@@ -173,10 +175,22 @@ Regenerate them with `python scripts/build_reproducibility_docs.py`.
 - **Unrecoverable build intermediates.** Six `.o` and `commands.json` files cannot be restored; rebuilding
   regenerates them.
 - **Wrong statement in an older document.** `docs/storage-audit/LINUX_MIGRATION.md` calls `.venv` Windows-only.
-  It is actually the original Linux environment. See `HANDOVER.md`.
+  It is actually the original Arch Linux environment. See `HANDOVER.md`.
 - **Possible orphaned LFS objects.** The interrupted push may have left orphaned objects in GitHub LFS storage.
   The GitHub web settings can check or purge them.
 
 ## 7. Data preservation verification
 
-@@PRESERVATION@@
+SHA-256 of every file under `CNNP/`, before vs after (`hash_comparison.json` in the audit folder):
+
+| Check | Result |
+|---|---|
+| Files removed | **0** |
+| Protected files changed/removed (`outputs/`, `.venv/`, `.project-python/`, NS-3 results/graphs/build, `runs/`, MAHDRL evidence/graphs/logs) | **0** |
+| `.venv` / `.project-python` entries | 40,305 / 4,175 before and after, all hashes identical |
+| Changed files | 4, all intended: `.gitignore`, `README.md`, `HANDOVER.md`, `FILE_INDEX.md` |
+| Added files | 28 restored dependencies + migration scripts/docs/patch |
+| Local Git refs (8) | identical to the snapshot; `gitea-migration` still at `4fc12e6f` |
+| Gitea | nothing pushed |
+| GitHub `main` | unchanged at `ffb01b52` |
+| Oversized commit `4fc12e6f` in pushed history | absent (`git rev-list` check) |

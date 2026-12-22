@@ -48,7 +48,7 @@ EXPERIMENTS: list[dict] = [
          outputs=["junit.xml", "stdout.log"], runtime="full ~5-15 min; smoke <1 min (estimates)",
          evidence="outputs/final-research/sequential-completion-20261220T145802Z/final/",
          status="verified", expected="218 passed on Linux (2026-12-20 record)",
-         limitations="Windows: wardrl.hospital.train imports fcntl (Linux-only), so the 2 trainer tests fail; "
+         limitations="Arch Linux: trainer tests need Unix fcntl; "
                      "tests needing tmux, ngspice or the ns-3 wheel skip."),
     dict(id="tests-ns3", group="tests", title="NS-3 Simulation integration test suite",
          purpose="Verify Python/ns-3 controller parity, association recovery, Task 9/10 options.",
