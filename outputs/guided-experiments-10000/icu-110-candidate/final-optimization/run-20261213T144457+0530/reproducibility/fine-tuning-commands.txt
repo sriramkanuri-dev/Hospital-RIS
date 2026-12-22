@@ -1,0 +1,38 @@
+# MANUAL ONLY — not executed in this correction campaign.
+# This warm-start creates a new 1,000-update candidate from frozen best.pt,
+# resets Adam state, preserves the old checkpoint, and uses the selected 110-bed config.
+# Run only after explicit authorization and after reviewing FINAL_ACCEPTANCE_REPORT.md.
+cd ~/Documents/CNNP/PROJECT
+OUT=outputs/guided-experiments-10000/icu-110-candidate/final-optimization/candidates/ns3-domain-adapted-seed42001
+scripts/start-training.sh \
+  --warm-start-checkpoint outputs/guided-experiments-10000/icu-110-candidate/best.pt \
+  --config configs/hospital_v2_selected.json \
+  --directory "$OUT" --updates 1000 --seed 42001 --profile balanced \
+  --wards 11 --beds 10 --experiment curriculum --joint-control --adaptive-workload \
+  --reuse-channels 3 --min-patient-rate 4200 \
+  --learning-rate 1e-5 --entropy-coef .01 --reward-norm --max-grad-norm .5
+
+# Monitor the detached tmux job and its fresh candidate metrics.
+tmux attach -t hospital-training
+# From another terminal:
+tail -f "$OUT/metrics.jsonl"
+
+# Graceful stop: trainer checkpoints at an update boundary on SIGINT.
+tmux send-keys -t hospital-training C-c
+
+# Resume an interrupted candidate with its original configuration (same final update target).
+scripts/resume-training.sh \
+  --config configs/hospital_v2_selected.json --directory "$OUT" \
+  --updates 1000 --seed 42001 --profile balanced --wards 11 --beds 10 \
+  --experiment curriculum --joint-control --adaptive-workload \
+  --reuse-channels 3 --min-patient-rate 4200 \
+  --learning-rate 1e-5 --entropy-coef .01 --reward-norm --max-grad-norm .5
+
+# Evaluate the resulting best checkpoint only after training completes.
+PYTHONPATH="NS-3 Simulation/src" .venv/bin/python -m hospital_ns3.persistent_hospital \
+  --config configs/hospital_v2_selected.json \
+  --output "$OUT/evaluation-seed42001.json" \
+  --binary "NS-3 Simulation/build/hospital-ns3" --seed 10001 \
+  --duration 120 --interval .05 --control-interval .5 --channels 3 \
+  --propagation reflected --controller mahdrl --sampling-profile priority-adaptive \
+  --checkpoint "$OUT/best.pt" --tpc on --charger off --event-trace

@@ -1,0 +1,63 @@
+--- /tmp/claude-1000/s/423073581011/ns3_adapter.before.py	2026-12-13 19:45:20.382351976 +0530
++++ "NS-3 Simulation/src/hospital_ns3/ns3_adapter.py"	2026-12-13 19:45:20.392234904 +0530
+@@ -404,6 +404,19 @@
+         raise RuntimeError(f"channel groups lost tick synchronization: {sorted(times)}")
+ 
+ 
++def ns3_attribute_args():
++    """Optional ns-3 global attribute overrides (e.g. RTS/CTS threshold, MAC retry limit).
++
++    Read from ``HOSPITAL_NS3_ATTRIBUTES`` (whitespace-separated ``ns3::Class::Attribute=value``).
++    Empty by default, so the historical MAC configuration is unchanged.
++    """
++    values = os.environ.get("HOSPITAL_NS3_ATTRIBUTES", "").split()
++    for value in values:
++        if not value.startswith("ns3::") or "=" not in value:
++            raise ValueError(f"invalid ns-3 attribute override: {value!r}")
++    return [f"--{value}" for value in values]
++
++
+ def _die_with_parent():
+     """Linux: deliver SIGKILL to an ns-3 child if its controller process dies."""
+     try:
+@@ -427,7 +440,8 @@
+     try:
+         for channel_id, group_sensors, group_aps, command, _ in prepared:
+             parent, child = socket.socketpair()
+-            full = command + [f"--controlFd={child.fileno()}", f"--controlInterval={control_interval}"]
++            full = command + ns3_attribute_args() + [f"--controlFd={child.fileno()}",
++                                                     f"--controlInterval={control_interval}"]
+             process = subprocess.Popen(full, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                        pass_fds=(child.fileno(),), preexec_fn=_die_with_parent, env=env)
+             child.close()
+--- /tmp/claude-1000/s/423073581011/persistent_hospital.before2.py	2026-12-13 19:45:20.383383186 +0530
++++ "NS-3 Simulation/src/hospital_ns3/persistent_hospital.py"	2026-12-13 19:45:20.393674268 +0530
+@@ -580,6 +580,10 @@
+     ap.add_argument('--config', type=Path, default=ROOT / 'config/hospital_v2_selected.json')
+     ap.add_argument('--output', type=Path, required=True)
+     ap.add_argument('--binary', type=Path, default=ROOT / 'build/hospital-ns3')
++    ap.add_argument('--ns3-attribute', action='append', default=[], metavar='ns3::Class::Attr=VALUE',
++                    help='optional ns-3 global attribute override, repeatable (e.g. '
++                         'ns3::WifiRemoteStationManager::RtsCtsThreshold=0, ns3::WifiMac::FrameRetryLimit=10); '
++                         'none by default')
+     ap.add_argument('--seed', type=int, default=9001)
+     ap.add_argument('--duration', type=float, default=60.)
+     ap.add_argument('--interval', type=float, default=.25)
+@@ -635,6 +639,8 @@
+     if not args.binary.is_file():
+         ap.error('Build ns-3 first with scripts/build_ns3.sh')
+     settings = HospitalSettings.load(args.config)
++    if args.ns3_attribute:
++        os.environ['HOSPITAL_NS3_ATTRIBUTES'] = ' '.join(args.ns3_attribute)
+     args.tpc = settings.network.tx_power_control if args.tpc == 'config' else args.tpc == 'on'
+     sim = settings.simulation(args.seed)
+     model = None
+@@ -861,7 +867,7 @@
+         'config': str(args.config.resolve()), 'duration_s': args.duration, 'base_interval_s': args.interval,
+         'control_interval_s': args.control_interval, 'channel_groups': len(payload['per_channel']),
+         'ris_policy': args.ris_policy, 'ris_code': args.ris_code,
+-        'server_arp_prefilled': server_arp_prefilled,
++        'ns3_attributes': list(args.ns3_attribute), 'server_arp_prefilled': server_arp_prefilled,
+         'tpc': args.tpc, 'tpc_rule': args.tpc_rule, 'rssi_floor_dbm': args.rssi_floor_dbm,
+         'rssi_margin_db': args.rssi_margin_db, 'tx_target_sinr_linear': settings.network.tx_target_sinr, 'charger': args.charger,
+         'checkpoint': str(args.checkpoint.resolve()) if args.checkpoint else None,

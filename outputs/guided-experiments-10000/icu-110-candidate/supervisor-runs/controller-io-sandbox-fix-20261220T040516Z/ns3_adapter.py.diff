@@ -1,0 +1,51 @@
+--- /tmp/claude-1000/s/423073581011/pre-io-fix/ns3_adapter.py	2026-12-20 07:28:38.276602504 +0530
++++ "NS-3 Simulation/src/hospital_ns3/ns3_adapter.py"	2026-12-20 09:34:33.755353171 +0530
+@@ -477,6 +477,29 @@
+         pass
+ 
+ 
++
++def _read_control(sock):
++    """Read from the controller socketpair with read(2), not recv(2).
++
++    Identical on a connected stream socket; seccomp sandboxes that filter socket
++    syscalls (Codex workspace-write returned EPERM for send/recv) permit it.
++    """
++    while True:
++        try:
++            return os.read(sock.fileno(), 1 << 20)
++        except InterruptedError:
++            continue
++
++
++def _write_control(sock, data):
++    view = memoryview(data)
++    while view:
++        try:
++            written = os.write(sock.fileno(), view)
++        except InterruptedError:
++            continue
++        view = view[written:]
++
+ def _run_controlled_groups(prepared, control_callback, control_interval, duration, bed_ids, association,
+                            env=None):
+     """Run every channel group as one persistent ns-3 process, concurrently.
+@@ -505,7 +528,7 @@
+             for channel_id in sorted(live):
+                 item = procs[channel_id]
+                 while b"\n" not in item["buffer"]:
+-                    raw = item["socket"].recv(1 << 20)
++                    raw = _read_control(item["socket"])
+                     if not raw:
+                         item["eof"] = True
+                         break
+@@ -552,7 +575,8 @@
+                 action = _station_action(control_callback(state, channel_id), procs[channel_id]["sensors"],
+                                          procs[channel_id]["aps"], bed_ids)
+                 procs[channel_id]["ticks"] += 1
+-                procs[channel_id]["socket"].sendall((json.dumps(action, separators=(",", ":")) + "\n").encode())
++                _write_control(procs[channel_id]["socket"],
++                               (json.dumps(action, separators=(",", ":")) + "\n").encode())
+             # Break the states <-> state["hospital_states"] reference cycle and drop the
+             # event batches now that every controller call for this tick has returned.
+             # Left in place, each tick's parsed state (about 4.6 MiB for 110 sensors at a

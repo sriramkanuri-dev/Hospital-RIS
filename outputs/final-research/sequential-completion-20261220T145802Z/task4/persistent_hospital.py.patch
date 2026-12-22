@@ -1,0 +1,12 @@
+--- NS-3 Simulation/src/hospital_ns3/persistent_hospital.py.before
++++ NS-3 Simulation/src/hospital_ns3/persistent_hospital.py
+@@ -1375,6 +1375,9 @@
+         'mahdrl_service_allocation': args.mahdrl_service_allocation,
+         'mahdrl_ap_activation': args.mahdrl_ap_activation,
+         'ap_activation_safety_overrides': controller.ap_activation_overrides,
++        'orphaned_mpdu_releases': sum(c.get('orphaned_mpdu_releases', 0) for c in payload['per_channel']),
++        'pending_ba_unblocks': sum(c.get('pending_ba_unblocks', 0) for c in payload['per_channel']),
++        'missing_ba_delba_responses': sum(c.get('missing_ba_delba_responses', 0) for c in payload['per_channel']),
+         'watchdog_reassociations': controller.watchdog_actions,
+         'association_consistency_repairs': controller.association_repairs,
+         'controller_ticks_per_group': [c['controller_ticks'] for c in payload['per_channel']],

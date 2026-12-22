@@ -1,0 +1,33 @@
+{
+  "campaign": "guided-experiments-10000",
+  "description": "10,000-episode CPU-only continuation of the preserved 500-episode curriculum reference, with a bounded geometry bias and independent validation.",
+  "episodes": 10000,
+  "profile": "balanced",
+  "seed": 20261212,
+  "experiment": "curriculum",
+  "packet_options": 0,
+  "joint_control": false,
+  "horizon": 32,
+  "learning_rate": 0.0003,
+  "entropy_coef": 0.005,
+  "max_grad_norm": 1.0,
+  "reward_norm": false,
+  "lr_schedule": "constant",
+  "prior_mode": "bias",
+  "prior_bias_nats": 0.1,
+  "validation_seeds": [
+    9401,
+    9402,
+    9403
+  ],
+  "validation_every": 50,
+  "validation_horizon": 32,
+  "checkpoint_every": 1,
+  "retain": 5,
+  "max_rss_gib": 6.0,
+  "notify": true,
+  "deployment": "hospital-100-bed-reference.json",
+  "reference_checkpoint": "outputs/guided-experiments-500/curriculum/best.pt",
+  "reference_checkpoint_sha256": "3460e89ae23b7661fa1b4cc2fc3ca24a2cb66190da0b29c6a5e1ac8b1e82811a",
+  "output_directory": "/home/ideapad/Documents/CNNP/PROJECT/outputs/guided-experiments-10000"
+}

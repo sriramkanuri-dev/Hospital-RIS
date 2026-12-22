@@ -1,0 +1,172 @@
+--- NS-3 Simulation/src/cpp/hospital-ns3.cc.before
++++ NS-3 Simulation/src/cpp/hospital-ns3.cc
+@@ -95,7 +95,7 @@
+ 
+ struct Receiver;
+ struct ControlTick;
+-struct PendingSample { uint32_t sequence; double generation; Ptr<Packet> packet; };
++struct PendingSample { uint32_t sequence; double generation; Ptr<Packet> packet; bool submitted{false}; };
+ struct Stream
+ {
+     uint32_t sent{0}, received{0};
+@@ -129,6 +129,9 @@
+     // ns-3 MAC queue occupancy alone is not equivalent: after final MAC failure
+     // the MPDU disappears while the Python packet remains pending for retry.
+     std::deque<PendingSample> applicationPending;
++    bool serviceEnabled{false};
++    double serviceBps{0.}, serviceCreditBits{0.};
++    uint32_t serviceQueueLimit{8}, serviceQueueDropped{0};
+     bool adaptiveBackpressure{false};
+     uint32_t testDropRemaining{0};
+     double lastApplicationSend{-std::numeric_limits<double>::infinity()};
+@@ -318,7 +321,12 @@
+     }
+ }
+ void SensorMacFailed(Stream* stream, Mac48Address) { ++stream->macFailed; }
+-void SensorMacFinalFailed(Stream* stream, Mac48Address) { ++stream->macFinalFailed; }
++void SensorMacFinalFailed(Stream* stream, Mac48Address)
++{
++    ++stream->macFinalFailed;
++    if (stream->serviceEnabled)
++        for (auto& pending : stream->applicationPending) pending.submitted = false;
++}
+ // Managed-network option: the central server's neighbour entry is administratively
+ // provisioned. ns-3 clears ARP cache entries on link events after start-up, so the
+ // entry is restored whenever it is missing or no longer resolved, instead of only
+@@ -465,6 +473,48 @@
+     return true;
+ }
+ 
++// Optional application service model. Unlike admission caps, fractional credit
++// is carried between 50 ms service decisions and an unserved sample stays queued.
++// Wi-Fi contention, retransmissions and delivery feedback remain ns-3 events.
++void ServicePending(Stream* stream)
++{
++    const double now = Simulator::Now().GetSeconds();
++    const double quantum = stream->samplingQuantum > 0. ? stream->samplingQuantum : .05;
++    const double bits = stream->control->bytes * 8.;
++    stream->serviceCreditBits = std::min(bits - 1., stream->serviceCreditBits)
++                               + stream->serviceBps * quantum;
++    if (stream->enabled && stream->serviceBps > 0. && stream->serviceCreditBits >= bits &&
++        !stream->applicationPending.empty() && (!stream->queue || stream->queue->GetNPackets() == 0))
++    {
++        ProvisionServerArp(stream);
++        if (stream->sender->Send(stream->applicationPending.front().packet->Copy()) >= 0)
++        {
++            stream->applicationPending.front().submitted = true;
++            stream->serviceCreditBits -= bits;
++            ++stream->applicationSubmitted;
++            stream->lastApplicationSend = now;
++        }
++    }
++    if (now + quantum < stream->generationStop)
++        Simulator::Schedule(Seconds(quantum), &ServicePending, stream);
++}
++
++void QueueServiceSample(Stream* stream, const SeqTsHeader& header, Ptr<Packet> packet, double now)
++{
++    // Evict oldest waiting data, not the sample currently at the MAC. Otherwise
++    // a same-time sampling event counts that in-flight sample as dropped even
++    // though its already submitted frame subsequently reaches the server.
++    if (stream->applicationPending.size() >= stream->serviceQueueLimit)
++    {
++        auto waiting = std::find_if(stream->applicationPending.begin(), stream->applicationPending.end(),
++                                   [](const PendingSample& pending) { return !pending.submitted; });
++        if (waiting != stream->applicationPending.end()) stream->applicationPending.erase(waiting);
++        else { ++stream->serviceQueueDropped; return; }
++        ++stream->serviceQueueDropped;
++    }
++    stream->applicationPending.push_back({header.GetSeq(), now, packet->Copy()});
++}
++
+ double ShadowDb(const ControlTick* control, const LinkKey& key)
+ {
+     const auto found=control->linkShadowDb.find(key);
+@@ -712,7 +762,8 @@
+     auto packet = Create<Packet>(bytes);
+     packet->AddHeader(header);
+     ProvisionServerArp(stream);  // ns-3 clears ARP entries at link-up; restore before sending
+-    if (socket->Send(packet) >= 0) ++stream->applicationSubmitted;
++    if (stream->serviceEnabled) QueueServiceSample(stream, header, packet, now);
++    else if (socket->Send(packet) >= 0) ++stream->applicationSubmitted;
+     stream->lastSampleTime=now;
+     const double nextPeriod=now+(adaptiveTrigger?stream->adaptiveCooldown:stream->interval);
+     const double nextAdaptive=stream->adaptiveThreshold>0.
+@@ -748,9 +799,11 @@
+     ProvisionServerArp(stream);  // ns-3 clears ARP entries at link-up; restore before sending
+     auto packet = Create<Packet>(bytes);
+     packet->AddHeader(header);
+-    if (stream->adaptiveThreshold > 0. && stream->samplingQuantum > 0.)
++    if (stream->serviceEnabled)
++        QueueServiceSample(stream, header, packet, now);
++    else if (stream->adaptiveThreshold > 0. && stream->samplingQuantum > 0.)
+         stream->applicationPending.push_back({header.GetSeq(), now, packet->Copy()});
+-    if (socket->Send(packet) >= 0) ++stream->applicationSubmitted;
++    if (!stream->serviceEnabled && socket->Send(packet) >= 0) ++stream->applicationSubmitted;
+     stream->lastSampleTime=now;
+     stream->lastApplicationSend=now;
+ }
+@@ -789,7 +842,7 @@
+     if (applicationQueued)
+     {
+         if ((!stream->queue || stream->queue->GetNPackets()==0) &&
+-            now-stream->lastApplicationSend+1e-9>=quantum)
++            now-stream->lastApplicationSend+1e-9>=quantum && !stream->serviceEnabled)
+             RetryOldestPending(socket,stream,bytes,now);
+         // Retry polling is separate from Python's next_sample_s. Overwriting
+         // the sample timer here would trigger a new sample immediately after
+@@ -917,6 +970,9 @@
+         state
+              <<",\"latest_generation_s\":"<<stream->lastGeneration
+              <<",\"application_pending_packets\":"<<stream->applicationPending.size()
++             <<",\"service_bps\":"<<stream->serviceBps
++             <<",\"service_credit_bits\":"<<stream->serviceCreditBits
++             <<",\"service_queue_dropped\":"<<stream->serviceQueueDropped
+              <<",\"interval_s\":"<<stream->interval
+              <<",\"enabled\":"<<(stream->enabled?1:0)
+              <<",\"tx_power_dbm\":"<<stream->txPowerDbm
+@@ -1011,6 +1067,9 @@
+     ParseWardMap(line,"station_sampling_cooldowns_s",control->stationSamplingCooldowns);
+     std::map<uint32_t,double> stationPacketCaps;
+     ParseWardMap(line,"station_packet_caps",stationPacketCaps);
++    std::map<uint32_t,double> stationServiceBps, stationServiceQueueLimits;
++    ParseWardMap(line,"station_service_bps",stationServiceBps);
++    ParseWardMap(line,"station_service_queue_limits",stationServiceQueueLimits);
+     std::map<uint32_t,double> stationPriorityTids;
+     ParseWardMap(line,"station_priority_tids",stationPriorityTids);
+     ParseWardCodes(line,"ris_codes",control->wardCodes);
+@@ -1220,6 +1279,24 @@
+         stream->adaptiveThreshold=threshold;
+         stream->adaptiveCooldown=cooldown;
+         stream->packetCapPeriod=control->period;
++        if (const auto service = stationServiceBps.find(stream->station); service != stationServiceBps.end())
++        {
++            if (!std::isfinite(service->second) || service->second < 0.)
++            { std::cerr << "Invalid service rate\n"; std::exit(11); }
++            stream->serviceBps = service->second;
++            if (const auto limit = stationServiceQueueLimits.find(stream->station); limit != stationServiceQueueLimits.end())
++            {
++                if (!std::isfinite(limit->second) || limit->second < 1. || limit->second > 1000000. ||
++                    std::floor(limit->second) != limit->second)
++                { std::cerr << "Invalid service queue limit\n"; std::exit(11); }
++                stream->serviceQueueLimit = static_cast<uint32_t>(limit->second);
++            }
++            if (!stream->serviceEnabled)
++            {
++                stream->serviceEnabled = true;
++                Simulator::Schedule(Seconds(.05), &ServicePending, stream);
++            }
++        }
+         const auto packetCap=stationPacketCaps.find(stream->station);
+         if (packetCap!=stationPacketCaps.end() &&
+             (!std::isfinite(packetCap->second) || packetCap->second<0. ||
+@@ -1655,6 +1732,9 @@
+                   << ",\"application_submitted\":" << st->applicationSubmitted
+                   << ",\"packet_cap_drops\":" << st->packetCapDropped
+                   << ",\"packet_cap\":" << st->packetCap
++                  << ",\"service_bps\":" << st->serviceBps
++                  << ",\"service_credit_bits\":" << st->serviceCreditBits
++                  << ",\"service_queue_dropped\":" << st->serviceQueueDropped
+                   << ",\"aoi_integral_s2\":" << AoiIntegralTo(st, stop)
+                   << ",\"peak_age_s\":" << std::max(st->peakAge, stop - st->lastGeneration) << ",\"delay_sum_s\":" << st->delaySum
+                   << ",\"ap_index\":";

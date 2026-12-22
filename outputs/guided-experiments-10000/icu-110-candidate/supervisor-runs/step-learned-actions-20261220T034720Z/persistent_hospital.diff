@@ -1,0 +1,180 @@
+--- /tmp/claude-1000/s/423073581011/persistent_hospital.before-actions.py	2026-12-20 09:03:22.841415518 +0530
++++ "NS-3 Simulation/src/hospital_ns3/persistent_hospital.py"	2026-12-20 09:15:22.025407217 +0530
+@@ -179,6 +179,61 @@
+     return caps
+ 
+ 
++def persistent_rate_allocation_caps(choices, wards, ap_of, *, network, control_interval_s,
++                                    python_step_s, communication_fraction=1.):
++    """Map rate_fraction, patient_weights and max_packets to ns-3 admission caps.
++
++    Uses the Python simulator's own allocator (``HospitalSimulation._allocate``)
++    with the same budgets: each AP's ``ap_rate_bps`` is shared first among its
++    associated patients, then the ward budget ``ward_rate_bps * rate_fraction``.
++    Patient weights (clipped to 0.1-10) are the allocation scores; Python also
++    multiplies them by a policy score from its mathematical channel, which ns-3
++    replaces with real 802.11 contention, so the base score here is uniform.
++    The allocated rate becomes a packet budget per controller interval, rounded
++    up, at least one packet (ns-3 treats 0 as uncapped; the floor prevents
++    starvation). This is application admission shaping, not MAC airtime control.
++    """
++    from wardrl.hospital.sim import HospitalSimulation
++    if not control_interval_s > 0 or not python_step_s > 0:
++        raise ValueError('control_interval_s and python_step_s must be positive')
++    caps = {}
++    for ward in wards:
++        action = choices.get(ward.id)
++        if action is None:
++            continue
++        pids = [int(bed.id) for bed in ward.beds]
++        rate_caps = np.full(len(pids), float(network.max_patient_rate_bps))
++        max_packets = getattr(action, 'max_packets', None)
++        if max_packets is not None and math.isfinite(max_packets):
++            rate_caps = np.minimum(rate_caps, max(.05, float(max_packets)) * network.packet_bits / python_step_s)
++        weights = getattr(action, 'patient_weights', None) or {}
++        scores = np.array([float(np.clip(weights.get(pid, 1.), .1, 10.))
++                           if math.isfinite(weights.get(pid, 1.)) else 1. for pid in pids])
++        fraction = getattr(action, 'rate_fraction', 1.)
++        portion = float(np.clip(fraction, 0., 1.)) if math.isfinite(fraction) else 0.
++        budget = network.ward_rate_bps * portion * communication_fraction
++        aps = [ap_of.get(pid) for pid in pids]
++        for ap in sorted({ap for ap in aps if ap is not None}):
++            mask = np.array([value == ap for value in aps], dtype=bool)
++            rate_caps[mask] = HospitalSimulation._allocate(
++                scores[mask], rate_caps[mask], network.ap_rate_bps * communication_fraction,
++                network.min_patient_rate_bps)
++        rates = HospitalSimulation._allocate(scores, rate_caps, budget, network.min_patient_rate_bps)
++        for pid, rate in zip(pids, rates):
++            caps[pid] = max(1, math.ceil(float(rate) * control_interval_s / network.packet_bits - 1e-9))
++    return caps
++
++
++def persistent_active_aps(sim, ward, action):
++    """Active AP set for a ward using the Python simulator's own rule (``_controls``):
++    ICU primaries 1-2 with AP 3 as redundant standby, then ``ap_limit`` keeps the
++    APs with the highest priority-weighted RIS coverage."""
++    from wardrl.hospital.sim import WardAction
++    control = WardAction(code=getattr(action, 'code', None), active_aps=getattr(action, 'active_aps', None),
++                         ap_limit=getattr(action, 'ap_limit', None))
++    return tuple(int(ap) for ap in sim._controls(ward, control)[1])
++
++
+ def selected_ris_code(policy, learned_code, radio, propagation):
+     """Return learned phase or an explicitly labelled geometry-minimax ablation."""
+     if policy == 'controller':
+@@ -343,6 +398,9 @@
+         self.reassociate = set()
+         self.association_targets = {}
+         self.packet_caps = {}
++        # APs switched off by the learned AP-activation action (not faults).
++        self.ap_limited = set()
++        self.ap_activation_overrides = 0
+         self.ap_available = { (w.id, ap_id): True for w in sim.topology.wards
+                               for ap_id in w.access_points }
+         self.previous_ap = {pid: None for pid in sim.patients}
+@@ -379,6 +437,35 @@
+                   for code in range(len(radio.codebook))]
+         return int(np.argmax(scores))
+ 
++    def apply_ap_activation(self, ward, action):
++        """Learned AP activation for one ward (``--mahdrl-ap-activation on``).
++
++        The active set is the Python ``_controls`` rule. Safety guard (not in
++        Python): an AP the action would switch off stays on when a patient has no
++        active AP with a feasible predicted uplink but this AP is feasible; each
++        such override is counted. Newly deactivated APs are excluded from
++        association at once; re-activated APs become eligible when ns-3 reports
++        them enabled.
++        """
++        wid = ward.id
++        radio = self.sim.radios[wid]
++        active = set(persistent_active_aps(self.sim, ward, action))
++        candidates = [ap for ap in radio.ap_ids
++                      if self.ap_available.get((wid, ap), True) or (wid, ap) in self.ap_limited]
++        feasible = self.uplink_feasible(self.csi_gains(ward, self.codes[wid]))
++        gains = self.csi_gains(ward, self.codes[wid])
++        for local in range(len(ward.beds)):
++            if any(feasible[local, radio.ap_ids.index(ap)] for ap in active):
++                continue
++            options = [ap for ap in candidates if ap not in active and feasible[local, radio.ap_ids.index(ap)]]
++            if options:
++                active.add(max(options, key=lambda ap: gains[local, radio.ap_ids.index(ap)]))
++                self.ap_activation_overrides += 1
++        limited = {(wid, ap) for ap in radio.ap_ids if ap not in active}
++        for key in limited:
++            self.ap_available[key] = False
++        self.ap_limited = {key for key in self.ap_limited if key[0] != wid} | limited
++
+     def csi_gains(self, ward, code):
+         """Channel power gains (beds x APs) the controllers may use for this code.
+ 
+@@ -581,7 +668,12 @@
+                                  wf, len(radio.codebook), len(ward.access_points), priors.get(ward.id)))
+         with torch.no_grad():
+             actions = self.model.decision(observations, greedy=True)[0]
+-        if getattr(self.args, 'mahdrl_packet_caps', 'off') == 'on':
++        if getattr(self.args, 'mahdrl_rate_allocation', 'off') == 'on':
++            self.packet_caps = persistent_rate_allocation_caps(
++                actions, sim.topology.wards, {pid: rows.get(pid, {}).get('ap_id') for pid in sim.patients},
++                network=self.net, control_interval_s=self.args.control_interval,
++                python_step_s=self.net.interval_s)
++        elif getattr(self.args, 'mahdrl_packet_caps', 'off') == 'on':
+             self.packet_caps = persistent_packet_caps(
+                 actions, sim.topology.wards, control_interval_s=self.args.control_interval,
+                 python_step_s=self.net.interval_s)
+@@ -595,6 +687,8 @@
+                                                 self.args.propagation)
+             if forced:
+                 self.codes[wid] = int(self.args.ris_code)
++            if getattr(self.args, 'mahdrl_ap_activation', 'off') == 'on':
++                self.apply_ap_activation(ward, action)
+             if self.sampling_profile in {'priority-config', 'priority-adaptive'}:
+                 self.sampling_scales[wid] = float(np.clip(action.sampling_scale, .25, 3.))
+                 self.intervals[wid] = self.base_interval * self.sampling_scales[wid]
+@@ -710,6 +804,8 @@
+                     self.ap_available[key] = False
+                 elif key in getattr(self, '_unavailable_last', set()):
+                     self.ap_available[key] = True
++        for key in self.ap_limited:
++            self.ap_available[key] = False
+         self._unavailable_last = {key for key, value in self.ap_available.items() if not value}
+         deltas = self.deltas(rows)
+         energy_rows = {}
+@@ -782,8 +878,10 @@
+                    if self.packet_caps else {})}
+         if self.dynamics is not None:
+             action['patient_link_shadowing_db'] = self.dynamics.link_shadowing_map()
+-            failed = self.sim.failed_aps
+-            action['hospital_ap_enabled'] = {f'{ward}:{ap}': int((ward, ap) not in failed)
++        if self.dynamics is not None or getattr(self.args, 'mahdrl_ap_activation', 'off') == 'on':
++            failed = self.sim.failed_aps if self.dynamics is not None else set()
++            action['hospital_ap_enabled'] = {f'{ward}:{ap}': int((ward, ap) not in failed
++                                                                 and (ward, ap) not in self.ap_limited)
+                                              for ward, ap in self.ap_available}
+         if self.sampling_profile in {'priority-config', 'priority-adaptive'}:
+             action['patient_sampling_intervals_s'] = {
+@@ -878,6 +976,14 @@
+                     help='on: apply the learned WardAction.max_packets as per-patient ns-3 admission '
+                          'caps, rescaled from the Python step to the controller interval. off keeps '
+                          'historical runs unchanged')
++    ap.add_argument('--mahdrl-rate-allocation', choices=('off', 'on'), default='off',
++                    help='on: apply learned rate_fraction, patient_weights and max_packets through the '
++                         'Python allocator as per-patient ns-3 admission budgets (supersedes '
++                         '--mahdrl-packet-caps). Application shaping, not MAC airtime')
++    ap.add_argument('--mahdrl-ap-activation', choices=('off', 'on'), default='off',
++                    help='on: power learned-inactive APs off/on with the Python _controls rule '
++                         '(ICU standby AP, ap_limit ranking); stations move via the AID-releasing '
++                         'disassociation path')
+     ap.add_argument('--watchdog-ticks', type=int, default=0,
+                     help='re-associate a sensor after this many consecutive ticks with packets generated '
+                          'but none delivered (0 disables; default 0 = no recovery beyond ns-3 itself)')
+@@ -1143,6 +1249,9 @@
+         'ticks': controller.tick_rows, 'watchdog_ticks': args.watchdog_ticks,
+         'mahdrl_association': args.mahdrl_association,
+         'mahdrl_packet_caps': args.mahdrl_packet_caps,
++        'mahdrl_rate_allocation': args.mahdrl_rate_allocation,
++        'mahdrl_ap_activation': args.mahdrl_ap_activation,
++        'ap_activation_safety_overrides': controller.ap_activation_overrides,
+         'watchdog_reassociations': controller.watchdog_actions,
+         'controller_ticks_per_group': [c['controller_ticks'] for c in payload['per_channel']],
+         'generated': gen, 'received': rx, 'pdr': rx / max(1, gen),

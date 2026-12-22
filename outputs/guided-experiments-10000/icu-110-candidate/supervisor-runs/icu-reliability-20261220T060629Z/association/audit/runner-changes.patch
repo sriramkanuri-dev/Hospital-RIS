@@ -1,0 +1,49 @@
+--- outputs/guided-experiments-10000/icu-110-candidate/supervisor-runs/icu-reliability-20261220T060629Z/code/scenario.py
++++ outputs/guided-experiments-10000/icu-110-candidate/supervisor-runs/icu-reliability-20261220T060629Z/code/join_scenario.py
+@@ -2,6 +2,8 @@
+ This script runs one case in its own process. No change is made to the shared project code.
+ """
+ from common import *
++D=D/'association'
++TRACE=D/'tracing/hospital-join-observe'
+ import argparse, dataclasses, gzip, collections
+ import numpy as np
+ import torch
+@@ -33,6 +35,12 @@
+ def run(phase,arm,seed,seconds,directory):
+     check_inputs()
+     protocol=read(D/'protocol.json')
++    assert sha(D/'protocol.json')=='cf0dac462d7a814cf787f53e6562abc049936ef657fa8a7895467b3470e26028'
++    assert sha(C/'association/access-profile.json')==protocol['access_profile_sha256']
++    assert sha(C/'ris-head.pt')==protocol['access_profile']['checkpoint_sha256']
++    assert sha(TRACE)==read(D/'build.json')['traced']['sha256']
++    extra=['--associationSlotUs=0'] if phase in ('standard','check-standard') else [protocol['access_profile']['cli']]
++    os.environ['HOSPITAL_NS3_EXTRA_ARGS']=' '.join(extra)
+     if phase=='held':
+         selection=read(D/'promotion.json')
+         assert selection['promoted'] and arm in selection['held_arms']
+@@ -41,8 +49,12 @@
+         assert seed in protocol['held_out']['seeds'] and seconds==protocol['held_out']['seconds']
+         if inputs(arm):assert sha(inputs(arm))==selection['controller_sha256']
+     else:
+-        assert seed in DEV
+-        assert phase=='dev' and seconds==60 or phase.startswith('check') and seconds<=60
++        assert seconds==60
++        if phase in ('standard','spaced'):
++            assert seed in protocol['development']['extra_seeds'] and arm=='ris-head'
++        else:
++            assert seed in DEV and phase in ('dev','check-standard')
++    assert arm in ('ris-head','heuristic','geo-balanced','geo-stable','geo-sinr')
+     assert arm in ('heuristic','frozen','frozen-reset','hybrid7','ris-head','geo-balanced','geo-sinr','geo-stable')
+     if arm=='frozen-reset':
+         assert (D/'diagnostics/stale-power-evidence.json').is_file()
+@@ -63,7 +75,8 @@
+     before=sha(inputs(arm)) if inputs(arm) else None
+     identity=dict(cohort_id=D.name,phase=phase,arm=arm,seed=seed,seconds=seconds,config_sha256=sha(CFG),
+         protocol_sha256=sha(D/'protocol.json'),argv=argv,runner_sha256=sha(__file__),
+-        observer_sha256=sha(TRACE),checkpoint_sha256=before,
++        observer_sha256=sha(TRACE),checkpoint_sha256=before,extra_args=extra,
++        profile_sha256=protocol['access_profile_sha256'] if extra[0].endswith('4000') else None,
+         method='geometry-minimax heuristic, matched hooks' if arm.startswith('geo-') else
+                'original heuristic (historical gate)' if arm=='heuristic' else
+                'geometry-minimax override hybrid' if arm=='hybrid7' else 'curriculum policy with geometry prior (hybrid)')

@@ -1,0 +1,60 @@
+--- NS-3 Simulation/src/cpp/hospital-ns3.cc.before
++++ NS-3 Simulation/src/cpp/hospital-ns3.cc
+@@ -157,7 +157,7 @@
+     uint64_t dataMpduTx{0}, dataMpduRetries{0}, otherFramesTx{0};
+     double txPowerRatioSum{0.}, nominalPowerW{0.05};
+     uint64_t macFailed{0}, macFinalFailed{0}, queueExpired{0}, queueDropped{0};
+-    uint64_t assocEvents{0}, deassocEvents{0};
++    uint64_t assocEvents{0}, deassocEvents{0}, incompleteBaTeardowns{0};
+     uint64_t handoverRequests{0}, handoverConfirmations{0};
+     uint64_t handoverRejections{0};
+     uint64_t disassociationFramesAcked{0}, oldApAssociationReleases{0};
+@@ -336,6 +336,30 @@
+     if (stream->serviceEnabled)
+         for (auto& pending : stream->applicationPending) pending.submitted = false;
+ }
++// A recipient may have installed its reorder buffer before its ADDBA response
++// was lost. If the originator abandons setup, retire the peer agreement using
++// a real acknowledged DELBA rather than leaving it to wait for 64 MPDUs.
++void RetireIncompleteBa(Stream* stream, Mac48Address recipient, uint8_t tid)
++{
++    if (!stream || !stream->enabled || !stream->staMac || !stream->staMac->IsAssociated() ||
++        stream->staMac->GetBssid(0) != recipient) return;
++    auto edca = stream->staMac->GetQosTxop(tid);
++    if (!edca) return;
++    auto agreement = edca->GetBaManager()->GetAgreementAsOriginator(recipient, tid);
++    if (!agreement || !agreement->get().IsNoReply()) return;
++    auto ht = DynamicCast<HtFrameExchangeManager>(stream->staMac->GetFrameExchangeManager(0));
++    if (!ht) return;
++    ht->SendDelbaFrame(recipient, tid, true, std::nullopt);
++    ++stream->incompleteBaTeardowns;
++}
++void SensorBaAgreementState(Stream* stream, Time, Mac48Address recipient,
++                            uint8_t tid, OriginatorBlockAckAgreement::State state)
++{
++    // The trace fires before SetState; defer until the transition is complete.
++    if (state == OriginatorBlockAckAgreement::NO_REPLY)
++        Simulator::ScheduleNow(&RetireIncompleteBa, stream, recipient, tid);
++}
++
+ // Managed-network option: the central server's neighbour entry is administratively
+ // provisioned. ns-3 clears ARP cache entries on link events after start-up, so the
+ // entry is restored whenever it is missing or no longer resolved, instead of only
+@@ -1009,6 +1033,7 @@
+         const auto* stream=control->streams[i]; if(i)state<<',';
+         state<<"{\"station\":"<<stream->station<<",\"ward\":"<<stream->ward
+              <<",\"generated\":"<<stream->sent<<",\"received\":"<<stream->received
++             <<",\"incomplete_ba_teardowns\":"<<stream->incompleteBaTeardowns
+              <<",\"application_submitted\":"<<stream->applicationSubmitted
+              <<",\"packet_cap_drops\":"<<stream->packetCapDropped
+              <<",\"packet_cap\":"<<stream->packetCap
+@@ -1702,6 +1727,9 @@
+             stream.ipv4 = sensors.Get(id)->GetObject<Ipv4L3Protocol>();
+             if (staMac)
+             {
++                for (const auto ac : {AC_BE, AC_BK, AC_VI, AC_VO})
++                    staMac->GetQosTxop(ac)->GetBaManager()->TraceConnectWithoutContext(
++                        "AgreementState", MakeBoundCallback(&SensorBaAgreementState, bound));
+                 staMac->TraceConnectWithoutContext("Assoc", MakeBoundCallback(&SensorAssoc, bound));
+                 staMac->TraceConnectWithoutContext("DeAssoc", MakeBoundCallback(&SensorDeAssoc, bound));
+                 staMac->TraceConnectWithoutContext("ReceivedBeaconInfo", MakeBoundCallback(&SensorBeaconInfo, bound));

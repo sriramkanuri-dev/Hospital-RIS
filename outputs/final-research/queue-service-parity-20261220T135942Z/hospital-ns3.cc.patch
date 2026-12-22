@@ -1,0 +1,73 @@
+--- outputs/final-research/queue-service-parity-20261220T135942Z/before-hospital-ns3.cc	2026-12-20 19:29:42.925322850 +0530
++++ outputs/final-research/queue-service-parity-20261220T135942Z/after-hospital-ns3.cc	2026-12-20 19:37:08.423515233 +0530
+@@ -131,7 +131,7 @@
+     std::deque<PendingSample> applicationPending;
+     bool serviceEnabled{false};
+     double serviceBps{0.}, serviceCreditBits{0.};
+-    uint32_t serviceQueueLimit{8}, serviceQueueDropped{0};
++    uint32_t serviceQueueLimit{8}, serviceQueueDropped{0}, serviceSuperseded{0};
+     bool adaptiveBackpressure{false};
+     uint32_t testDropRemaining{0};
+     double lastApplicationSend{-std::numeric_limits<double>::infinity()};
+@@ -250,10 +250,18 @@
+             const double now = Simulator::Now().GetSeconds();
+             const double elapsed = now - stream.lastEvent;
+             const double generation = header.GetTs().GetSeconds();
++            const auto delivered = header.GetSeq();
++            const auto before = stream.applicationPending.size();
+             stream.applicationPending.erase(
+                 std::remove_if(stream.applicationPending.begin(), stream.applicationPending.end(),
+-                    [&](const PendingSample& pending) { return pending.sequence == header.GetSeq(); }),
++                    [&](const PendingSample& pending) {
++                        // Queued service mirrors wardrl.hospital.sim: a successful
++                        // newest-first attempt discards every older queued sample.
++                        return pending.sequence == delivered ||
++                               (stream.serviceEnabled && pending.sequence < delivered); }),
+                 stream.applicationPending.end());
++            if (stream.serviceEnabled && before > stream.applicationPending.size() + 1)
++                stream.serviceSuperseded += before - stream.applicationPending.size() - 1;
+             if (stream.eventFile)
+             {
+                 *stream.eventFile << "received," << stream.station << ',' << header.GetSeq() << ','
+@@ -495,10 +503,12 @@
+     if (stream->enabled && stream->serviceBps > 0. && stream->serviceCreditBits >= bits &&
+         !stream->applicationPending.empty() && (!stream->queue || stream->queue->GetNPackets() == 0))
+     {
++        // Python attempts queue[-1]: the newest queued sample, not the oldest.
++        auto& newest = stream->applicationPending.back();
+         ProvisionServerArp(stream);
+-        if (stream->sender->Send(stream->applicationPending.front().packet->Copy()) >= 0)
++        if (stream->sender->Send(newest.packet->Copy()) >= 0)
+         {
+-            stream->applicationPending.front().submitted = true;
++            newest.submitted = true;
+             stream->serviceCreditBits -= bits;
+             ++stream->applicationSubmitted;
+             stream->lastApplicationSend = now;
+@@ -1042,6 +1052,7 @@
+              <<",\"service_bps\":"<<stream->serviceBps
+              <<",\"service_credit_bits\":"<<stream->serviceCreditBits
+              <<",\"service_queue_dropped\":"<<stream->serviceQueueDropped
++             <<",\"service_superseded\":"<<stream->serviceSuperseded
+              <<",\"interval_s\":"<<stream->interval
+              <<",\"enabled\":"<<(stream->enabled?1:0)
+              <<",\"tx_power_dbm\":"<<stream->txPowerDbm
+@@ -1363,7 +1374,9 @@
+             if (!stream->serviceEnabled)
+             {
+                 stream->serviceEnabled = true;
+-                Simulator::Schedule(Seconds(.05), &ServicePending, stream);
++                // Python spends the credit of step [t, t+dt) inside that step, so the
++                // first decision is at the controller message, not one quantum later.
++                Simulator::ScheduleNow(&ServicePending, stream);
+             }
+         }
+         const auto packetCap=stationPacketCaps.find(stream->station);
+@@ -1804,6 +1817,7 @@
+                   << ",\"service_bps\":" << st->serviceBps
+                   << ",\"service_credit_bits\":" << st->serviceCreditBits
+                   << ",\"service_queue_dropped\":" << st->serviceQueueDropped
++                  << ",\"service_superseded\":" << st->serviceSuperseded
+                   << ",\"aoi_integral_s2\":" << AoiIntegralTo(st, stop)
+                   << ",\"peak_age_s\":" << std::max(st->peakAge, stop - st->lastGeneration) << ",\"delay_sum_s\":" << st->delaySum
+                   << ",\"ap_index\":";

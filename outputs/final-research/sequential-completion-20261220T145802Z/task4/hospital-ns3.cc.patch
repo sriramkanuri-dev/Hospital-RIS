@@ -1,0 +1,32 @@
+--- NS-3 Simulation/src/cpp/hospital-ns3.cc.before
++++ NS-3 Simulation/src/cpp/hospital-ns3.cc
+@@ -27,6 +27,9 @@
+ #include <cerrno>
+ #include <csignal>
+ 
++extern "C" uint64_t hospital_missing_ba_delba_count();
++extern "C" uint64_t hospital_pending_ba_unblock_count();
++extern "C" uint64_t hospital_orphaned_mpdu_release_count();
+ using namespace ns3;
+ 
+ // Explicit target-AP policy for a single-SSID extended service set. The STA
+@@ -1016,6 +1019,9 @@
+           << ",\"mac_final_data_failures\":" << control->receiver->finalFailures
+           << ",\"packet_cap_drops_total\":" << capDrops
+           << ",\"packet_cap_drops_delta\":" << capDrops-control->priorPacketCapDropped
++          << ",\"missing_ba_delba_responses\":" << hospital_missing_ba_delba_count()
++          << ",\"orphaned_mpdu_releases\":" << hospital_orphaned_mpdu_release_count()
++          << ",\"pending_ba_unblocks\":" << hospital_pending_ba_unblock_count()
+           << ",\"test_injected_drops\":" << control->receiver->testInjectedDrops
+           << ",\"applied_ris_codes\":{";
+     bool firstRis=true;
+@@ -1806,6 +1812,9 @@
+     else std::cout << "null";
+     std::cout << ",\"mac_failed_data_attempts\":" << receiver.failedAttempts
+               << ",\"mac_final_data_failures\":" << receiver.finalFailures
++              << ",\"missing_ba_delba_responses\":" << hospital_missing_ba_delba_count()
++              << ",\"orphaned_mpdu_releases\":" << hospital_orphaned_mpdu_release_count()
++          << ",\"pending_ba_unblocks\":" << hospital_pending_ba_unblock_count()
+               << ",\"test_injected_drops\":" << receiver.testInjectedDrops
+               << ",\"mean_rx_sinr_linear\":";
+     if (receiver.sinrSamples) std::cout << receiver.sinrLinearSum / receiver.sinrSamples;

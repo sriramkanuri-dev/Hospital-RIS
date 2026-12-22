@@ -1,0 +1,167 @@
+--- /tmp/claude-1000/s/423073581011/hospital-ns3.before-dynamic.cc	2026-12-14 04:53:34.246765505 +0530
++++ "NS-3 Simulation/src/cpp/hospital-ns3.cc"	2026-12-14 05:44:30.517039699 +0530
+@@ -309,9 +309,35 @@
+     std::vector<Ssid> apSsids;
+     std::vector<Mac48Address> apBssids;
+     std::vector<Ptr<WifiPhy>> apPhys;
++    std::vector<Ptr<ApWifiMac>> apMacs;
+     std::vector<bool> apEnabled;
++    // Dynamic large-scale shadowing gain (dB) per sensor->AP link, set by the
++    // controller each tick from the shared Python scenario; 0 dB when absent.
++    std::map<LinkKey,double> linkShadowDb;
+ };
+ 
++double ShadowDb(const ControlTick* control, const LinkKey& key)
++{
++    const auto found=control->linkShadowDb.find(key);
++    return found==control->linkShadowDb.end() ? 0. : found->second;
++}
++
++void ApplyLink(ControlTick* control, const LinkKey& key)
++{
++    const auto paths=control->linkLosses.find(key);
++    if (paths==control->linkLosses.end()) return;
++    int code=-1;
++    if (const auto ward=control->linkWards.find(key); ward!=control->linkWards.end())
++        if (const auto selected=control->wardCodes.find(ward->second);
++            selected!=control->wardCodes.end() && paths->second.contains(selected->second))
++            code=selected->second;
++    const auto base=paths->second.find(code);
++    if (base==paths->second.end()) return;
++    control->propagation->SetLoss(
++        control->nodes.at(key.first)->GetObject<MobilityModel>(),
++        control->nodes.at(key.second)->GetObject<MobilityModel>(),base->second-ShadowDb(control,key));
++}
++
+ uint32_t ActiveApIndex(const ControlTick* control, const Stream* stream)
+ {
+     if (!stream || !stream->hasAssociation)
+@@ -333,7 +359,7 @@
+         if (selected==alternatives.end()) continue;
+         control->propagation->SetLoss(
+             control->nodes.at(key.first)->GetObject<MobilityModel>(),
+-            control->nodes.at(key.second)->GetObject<MobilityModel>(),selected->second);
++            control->nodes.at(key.second)->GetObject<MobilityModel>(),selected->second-ShadowDb(control,key));
+     }
+ }
+ 
+@@ -556,6 +582,14 @@
+         const auto actualAp = ActiveApIndex(control, stream);
+         if (actualAp == std::numeric_limits<uint32_t>::max()) state << "null";
+         else state << actualAp;
++        // AP-side view of the same association: 1 if the AP MAC has this station in
++        // its association table, 0 if the station believes it is associated but the AP
++        // does not (lost association handshake), null when the station is unassociated.
++        state << ",\"ap_has_station\":";
++        if (actualAp == std::numeric_limits<uint32_t>::max() || actualAp >= control->apMacs.size()
++            || !control->apMacs[actualAp] || !stream->staMac) state << "null";
++        else state << (control->apMacs[actualAp]->IsAssociated(
++            Mac48Address::ConvertFrom(stream->staMac->GetAddress())).has_value() ? 1 : 0);
+         state
+              <<",\"latest_generation_s\":"<<stream->lastGeneration
+              <<",\"interval_s\":"<<stream->interval
+@@ -646,6 +680,18 @@
+     // Apply the ward's single shared passive RIS action before validating a
+     // target AP or allowing its beacon scan to begin.
+     for(const auto& [ward,code]:control->wardCodes) ApplyRis(control,ward,code);
++    // Dynamic shadowing: key = station*1000 + group-local AP index, value = gain in dB.
++    std::map<uint32_t,double> linkShadow;
++    ParseWardMap(line,"link_shadowing_gain_db",linkShadow);
++    for (const auto& [encoded, gainDb] : linkShadow)
++    {
++        const uint32_t station=encoded/1000, ap=encoded%1000;
++        if (station>=control->receiver->byStation.size() || ap>=control->apSsids.size() || !std::isfinite(gainDb))
++        { std::cerr << "Invalid link shadowing action\n"; std::exit(8); }
++        const LinkKey key{station, static_cast<uint32_t>(control->receiver->byStation.size()+ap)};
++        control->linkShadowDb[key]=gainDb;
++        ApplyLink(control,key);
++    }
+     std::map<uint32_t,double> stationPower, stationEnabled;
+     ParseWardMap(line,"station_tx_power_dbm",stationPower);
+     ParseWardMap(line,"station_enabled",stationEnabled);
+@@ -691,7 +737,7 @@
+                 const uint32_t ward=control->sensorWards.at(station);
+                 const int code=control->wardCodes.contains(ward)?control->wardCodes.at(ward):-1;
+                 if(auto loss=paths->second.find(code); loss!=paths->second.end())
+-                    predictedRxDbm=control->powerDbm-loss->second;
++                    predictedRxDbm=control->powerDbm-loss->second+ShadowDb(control,link);
+             }
+             if (!stream->beaconBssids.contains(targetText.str()) && predictedRxDbm < -82.)
+             {
+@@ -702,6 +748,11 @@
+             // from the prior association cannot satisfy or preempt the target.
+             auto targetManager = CreateObject<TargetApAssocManager>();
+             targetManager->SetTargetBssid(control->apBssids.at(ap));
++            // Dispose the replaced manager first: WifiDefaultAssocManager::DoDispose cancels
++            // its pending probe/EndScanning events. Without this, a handover requested while
++            // the old manager was scanning left an EndScanning event pointing at a released
++            // manager (NS_ASSERT m_ptr in WifiAssocManager::CanSetupMultiLink, SIGABRT).
++            if (stream->associationManager) stream->associationManager->Dispose();
+             stream->staMac->SetAssocManager(targetManager);
+             stream->associationManager = targetManager;
+             stream->requestedAp = ap;
+@@ -763,7 +814,7 @@
+     double duration = 8., interval = .05, powerDbm = 17., staggerFraction = .9;
+     uint32_t seed = 1, bytes = 128;
+     int controlFd = -1;
+-    double controlInterval = 1., samplingQuantum = 0.;
++    double controlInterval = 1., samplingQuantum = 0., nakagamiM = 0.;
+     const char* arpPrefillEnv = std::getenv("HOSPITAL_PREFILL_SERVER_ARP");
+     const bool prefillServerArp = arpPrefillEnv && std::string(arpPrefillEnv) == "1";
+     CommandLine cli;
+@@ -780,10 +831,12 @@
+     cli.AddValue("controlFd", "Optional inherited local stream socket for persistent controller ticks", controlFd);
+     cli.AddValue("controlInterval", "Controller feedback interval in seconds", controlInterval);
+     cli.AddValue("samplingQuantum", "Optional adaptive-sampling decision grid; zero keeps continuous event timing", samplingQuantum);
++    cli.AddValue("nakagamiM", "Optional Nakagami-m small-scale fading on every link (0 = off, historical)", nakagamiM);
+     cli.Parse(argc, argv);
+     if ((profile != "pi4" && profile != "wifi6") || (mode != "offline" && mode != "realtime")
+         || duration <= 0 || interval <= 0 || bytes == 0 || seed == 0
+-        || staggerFraction < 0 || staggerFraction > 1 || controlInterval <= 0 || samplingQuantum < 0)
++        || staggerFraction < 0 || staggerFraction > 1 || controlInterval <= 0 || samplingQuantum < 0
++        || (nakagamiM != 0. && nakagamiM < .5) || !std::isfinite(nakagamiM))
+     {
+         std::cerr << "Invalid validation parameters\n";
+         return 2;
+@@ -855,6 +908,16 @@
+         if(code==-1) loss->SetLoss(nodes.Get(source)->GetObject<MobilityModel>(),
+                                    nodes.Get(target)->GetObject<MobilityModel>(),db);
+     }
++    if (nakagamiM > 0.)
++    {
++        // Per-reception small-scale fading after the deterministic matrix loss,
++        // moment-matched by the controller to the Python Rician K factor.
++        auto fading = CreateObject<NakagamiPropagationLossModel>();
++        fading->SetAttribute("m0", DoubleValue(nakagamiM));
++        fading->SetAttribute("m1", DoubleValue(nakagamiM));
++        fading->SetAttribute("m2", DoubleValue(nakagamiM));
++        loss->SetNext(fading);
++    }
+     auto channel = CreateObject<YansWifiChannel>();
+     channel->SetPropagationLossModel(loss);
+     channel->SetPropagationDelayModel(CreateObject<ConstantSpeedPropagationDelayModel>());
+@@ -904,6 +967,7 @@
+     std::vector<Ssid> apSsids;
+     std::vector<Mac48Address> apBssids;
+     std::vector<Ptr<WifiPhy>> apPhys(apCount);
++    std::vector<Ptr<ApWifiMac>> apMacs(apCount);
+     const Ssid hospitalSsid("hospital-ess");
+     BridgeHelper bridge;
+     for (uint32_t ap = 0; ap < apCount; ++ap)
+@@ -915,6 +979,7 @@
+         apSsids.push_back(hospitalSsid);
+         apBssids.push_back(Mac48Address::ConvertFrom(apDevice->GetAddress()));
+         apPhys[ap]=apDevice->GetPhy();
++        apMacs[ap]=DynamicCast<ApWifiMac>(apDevice->GetMac());
+         if (apDevice && apDevice->GetPhy())
+         {
+             radioPhys.push_back(apDevice->GetPhy());
+@@ -1068,7 +1133,7 @@
+     for(uint32_t id=0;id<nodes.GetN();++id)control.nodes.push_back(nodes.Get(id));
+     control.sensorWards=sensorWard;
+     control.apSsids=apSsids; control.apBssids=apBssids;
+-    control.apPhys=apPhys; control.apEnabled.assign(apCount,true);
++    control.apPhys=apPhys; control.apMacs=apMacs; control.apEnabled.assign(apCount,true);
+     for (auto& [address, stream]: receiver.streams) control.streams.push_back(&stream);
+     if (controlFd >= 0)
+         Simulator::Schedule(Seconds(1. + controlInterval),&ControllerTick,&control);

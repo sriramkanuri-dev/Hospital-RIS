@@ -1,0 +1,32 @@
+# All commands from /home/ideapad/Documents/CNNP/PROJECT. O=outputs/final-research/queue-service-parity-20261220T135942Z
+# Unchanged binary/source snapshots: $O/before-hospital-ns3(.cc); final: $O/after-hospital-ns3(.cc); patch: $O/hospital-ns3.cc.patch
+# Intermediate binaries: $O/fix1-hospital-ns3 (service order + supersede; contained a resend guard later removed),
+#                        $O/fix2-hospital-ns3 (fix1 + phase; same guard). Final = fix1 + fix2 without the guard.
+
+# Build (writes NS-3 Simulation/build/hospital-ns3)
+bash 'NS-3 Simulation/scripts/build_ns3.sh'
+
+# Regression tests: fail with the unchanged binary, pass with the final one
+HOSPITAL_SERVICE_BINARY=$PWD/$O/before-hospital-ns3 HOSPITAL_SERVICE_PARITY_ARTIFACT_DIR=$PWD/$O/<NEW>-trace \
+  PYTHONPATH='NS-3 Simulation/src:.' .venv/bin/python -m pytest -p no:cacheprovider -q -rA \
+  'NS-3 Simulation/tests/test_queued_service_parity.py' 'NS-3 Simulation/tests/test_queued_service.py'
+HOSPITAL_SERVICE_BINARY=$PWD/$O/after-hospital-ns3 ...same...
+
+# Deterministic paired comparison (seed 48201; rates 0/512/2048/4096 bit/s; clean link) and injected-loss variant
+PYTHONPATH='NS-3 Simulation/src:NS-3 Simulation/tests:.' .venv/bin/python $O/paired_service.py \
+  --binary $PWD/$O/after-hospital-ns3 --out $O/<NEW-dir> --rates 0,512,2048,4096
+PYTHONPATH='NS-3 Simulation/src:NS-3 Simulation/tests:.' .venv/bin/python $O/paired_service.py \
+  --binary $PWD/$O/after-hospital-ns3 --out $O/<NEW-dir> --rates 512,2048,4096 --loss
+.venv/bin/python $O/classify.py $O/<dir> [...]
+
+# Matched multi-seed check (seeds 48202-48204, clean + loss) and table
+mkdir -p $O/multiseed-<label>; bash $O/run_multiseed.sh $O <before|after>   # refuses to overwrite existing seed dirs
+.venv/bin/python $O/multiseed_table.py $O
+
+# Non-service runs unchanged by the fix (packet-event traces byte-identical)
+PYTHONPATH='NS-3 Simulation/src:NS-3 Simulation/tests:.' .venv/bin/python $O/nonservice_identity.py $O   # move nonservice-identity/ first
+
+# Suites
+scripts/run-tests.sh -p no:cacheprovider
+PYTHONPATH='NS-3 Simulation/src:.' .venv/bin/python -m pytest -p no:cacheprovider -q 'NS-3 Simulation/tests'
+sha256sum -c $O/hashes-after.sha256

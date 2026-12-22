@@ -1,0 +1,11 @@
+--- /tmp/claude-1000/s/423073581011/scratchpad/oldvariant/hospital-ns3-dispose-only.cc	2026-12-15 21:20:22.785403794 +0530
++++ "NS-3 Simulation/src/cpp/hospital-ns3.cc"	2026-12-15 21:12:04.002655103 +0530
+@@ -746,7 +746,7 @@
+                 ++stream->handoverRejections;
+                 continue;
+             }
+-            if (false && reassociatedNow.contains(station))
++            if (reassociatedNow.contains(station))
+             {
+                 // The watchdog restarted this station's scan in the same control message.
+                 // Replacing the manager now aborted ns-3 (NS_ASSERT m_ptr in

@@ -1,0 +1,31 @@
+--- outputs/final-research/dynamic-icu-peak-20261220T125334Z/before-hospital-ns3.cc	2026-12-20 17:03:07.198147509 +0530
++++ "NS-3 Simulation/src/cpp/hospital-ns3.cc"	2026-12-20 18:33:16.469535585 +0530
+@@ -357,8 +357,16 @@
+     // retrying that target or selecting a new reachable AP.
+     stream->requestedAp=std::numeric_limits<uint32_t>::max();
+ }
++void CompleteWardRoams(ControlTick* control, uint32_t ward);
+ void SensorDeAssoc(Stream* stream, Mac48Address)
+-{ ++stream->deassocEvents; stream->lastDeassociationTime=Simulator::Now().GetSeconds(); stream->hasAssociation=false; }
++{
++    ++stream->deassocEvents; stream->lastDeassociationTime=Simulator::Now().GetSeconds(); stream->hasAssociation=false;
++    // A pending roam that loses its local association (e.g. beacon loss at an
++    // unreachable old AP) can no longer send Disassociation; re-evaluate its
++    // ward barrier now, as the Disassociation ACK path does, not at the next tick.
++    if (stream->disassociationPending && stream->control)
++        Simulator::Schedule(NanoSeconds(1), &CompleteWardRoams, stream->control, stream->pendingRoamWard);
++}
+ void SensorBeaconInfo(Stream* stream, StaWifiMac::ApInfo info)
+ {
+     ++stream->beaconInfoFrames;
+@@ -629,6 +637,10 @@
+     }
+     const auto stillReleasing = [](const Stream* stream) {
+             if (stream->disassociationAcked) return false;
++            // Without a local association the STA cannot transmit (another)
++            // Disassociation, so AP-side release proof can never come from it.
++            // Holding it only keeps it unassociated outside its target scan.
++            if (stream->staMac && !stream->staMac->IsAssociated()) return false;
+             // The AP can release its AID after receiving Disassociation even
+             // when the return ACK is lost. Waiting forever for that ACK strands
+             // every station in this ward's shared-phase handover barrier.

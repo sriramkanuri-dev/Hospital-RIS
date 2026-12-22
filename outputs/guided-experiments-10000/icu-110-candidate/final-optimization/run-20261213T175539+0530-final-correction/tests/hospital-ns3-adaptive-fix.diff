@@ -1,0 +1,96 @@
+79a80,84
+>     // Per-sensor offset of that 50 ms decision grid (the sensor's own start phase
+>     // modulo the quantum). Without it every adaptive sample in the hospital fell on
+>     // the same instants, synchronising mutually hidden sensors into collisions.
+>     // Zero stagger (parity tests) gives offset 0 and the original common grid.
+>     double gridOffset{0.};
+80a86,89
+>     // Adaptive mode only: Python's per-patient sampling timer (Patient.next_sample_s).
+>     // Periodic sample -> now+interval, adaptive sample -> now+cooldown, backpressure
+>     // retry -> now+min(cooldown, quantum). Negative = not yet initialised.
+>     double timerDue{-1.};
+118c127
+<     constexpr double epoch = 1.0; // persistent simulator's packet-time origin
+---
+>     const double epoch = 1.0 + stream->gridOffset; // packet-time origin + sensor phase
+331a341,354
+> double AdaptiveWake(const Stream* stream, double now)
+> {
+>     // Earliest time the Python rule could generate: the timer, or the AoI trigger
+>     // measured from the *current* latest delivered generation (re-evaluated on wake).
+>     const double quantum=stream->samplingQuantum>0. ? stream->samplingQuantum : .05;
+>     const double trigger=std::max(stream->lastGeneration+stream->adaptiveThreshold,
+>                                   stream->lastSampleTime+stream->adaptiveCooldown);
+>     double wake=std::min(stream->timerDue, trigger);
+>     if (wake<=now+1e-9) wake=now+quantum;  // trigger armed but blocked (queue): poll next step
+>     return AlignAdaptiveSampleTime(stream,wake);
+> }
+> 
+> void SendAdaptive(Ptr<Socket> socket, Stream* stream, uint32_t bytes);
+> 
+335a359
+>     if (stream->adaptiveThreshold>0. && stream->samplingQuantum>0.) { SendAdaptive(socket,stream,bytes); return; }
+383a408,455
+> void EmitSample(Ptr<Socket> socket, Stream* stream, uint32_t bytes, double now)
+> {
+>     SeqTsHeader header;
+>     header.SetSeq(stream->sent++);
+>     if (stream->eventFile)
+>         *stream->eventFile << "generated," << stream->station << ',' << header.GetSeq() << ','
+>                            << std::setprecision(12) << now << ",,," << stream->txPowerDbm << '\n';
+>     if (stream->owner && stream->owner->tickEvents.size()<10000)
+>     {
+>         std::ostringstream event; event<<std::setprecision(12)
+>             <<"{\"event\":\"generated\",\"station\":"<<stream->station
+>             <<",\"sequence\":"<<(stream->sent-1)<<",\"generation_s\":"
+>             <<now<<",\"tx_power_dbm\":"<<stream->txPowerDbm<<"}";
+>         stream->owner->tickEvents.push_back(event.str());
+>     }
+>     auto packet = Create<Packet>(bytes);
+>     packet->AddHeader(header);
+>     socket->Send(packet);
+>     stream->lastSampleTime=now;
+> }
+> 
+> void SendAdaptive(Ptr<Socket> socket, Stream* stream, uint32_t bytes)
+> {
+>     // Event-level mirror of wardrl.hospital.sim adaptive sampling (one decision per
+>     // wake, evaluated with current delivery and queue state):
+>     //   timer due:  queue non-empty -> backpressure retry; else periodic sample.
+>     //   otherwise:  sample iff queue empty, AoI(now) >= threshold and cooldown elapsed.
+>     // The previous scheduler fixed the AoI trigger time at the preceding send and was
+>     // never re-evaluated after a newer delivery, so it sampled at the cooldown rate.
+>     const double now=Simulator::Now().GetSeconds();
+>     if (stream->timerDue<0.) stream->timerDue=stream->nextSampleTime;
+>     const double quantum=stream->samplingQuantum;
+>     const bool queued=stream->queue && stream->queue->GetNPackets()>0;
+>     bool sample=false;
+>     if (now+1e-9>=stream->timerDue)
+>     {
+>         if (queued) stream->timerDue=now+std::min(stream->adaptiveCooldown,quantum);
+>         else { sample=true; stream->timerDue=now+stream->interval; }
+>     }
+>     else if (!queued && now-stream->lastGeneration+1e-9>=stream->adaptiveThreshold
+>              && now+1e-9>=stream->lastSampleTime+stream->adaptiveCooldown)
+>     { sample=true; stream->timerDue=now+stream->adaptiveCooldown; }
+>     if (sample) EmitSample(socket,stream,bytes,now);
+>     stream->nextSampleTime=AdaptiveWake(stream,now);
+>     stream->nextSend=Simulator::Schedule(Seconds(std::max(1e-6,stream->nextSampleTime-now)),
+>                                          &Send,socket,stream,bytes);
+> }
+> 
+388a461,471
+>     if (stream->adaptiveThreshold>0. && stream->samplingQuantum>0.)
+>     {
+>         // Thresholds arrive with the first controller tick; samples generated before
+>         // that went through the periodic path, so re-derive the timer if it is stale.
+>         if (stream->timerDue<0. || stream->timerDue<=stream->lastSampleTime+1e-9)
+>             stream->timerDue=std::max(now,stream->lastSampleTime+stream->interval);
+>         stream->nextSampleTime=std::max(now+1e-6,AdaptiveWake(stream,now-1e-6));
+>         stream->nextSend=Simulator::Schedule(Seconds(std::max(1e-6,stream->nextSampleTime-now)),
+>                                               &Send,stream->sender,stream,control->bytes);
+>         return;
+>     }
+941a1025,1026
+>             stream.timerDue=1.+phase;
+>             stream.gridOffset=samplingQuantum>0. ? std::fmod(phase,samplingQuantum) : 0.;

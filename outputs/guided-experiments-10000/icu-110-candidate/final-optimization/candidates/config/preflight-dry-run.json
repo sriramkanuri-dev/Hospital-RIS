@@ -1,0 +1,21 @@
+{
+  "dry_run": true,
+  "warm_start": true,
+  "source_checkpoint": "/home/ideapad/Documents/CNNP/PROJECT/outputs/guided-experiments-10000/icu-110-candidate/best.pt",
+  "source_sha256": "fe96ffb4731c0723e499bff6e3e6443894defc48c11af0e43d44d4d280f093c8",
+  "source_update": 4830,
+  "start_update": 0,
+  "target_updates": 1000,
+  "output_directory": "/home/ideapad/Documents/CNNP/PROJECT/outputs/guided-experiments-10000/icu-110-candidate/final-optimization/candidates/ns3-rxfloor-50j-seed42001",
+  "architecture_version": 4,
+  "joint_control": true,
+  "packet_options": 3,
+  "experiment": "curriculum",
+  "adaptive_workload": true,
+  "ns3_compatible_actions": true,
+  "learning_rate": 1e-05,
+  "config_hash": "472aa95c54eb1b172b0ae2c8875ec716741cee73a0f031809229323db54cb583",
+  "wards": 11,
+  "patients": 110,
+  "parameters": 9455
+}

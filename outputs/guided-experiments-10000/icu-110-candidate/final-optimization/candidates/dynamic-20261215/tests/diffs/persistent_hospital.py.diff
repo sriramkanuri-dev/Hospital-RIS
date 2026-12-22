@@ -1,0 +1,65 @@
+--- /tmp/claude-1000/s/423073581011/persistent_hospital.before-assoc-parity.py	2026-12-15 21:04:41.126377899 +0530
++++ "NS-3 Simulation/src/hospital_ns3/persistent_hospital.py"	2026-12-15 21:04:58.196590976 +0530
+@@ -492,10 +492,29 @@
+                 current[pid] = ap_id
+                 if ap_id in ap_ids:
+                     usage[ap_ids.index(ap_id)] += max(1, int(rows.get(pid, {}).get('mac_queue_packets', 0)))
++            parity = getattr(self.args, 'mahdrl_association', 'legacy') == 'parity'
++            if parity:
++                from wardrl.channel import noise_power_w
++                snr_scale = self.settings.radio.sensor_power_w / noise_power_w(self.settings.radio.bandwidth_hz, 7.)
+             for local, pid in enumerate(bed_ids):
+                 old = current[pid]
+                 effective_mode = 'balanced' if recovery_only else mode
+-                if effective_mode == 'sinr':
++                if parity:
++                    # Same quality as wardrl.hospital.sim (training): log1p(SNR) with the learned
++                    # mode's stickiness, additive hysteresis and switching penalty. SNR is
++                    # predicted from CSI gain at nominal power (interference is not observable
++                    # per candidate AP in ns-3).
++                    q = np.log1p(snr_scale * gains[local])
++                    prev = np.array([ap_id == old for ap_id in ap_ids])
++                    if effective_mode == 'sinr':
++                        score = q * np.where(prev, 1.15, 1.)
++                    elif effective_mode == 'sticky':
++                        score = q / (1. + usage) * np.where(prev, 2.5, 1.)
++                    else:
++                        score = q / (1. + usage) * np.where(prev, 1.15, 1.)
++                    score = score + np.where(prev, self.net.handover_hysteresis_db * 0.2302585093,
++                                             -self.net.handover_penalty)
++                elif effective_mode == 'sinr':
+                     score = gains[local] / (1. + .25 * usage)
+                 else:
+                     score = gains[local] / (1. + usage)
+@@ -514,9 +533,9 @@
+                     min_residence = now - self.last_ap_change.get(pid, 0.) < self.net.min_residence_s
+                     # Residence and hysteresis are safety constraints for every
+                     # learned association mode, not only the "sticky" mode.
+-                    if (self.ap_available.get((wid, old), True) and
+-                            (min_residence or gains[local, old_index] >= gains[local, best] *
+-                             10 ** (-self.net.handover_hysteresis_db / 10))):
++                    if self.ap_available.get((wid, old), True) and (min_residence or (
++                            not parity and gains[local, old_index] >= gains[local, best] *
++                            10 ** (-self.net.handover_hysteresis_db / 10))):
+                         best = old_index
+                 target = ap_ids[best]
+                 if old is None and not recovery_only:
+@@ -702,6 +721,10 @@
+     ap.add_argument('--charger', choices=('on', 'off'), default='on',
+                     help='off models a mains outage: RF chargers unpowered, batteries only')
+     ap.add_argument('--initial-battery-j', type=float, default=None)
++    ap.add_argument('--mahdrl-association', choices=('legacy', 'parity'), default='legacy',
++                    help='legacy: historical ns-3 scoring (sticky == balanced). parity: the '
++                         'Python training simulator\'s association quality for the learned '
++                         'mode (balanced/sinr/sticky stickiness, additive hysteresis, penalty)')
+     ap.add_argument('--watchdog-ticks', type=int, default=0,
+                     help='re-associate a sensor after this many consecutive ticks with packets generated '
+                          'but none delivered (0 disables; default 0 = no recovery beyond ns-3 itself)')
+@@ -961,6 +984,7 @@
+         'rssi_margin_db': args.rssi_margin_db, 'tx_target_sinr_linear': settings.network.tx_target_sinr, 'charger': args.charger,
+         'checkpoint': str(args.checkpoint.resolve()) if args.checkpoint else None,
+         'ticks': controller.tick_rows, 'watchdog_ticks': args.watchdog_ticks,
++        'mahdrl_association': args.mahdrl_association,
+         'watchdog_reassociations': controller.watchdog_actions,
+         'controller_ticks_per_group': [c['controller_ticks'] for c in payload['per_channel']],
+         'generated': gen, 'received': rx, 'pdr': rx / max(1, gen),

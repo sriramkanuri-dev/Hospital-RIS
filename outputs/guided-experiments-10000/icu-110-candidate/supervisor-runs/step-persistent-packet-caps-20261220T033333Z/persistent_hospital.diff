@@ -1,0 +1,90 @@
+--- /tmp/claude-1000/s/423073581011/persistent_hospital.before-packet-caps.py	2026-12-19 22:50:43.778420599 +0530
++++ "NS-3 Simulation/src/hospital_ns3/persistent_hospital.py"	2026-12-20 09:03:22.841415518 +0530
+@@ -156,6 +156,29 @@
+              'max_charging_w': settings.radio.max_charging_w}, debt_next)
+ 
+ 
++def persistent_packet_caps(choices, wards, *, control_interval_s, python_step_s):
++    """Map WardAction.max_packets to ns-3 per-controller-interval patient caps.
++
++    Python (wardrl.hospital.sim) limits a patient to ``max(0.05, max_packets)``
++    packets per step of ``network.interval_s``. ns-3 admits packets per
++    controller interval, so the cap is rescaled and rounded up (never
++    under-admitting), with a floor of one packet per interval. Wards without a
++    cap are omitted, which ns-3 treats as uncapped.
++    """
++    if not control_interval_s > 0 or not python_step_s > 0:
++        raise ValueError('control_interval_s and python_step_s must be positive')
++    caps = {}
++    for ward in wards:
++        action = choices.get(ward.id)
++        max_packets = getattr(action, 'max_packets', None) if action is not None else None
++        if max_packets is None:
++            continue
++        cap = max(1, math.ceil(max(.05, float(max_packets)) * control_interval_s / python_step_s - 1e-9))
++        for bed in ward.beds:
++            caps[int(bed.id)] = int(cap)
++    return caps
++
++
+ def selected_ris_code(policy, learned_code, radio, propagation):
+     """Return learned phase or an explicitly labelled geometry-minimax ablation."""
+     if policy == 'controller':
+@@ -319,6 +342,7 @@
+         self.last_reassociate_time = {pid: -float('inf') for pid in sim.patients}
+         self.reassociate = set()
+         self.association_targets = {}
++        self.packet_caps = {}
+         self.ap_available = { (w.id, ap_id): True for w in sim.topology.wards
+                               for ap_id in w.access_points }
+         self.previous_ap = {pid: None for pid in sim.patients}
+@@ -557,6 +581,10 @@
+                                  wf, len(radio.codebook), len(ward.access_points), priors.get(ward.id)))
+         with torch.no_grad():
+             actions = self.model.decision(observations, greedy=True)[0]
++        if getattr(self.args, 'mahdrl_packet_caps', 'off') == 'on':
++            self.packet_caps = persistent_packet_caps(
++                actions, sim.topology.wards, control_interval_s=self.args.control_interval,
++                python_step_s=self.net.interval_s)
+         forced = getattr(self.args, 'ris_policy', 'controller') == 'fixed-code'
+         association_targets = {}
+         for wid, action in actions.items():
+@@ -749,7 +777,9 @@
+                 'patient_enabled': {str(k): int(v) for k, v in self.enabled.items()},
+                 **({'patient_ap_association': {str(k): int(v) for k, v in self.association_targets.items()}}
+                    if self.association_targets else {}),
+-                **({'patient_reassociate': {str(k): 1 for k in self.reassociate}} if self.reassociate else {})}
++                **({'patient_reassociate': {str(k): 1 for k in self.reassociate}} if self.reassociate else {}),
++                **({'patient_packet_caps': {str(pid): int(cap) for pid, cap in self.packet_caps.items()}}
++                   if self.packet_caps else {})}
+         if self.dynamics is not None:
+             action['patient_link_shadowing_db'] = self.dynamics.link_shadowing_map()
+             failed = self.sim.failed_aps
+@@ -844,6 +874,10 @@
+                     help='legacy: historical ns-3 scoring (sticky == balanced). parity: the '
+                          'Python training simulator\'s association quality for the learned '
+                          'mode (balanced/sinr/sticky stickiness, additive hysteresis, penalty)')
++    ap.add_argument('--mahdrl-packet-caps', choices=('off', 'on'), default='off',
++                    help='on: apply the learned WardAction.max_packets as per-patient ns-3 admission '
++                         'caps, rescaled from the Python step to the controller interval. off keeps '
++                         'historical runs unchanged')
+     ap.add_argument('--watchdog-ticks', type=int, default=0,
+                     help='re-associate a sensor after this many consecutive ticks with packets generated '
+                          'but none delivered (0 disables; default 0 = no recovery beyond ns-3 itself)')
+@@ -923,6 +957,8 @@
+                         'mac_retries_total': row.get('data_mpdu_retries', 0),
+                         'mac_failed_total': row.get('mac_failed', 0),
+                         'mac_final_failed_total': row.get('mac_final_failed', 0),
++                        'packet_cap_drops_total': row.get('packet_cap_drops', 0),
++                        'packet_cap': row.get('packet_cap', 0),
+                         'arp_dropped_total': row.get('arp_dropped', 0),
+                         'ip_dropped_total': row.get('ip_dropped', 0),
+                         'queue_expired_total': row.get('queue_expired', 0),
+@@ -1106,6 +1142,7 @@
+         'checkpoint': str(args.checkpoint.resolve()) if args.checkpoint else None,
+         'ticks': controller.tick_rows, 'watchdog_ticks': args.watchdog_ticks,
+         'mahdrl_association': args.mahdrl_association,
++        'mahdrl_packet_caps': args.mahdrl_packet_caps,
+         'watchdog_reassociations': controller.watchdog_actions,
+         'controller_ticks_per_group': [c['controller_ticks'] for c in payload['per_channel']],
+         'generated': gen, 'received': rx, 'pdr': rx / max(1, gen),

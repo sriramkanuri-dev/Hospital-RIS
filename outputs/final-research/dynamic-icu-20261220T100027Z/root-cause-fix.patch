@@ -1,0 +1,62 @@
+--- NS-3 Simulation/src/cpp/hospital-ns3.cc.before
++++ NS-3 Simulation/src/cpp/hospital-ns3.cc
+@@ -163,6 +163,7 @@
+     uint64_t disassociationFramesAcked{0}, oldApAssociationReleases{0};
+     bool disassociationPending{false};
+     bool disassociationAcked{false};
++    double lastDisassociationSend{-std::numeric_limits<double>::infinity()};
+     uint32_t pendingRoamWard{0};
+     ControlTick* control{nullptr};
+     Ptr<TargetApAssocManager> pendingAssociationManager;
+@@ -577,6 +578,7 @@
+     stream->pendingOldBssid = bssid;
+     stream->disassociationPending = true;
+     stream->disassociationAcked = false;
++    stream->lastDisassociationSend = Simulator::Now().GetSeconds();
+     return true;
+ }
+ 
+@@ -611,8 +613,30 @@
+     auto it = control->pendingWardRoams.find(ward);
+     if (it == control->pendingWardRoams.end()) return;
+     const auto& roams = it->second;
++    // The finite MAC retry train can also end before the AP receives the
++    // management frame. Keep retrying that same requested handover at controller
++    // ticks; do not depend on new application samples or replace the manager.
++    for (auto* stream : roams)
++    {
++        if (stream->disassociationAcked || !stream->pendingOldAp || !stream->staMac ||
++            Simulator::Now().GetSeconds() - stream->lastDisassociationSend < control->period)
++            continue;
++        const auto& stations = stream->pendingOldAp->GetStaList(0);
++        const auto address = stream->staMac->GetAddress();
++        if (std::any_of(stations.begin(), stations.end(),
++                        [&](const auto& entry) { return entry.second == address; }))
++            QueueDisassociation(stream, stream->pendingOldAp);
++    }
+     if (std::any_of(roams.begin(), roams.end(), [](const Stream* stream) {
+-            return !stream->disassociationAcked;
++            if (stream->disassociationAcked) return false;
++            // The AP can release its AID after receiving Disassociation even
++            // when the return ACK is lost. Waiting forever for that ACK strands
++            // every station in this ward's shared-phase handover barrier.
++            if (!stream->pendingOldAp || !stream->staMac) return true;
++            const auto& stations = stream->pendingOldAp->GetStaList(0);
++            const auto address = stream->staMac->GetAddress();
++            return std::any_of(stations.begin(), stations.end(),
++                               [&](const auto& entry) { return entry.second == address; });
+         }))
+         return;
+     if (const auto code = control->pendingWardRisCodes.find(ward);
+@@ -907,6 +931,11 @@
+ void ControllerTick(ControlTick* control)
+ {
+     if (control->fd < 0) return;
++    // Recheck AP-side release independently of the ACK callback. A lost ACK
++    // must not make completion depend on generating another application sample.
++    std::vector<uint32_t> pendingWards;
++    for (const auto& [ward, streams] : control->pendingWardRoams) pendingWards.push_back(ward);
++    for (const auto ward : pendingWards) CompleteWardRoams(control, ward);
+     uint64_t sent=0, received=0, capDrops=0; double ageSum=0., peakAge=0.;
+     const double now=Simulator::Now().GetSeconds();
+     for (auto* stream: control->streams) ProvisionServerArp(stream);

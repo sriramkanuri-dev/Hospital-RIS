@@ -1,0 +1,89 @@
+--- NS-3 Simulation/src/hospital_ns3/persistent_hospital.py.before
++++ NS-3 Simulation/src/hospital_ns3/persistent_hospital.py
+@@ -181,15 +181,16 @@
+ 
+ def persistent_rate_allocation_caps(choices, wards, ap_of, *, network, control_interval_s,
+                                     python_step_s, communication_fraction=1., return_rates=False,
+-                                    queued_patients=None):
++                                    queued_patients=None, patient_scores=None):
+     """Map rate_fraction, patient_weights and max_packets to ns-3 admission caps.
+ 
+     Uses the Python simulator's own allocator (``HospitalSimulation._allocate``)
+     with the same budgets: each AP's ``ap_rate_bps`` is shared first among its
+     associated patients, then the ward budget ``ward_rate_bps * rate_fraction``.
+-    Patient weights (clipped to 0.1-10) are the allocation scores; Python also
+-    multiplies them by a policy score from its mathematical channel, which ns-3
+-    replaces with real 802.11 contention, so the base score here is uniform.
++    Historical admission mode uses clipped patient weights as scores.
++    Queued service accepts the complete Python score (including class/age,
++    learned weight, service fairness and violation debt) in patient_scores.
++    MAC contention does not replace this application scheduling score.
+     The allocated rate becomes a packet budget per controller interval, rounded
+     up, at least one packet (ns-3 treats 0 as uncapped; the floor prevents
+     starvation). This is application admission shaping, not MAC airtime control.
+@@ -200,6 +201,8 @@
+     from wardrl.hospital.sim import HospitalSimulation
+     if not control_interval_s > 0 or not python_step_s > 0:
+         raise ValueError('control_interval_s and python_step_s must be positive')
++    if patient_scores is not None and not return_rates:
++        raise ValueError('patient_scores is only supported for queued service')
+     caps = {}
+     for ward in wards:
+         action = choices.get(ward.id)
+@@ -213,6 +216,10 @@
+         weights = getattr(action, 'patient_weights', None) or {}
+         scores = np.array([float(np.clip(weights.get(pid, 1.), .1, 10.))
+                            if math.isfinite(weights.get(pid, 1.)) else 1. for pid in pids])
++        if patient_scores is not None:
++            scores = np.array([float(patient_scores[pid]) for pid in pids])
++            if not np.all(np.isfinite(scores)) or np.any(scores <= 0):
++                raise ValueError('queued service requires finite positive patient scores')
+         fraction = getattr(action, 'rate_fraction', 1.)
+         portion = float(np.clip(fraction, 0., 1.)) if math.isfinite(fraction) else 0.
+         budget = network.ward_rate_bps * portion * communication_fraction
+@@ -232,6 +239,33 @@
+             caps[pid] = (float(rate) if return_rates else
+                          max(1, math.ceil(float(rate) * control_interval_s / network.packet_bits - 1e-9)))
+     return caps
++
++
++def persistent_service_scores(sim, rows, sinr_of, choices, now_s, debt=None):
++    """Use training's aoi score on supplied application state, without mutating it.
++
++    ns-3 supplies its measured SINR and exact last application service timestamp.
++    Thus the score formula is shared, while PHY state and controller sampling
++    cadence remain backend-specific. A snapshot does not predict future events.
++    """
++    import copy
++    debt = debt or {}
++    scores = {}
++    for ward in sim.topology.wards:
++        weights = (getattr(choices.get(ward.id), 'patient_weights', None) or {})
++        for bed in ward.beds:
++            pid = bed.id
++            row = rows.get(pid, {})
++            patient = copy.copy(sim.patients[pid])
++            patient.latest_generation_s = now_s - max(0., float(row.get('age_s', 0.)))
++            patient.queue = range(int(policy_queue_feature(row)))
++            patient.last_service_s = float(row.get('last_application_send_s', 1.))
++            weight = float(weights.get(pid, 1.))
++            weight = float(np.clip(weight, .1, 10.)) if math.isfinite(weight) else 1.
++            base = sim._score('aoi', patient, max(0., float(sinr_of.get(pid, 0.))), 0., now_s)
++            fairness = (now_s - patient.last_service_s) / max(sim.config.deadlines_s)
++            scores[pid] = base * weight + fairness + float(debt.get(pid, 0.)) / 10.
++    return scores
+ 
+ 
+ def persistent_active_aps(sim, ward, action):
+@@ -715,7 +749,10 @@
+                 network=self.net, control_interval_s=self.args.control_interval,
+                 python_step_s=self.net.interval_s, return_rates=True,
+                 queued_patients={pid for pid, row in rows.items()
+-                                 if row.get('application_pending_packets', 0) > 0})
++                                 if row.get('application_pending_packets', 0) > 0},
++                patient_scores=persistent_service_scores(sim, rows,
++                    {pid: d['sinr_sum_linear'] / d['sinr_samples'] if d['sinr_samples'] else 0.
++                     for pid, d in deltas.items()}, actions, now, self.reward_debt))
+         elif getattr(self.args, 'mahdrl_rate_allocation', 'off') == 'on':
+             self.packet_caps = persistent_rate_allocation_caps(
+                 actions, sim.topology.wards, {pid: rows.get(pid, {}).get('ap_id') for pid in sim.patients},

@@ -1,0 +1,43 @@
+--- /tmp/claude-1000/s/423073581011/ns3_adapter.before-dynamic.py	2026-12-14 04:54:02.552604140 +0530
++++ "NS-3 Simulation/src/hospital_ns3/ns3_adapter.py"	2026-12-14 04:54:02.570937018 +0530
+@@ -232,6 +232,8 @@
+                                      # event-decision grid. The packet interval remains
+                                      # patient-specific and is not replaced by this tick.
+                                      f"--samplingQuantum={simulation_config.interval_s if control_callback is not None else 0.0}",
++                                     *([f"--nakagamiM={simulation_config.dynamic_nakagami_m}"]
++                                       if getattr(simulation_config, "dynamic_nakagami_m", 0.) > 0 else []),
+                                      *([f"--eventFile={event_path}"] if packet_event_dir is not None else [])]
+             # Diagnostic hook: extra ns-3 attribute defaults (e.g. --ns3::ArpCache::DeadTimeout=1s)
+             # for sensitivity studies only. Empty by default, so recorded behaviour is unchanged.
+@@ -376,6 +378,31 @@
+         if values:
+             action[target] = {str(station_of[int(k)]): float(v) for k, v in values.items()
+                               if int(k) in station_of}
++    ap_index_of = {(ward_id, ap_id): index for index, (ward_id, ap_id, _) in enumerate(group_aps)}
++    shadowing = action.pop("patient_link_shadowing_db", None)
++    if shadowing:
++        # Dynamic scenario: "patient:ap" -> station*1000 + group-local AP index.
++        encoded = {}
++        for key, value in shadowing.items():
++            patient_id, ap_id = (int(part) for part in key.split(":"))
++            if patient_id not in station_of:
++                continue
++            ward_id = group_sensors[station_of[patient_id]][0]
++            local = ap_index_of.get((ward_id, ap_id))
++            if local is not None:
++                encoded[str(station_of[patient_id] * 1000 + local)] = round(float(value), 3)
++        if encoded:
++            action["link_shadowing_gain_db"] = encoded
++    availability = action.pop("hospital_ap_enabled", None)
++    if availability:
++        local_enabled = {}
++        for key, value in availability.items():
++            ward_id, ap_id = (int(part) for part in key.split(":"))
++            local = ap_index_of.get((ward_id, ap_id))
++            if local is not None:
++                local_enabled[str(local)] = 1. if value else 0.
++        if local_enabled:
++            action["ap_enabled"] = local_enabled
+     requested = action.pop("patient_ap_association", None)
+     if requested:
+         station_targets = {}

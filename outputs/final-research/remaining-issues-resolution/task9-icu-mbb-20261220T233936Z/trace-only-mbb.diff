@@ -1,0 +1,87 @@
+344a345,366
+> // ---- DIAGNOSTIC LIFECYCLE TRACE (observation only, HOSPITAL_LIFECYCLE_TRACE=<dir>) ----
+> static std::string g_lifeTag;  // basename of this process's packet-event CSV
+> static std::ofstream* LifeFile()
+> {
+>     static std::ofstream* file = [] () -> std::ofstream* {
+>         const char* dir = std::getenv("HOSPITAL_LIFECYCLE_TRACE");
+>         if (!dir || !*dir) return nullptr;
+>         auto* f = new std::ofstream(std::string(dir) + "/lifecycle-" + (g_lifeTag.empty() ? std::to_string(::getpid()) : g_lifeTag));
+>         *f << std::unitbuf;  // every record reaches disk even though the process exits without closing
+>         *f << "time_s,station,event,detail\n";
+>         return f;
+>     }();
+>     return file;
+> }
+> static void Life(const Stream* stream, const std::string& event, const std::string& detail = "")
+> {
+>     auto* f = LifeFile();
+>     if (!f || !stream) return;
+>     *f << std::setprecision(12) << Simulator::Now().GetSeconds() << ',' << stream->station << ','
+>        << event << ",\"" << detail << "\"\n";
+> }
+> template <class T> static std::string Str(const T& v) { std::ostringstream o; o << v; return o.str(); }
+352a375,379
+>             Life(stream, header.IsData() ? "tx_data" : "tx_mgmt_ctrl",
+>                  std::string(header.GetTypeString()) + " to=" + Str(header.GetAddr1()) + " seq=" +
+>                  std::to_string(header.GetSequenceNumber()) + " retry=" + std::to_string(header.IsRetry()) +
+>                  " app_pending=" + std::to_string(stream->applicationPending.size()) +
+>                  " assoc=" + std::to_string(stream->staMac && stream->staMac->IsAssociated()));
+363,364c390,391
+< void SensorMacFailed(Stream* stream, Mac48Address) { ++stream->macFailed; }
+< void SensorMacFinalFailed(Stream* stream, Mac48Address)
+---
+> void SensorMacFailed(Stream* stream, Mac48Address a) { Life(stream, "mac_data_failed", Str(a)); ++stream->macFailed; }
+> void SensorMacFinalFailed(Stream* stream, Mac48Address a)
+365a393
+>     Life(stream, "mac_final_failed", Str(a));
+412a441
+>     Life(stream, "assoc", Str(bssid));
+428,432c457
+< {
+<     ++stream->deassocEvents; stream->lastDeassociationTime=Simulator::Now().GetSeconds(); stream->hasAssociation=false;
+<     // A pending roam that loses its local association (e.g. beacon loss at an
+<     // unreachable old AP) can no longer send Disassociation; re-evaluate its
+<     // ward barrier now, as the Disassociation ACK path does, not at the next tick.
+---
+> { Life(stream, "deassoc", std::string("disassociation_pending=") + std::to_string(stream->disassociationPending) + " pending_target_mgr=" + std::to_string(bool(stream->pendingAssociationManager))); ++stream->deassocEvents; stream->lastDeassociationTime=Simulator::Now().GetSeconds(); stream->hasAssociation=false;
+437a463,465
+>     if ((stream->hasAssociation && info.m_bssid == stream->associatedBssid) ||
+>         info.m_bssid == stream->requestedBssid || info.m_bssid == stream->pendingOldBssid)
+>         Life(stream, "beacon", Str(info.m_bssid) + " snr_db=" + Str(10*std::log10(std::max(info.m_snr,1e-30))));
+658a687
+>     Life(stream, "queue_disassociation", Str(bssid));
+697a727,728
+>     Life(stream, "begin_target_scan", std::string("sta_associated=") + std::to_string(stream->staMac->IsAssociated()) +
+>          " disassoc_acked=" + std::to_string(stream->disassociationAcked));
+760a792,795
+>     for (auto* stream : roams)
+>         Life(stream, "roam_poll", std::string("still_releasing=") + std::to_string(stillReleasing(stream)) +
+>              " sta_associated=" + std::to_string(stream->staMac && stream->staMac->IsAssociated()) +
+>              " acked=" + std::to_string(stream->disassociationAcked) + " members=" + std::to_string(roams.size()));
+820a856
+>     Life(stream, "disassociation_acked", Str(header.GetAddr1()));
+972a1009
+>     Life(stream, "app_retry", "seq=" + std::to_string(pending.sequence));
+1327a1365,1367
+>             Life(stream, "controller_request", "actual=" + std::to_string(actual) + " target=" + std::to_string(ap) +
+>                  " sta_associated=" + std::to_string(stream->staMac->IsAssociated()) + " disassociation_pending=" +
+>                  std::to_string(stream->disassociationPending) + " retry_expired=" + std::to_string(retryExpired));
+1329c1369
+<             { ++stream->handoverRejections; continue; }
+---
+>             { Life(stream, "request_rejected", "target_off"); ++stream->handoverRejections; continue; }
+1338c1378
+<                 continue;
+---
+>             { Life(stream, "request_skipped", "inflight_unassociated"); continue; }
+1358a1399
+>                 Life(stream, "request_rejected", "target_unheard");
+1413c1454
+<                     if (stream->disassociationPending) { ++stream->handoverRejections; continue; }
+---
+>                     if (stream->disassociationPending) { Life(stream, "request_rejected", "disassociation_pending"); ++stream->handoverRejections; continue; }
+1431a1473
+>                 Life(stream, "request_unassociated_recovery", "disassociation_pending=" + std::to_string(stream->disassociationPending));
+1707a1750
+>         g_lifeTag = eventPath.substr(eventPath.find_last_of('/') + 1);

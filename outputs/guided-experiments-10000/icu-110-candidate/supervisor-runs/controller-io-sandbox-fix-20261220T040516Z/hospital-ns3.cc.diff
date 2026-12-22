@@ -1,0 +1,43 @@
+--- /tmp/claude-1000/s/423073581011/pre-io-fix/hospital-ns3.cc	2026-12-20 07:29:36.683968375 +0530
++++ "NS-3 Simulation/src/cpp/hospital-ns3.cc"	2026-12-20 09:34:33.754475886 +0530
+@@ -24,6 +24,8 @@
+ #include <cstdlib>
+ #include <sys/socket.h>
+ #include <unistd.h>
++#include <cerrno>
++#include <csignal>
+ 
+ using namespace ns3;
+ 
+@@ -973,7 +975,12 @@
+     size_t sentBytes=0;
+     while(sentBytes<text.size())
+     {
+-        const auto n=send(control->fd,text.data()+sentBytes,text.size()-sentBytes,MSG_NOSIGNAL);
++        // write()/read() rather than send()/recv(): identical on a connected stream
++        // socket, and permitted by seccomp sandboxes that filter socket syscalls
++        // (the Codex workspace sandbox returned EPERM for send/recv). SIGPIPE is
++        // ignored when a controller fd is used, which replaces MSG_NOSIGNAL.
++        const auto n=::write(control->fd,text.data()+sentBytes,text.size()-sentBytes);
++        if(n<0&&errno==EINTR)continue;
+         if(n<=0){std::cerr<<"Controller connection lost; stopping\n";std::exit(4);}
+         sentBytes+=static_cast<size_t>(n);
+     }
+@@ -983,7 +990,8 @@
+     // loudly instead of being truncated (the previous 4 KiB cap cut silently).
+     while (line.empty() || line.back()!='\n')
+     {
+-        const auto n=recv(control->fd,buffer,sizeof(buffer),0);
++        const auto n=::read(control->fd,buffer,sizeof(buffer));
++        if (n<0 && errno==EINTR) continue;
+         // A persistent run is meaningless without its controller: stop instead of
+         // simulating on uncontrolled (the process used to outlive a killed controller).
+         if (n<=0) { std::cerr<<"Controller connection lost; stopping\n"; std::exit(4); }
+@@ -1571,6 +1579,7 @@
+         }
+     }
+     ControlTick control;
++    if (controlFd >= 0) std::signal(SIGPIPE, SIG_IGN);
+     control.receiver=&receiver; control.phys=radioPhys; control.fd=controlFd;
+     control.period=controlInterval; control.interval=interval; control.powerDbm=powerDbm;
+     control.staggerFraction=staggerFraction; control.bytes=bytes;

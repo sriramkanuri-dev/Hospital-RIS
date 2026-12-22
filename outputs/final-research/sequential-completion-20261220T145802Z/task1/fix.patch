@@ -1,0 +1,70 @@
+--- NS-3 Simulation/src/hospital_ns3/persistent_hospital.py.before
++++ NS-3 Simulation/src/hospital_ns3/persistent_hospital.py
+@@ -295,6 +295,21 @@
+     return sampling_controls(network, priority_index, ward_scale)
+ 
+ 
++def association_inconsistent(row, delta, enabled):
++    """Direct AP/STA disagreement with undelivered traffic, not a silence timeout.
++
++    A lost association-response ACK can leave the STA associated after the AP
++    discarded its AID. Adaptive backpressure then retries an existing sample
++    without generating a new one. Do not require a new-generation delta here.
++    Exclude the intentional AP release phase of a requested handover.
++    """
++    pending = (row.get('application_pending_packets', 0) > 0
++               or row.get('generated', 0) > row.get('received', 0))
++    return (enabled and row.get('ap_id') is not None
++            and row.get('ap_has_station') == 0 and not row.get('roam_pending', False)
++            and pending and delta.get('received', 0) == 0)
++
++
+ def silent_watchdog_due(row, delta, enabled, threshold, now_s, last_action_s, cooldown_s):
+     """Recover only a live association with no decoded uplink data.
+ 
+@@ -418,6 +433,8 @@
+                         + self.worst_case_tick_j(pid, 1. + args.control_interval) for pid in sim.patients}
+         self.rssi_nominal = {}
+         self.silent_ticks = {pid: 0 for pid in sim.patients}
++        self.inconsistent_ticks = {pid: 0 for pid in sim.patients}
++        self.association_repairs = 0
+         self.last_reassociate_time = {pid: -float('inf') for pid in sim.patients}
+         self.reassociate = set()
+         self.association_targets = {}
+@@ -873,6 +890,17 @@
+             self.mahdrl(rows, deltas, dt)
+         for pid in rows:
+             d = deltas[pid]
++            # Two successive observations exclude a transient association handshake.
++            # This repairs directly observed inconsistent state independently of
++            # the optional no-SINR watchdog and without changing sampling/caps.
++            inconsistent = association_inconsistent(rows[pid], d, self.enabled[pid])
++            self.inconsistent_ticks[pid] = self.inconsistent_ticks[pid] + 1 if inconsistent else 0
++            if (self.inconsistent_ticks[pid] >= 2
++                    and now - self.last_reassociate_time[pid] >= max(5., 4 * self.args.control_interval)):
++                self.reassociate.add(pid)
++                self.inconsistent_ticks[pid] = 0
++                self.last_reassociate_time[pid] = now
++                self.association_repairs += 1
+             # Watchdog (optional): a sensor that keeps generating but delivers nothing to the
+             # server for N consecutive ticks is told to re-associate (association/ARP recovery).
+             silent = silent_watchdog_due(rows[pid], d, self.enabled[pid], self.args.watchdog_ticks,
+@@ -1110,6 +1138,10 @@
+                         'assoc_events': row.get('assoc_events', 0),
+                         'deassoc_events': row.get('deassoc_events', 0),
+                         'ap_has_station': row.get('ap_has_station'),
++                        'application_pending_packets': row.get('application_pending_packets', 0),
++                        'application_submitted': row.get('application_submitted', 0),
++                        'roam_pending': row.get('roam_pending', False),
++                        'reassociate_action': pid in controller.reassociate,
+                         'generated_total': row.get('generated', 0), 'received_total': row.get('received', 0),
+                         'generated_delta': delta.get('generated', 0), 'received_delta': delta.get('received', 0),
+                         'mac_retries_total': row.get('data_mpdu_retries', 0),
+@@ -1307,6 +1339,7 @@
+         'mahdrl_ap_activation': args.mahdrl_ap_activation,
+         'ap_activation_safety_overrides': controller.ap_activation_overrides,
+         'watchdog_reassociations': controller.watchdog_actions,
++        'association_consistency_repairs': controller.association_repairs,
+         'controller_ticks_per_group': [c['controller_ticks'] for c in payload['per_channel']],
+         'generated': gen, 'received': rx, 'pdr': rx / max(1, gen),
+         'mean_aoi_s': float(np.mean([r['mean_aoi_s'] for r in per_patient])),

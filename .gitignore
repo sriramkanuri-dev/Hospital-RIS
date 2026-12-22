@@ -1,0 +1,101 @@
+# Hospital-RIS / MAHDRL source-only repository rules.
+# Generated results stay on disk; they are never committed.
+# See docs/SOURCE_ONLY_MIGRATION_REPORT.md for the inclusion policy.
+
+# ---- Python environments, caches and packaging -------------------------
+.venv/
+.venv-windows/
+venv/
+.project-python/
+.uv-cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Credentials, agent state and local run pointers -------------------
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+.codex/
+.agents/
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+/.dynamic-icu-run
+/.dynamic-icu-*-run
+/.sequential-completion-run
+/.reproduce-*/
+
+# ---- Local training runs (contain the private notification URL) --------
+/runs/
+
+# ---- Reproduction output written by scripts/reproduce_all_results.py ---
+/reproduction-outputs/
+
+# ---- Experimental outputs ----------------------------------------------
+# Everything under outputs/ is generated, except experiment source code,
+# command records, input configurations and the curated reference
+# checkpoints that downstream evaluations load.
+/outputs/**
+!/outputs/**/
+!/outputs/**/*.py
+!/outputs/**/*.sh
+!/outputs/**/*.cc
+!/outputs/**/*.patch
+!/outputs/**/*.diff
+!/outputs/**/*.command.json
+!/outputs/**/command.json
+!/outputs/**/*command*.txt
+!/outputs/**/config/*.json
+!/outputs/**/config/README.txt
+!/outputs/**/best.pt
+!/outputs/final-research/checkpoints/*.pt
+!/outputs/guided-experiments-500/*/latest.pt
+!/outputs/guided-experiments-10000/icu-110-candidate/best.pt
+!/outputs/guided-experiments-10000/icu-110-candidate/latest.pt
+!/outputs/guided-experiments-10000/icu-110-candidate/run-metadata.json
+!/outputs/guided-experiments-10000/icu-110-candidate/candidates/full-actions-lr1e-4-seed42301/best.pt
+!/outputs/guided-experiments-10000/icu-110-candidate/candidates/full-actions-lr1e-4-seed42301/latest.pt
+# pytest scratch copies captured inside supervisor runs are not sources
+/outputs/**/tests/project-tmp/
+/outputs/**/tests/ns3-tmp/
+/outputs/**/__pycache__/
+
+# ---- NS-3 Simulation: generated results, binaries, vendored upstream ---
+/NS-3 Simulation/results/
+/NS-3 Simulation/graphs/
+/NS-3 Simulation/build/
+/NS-3 Simulation/vendor/*
+!/NS-3 Simulation/vendor/patches/
+!/NS-3 Simulation/vendor/ns-3.44.sha256
+/NS-3 Simulation/CLAUDE_FINAL_SMOKE_TEST_REPORT.docx
+/NS-3 Simulation/SMOKE_TEST_PERFORMANCE_REPORT.docx
+
+# ---- Storage-audit data tables (regenerable, machine-specific) ----------
+/docs/storage-audit/*.csv
+/docs/storage-audit/*.json
+
+# ---- Compressed copies created by the storage cleanup -------------------
+/wardrl/hospital/data/*.gz
+
+# ---- Build products, compiled binaries, temporary files ----------------
+build/
+cmake-cache/
+*.o
+*.so
+*.a
+*.exe
+*.dll
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*.log

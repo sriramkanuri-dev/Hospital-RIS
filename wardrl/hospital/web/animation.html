@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital Signal Simulation</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body class="visual"><header><div><h1>Hospital Signal Simulation</h1><span class="muted">Hospital floor plan · schematic projection</span></div><span id="status" role="status">Connecting</span></header>
+<nav aria-label="Simulation view controls">
+<label>Ward <select id="ward"><option value="">All wards</option></select></label>
+<button id="pause">Pause animation</button><button id="fit">Fit view</button><button id="fullscreen">Fullscreen</button>
+<button id="mains">Simulate mains cut</button><button id="icu-ap-fail">Fail ICU AP-1</button>
+<button id="icu-ap-restore">Restore ICU AP-1</button><span id="power-status" class="muted">Power state unavailable</span>
+<label>Playback speed <input id="speed" type="range" min=".25" max="3" value="1" step=".25"></label>
+<label><input id="packets" type="checkbox" checked> Packet events</label>
+<label><input id="energy" type="checkbox" checked> Modeled RF and DC</label>
+</nav>
+<main><div class="legend"><span style="--swatch:#59e1ca">Delivered packet</span><span style="--swatch:#fa7e82">Failed packet</span>
+<span style="--swatch:#f7c76d">Modeled RF charging</span><span style="--swatch:#a89bff">Modeled DC path</span>
+<span style="--swatch:#7d9dbe">Normal bed</span></div>
+<canvas id="map" aria-label="Interactive top-down hospital layout"></canvas>
+<p class="muted">Scroll to zoom and drag to pan. Ward 11 is the ICU; its patients remain Critical by system constraint. RF and DC paths are modeled energy flows; packet paths reflect simulation delivery events.</p></main>
+<script type="module" src="/assets/animation.js"></script></body></html>
