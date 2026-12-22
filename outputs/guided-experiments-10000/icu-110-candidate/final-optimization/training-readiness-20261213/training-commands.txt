@@ -1,0 +1,84 @@
+# MANUAL ONLY — nothing here was executed as training.
+# The warm start creates a new 1,000-update candidate from frozen best.pt.
+# It loads policy weights only, creates a fresh Adam state, resets the candidate
+# update counter to 0, preserves the original checkpoints, and pins the action
+# heads that the persistent ns-3 evaluator cannot execute.
+cd ~/Documents/CNNP/PROJECT
+
+OUT=outputs/guided-experiments-10000/icu-110-candidate/final-optimization/candidates/ns3-domain-adapted-seed42001
+
+# 1. Preflight only: resolve the checkpoint, configuration and action space.
+#    This performs no optimizer step and writes no checkpoint or output folder.
+.venv/bin/python -m wardrl.hospital.train --dry-run \
+  --warm-start-checkpoint outputs/guided-experiments-10000/icu-110-candidate/best.pt \
+  --config configs/hospital_v2_selected.json \
+  --directory "$OUT" --updates 1000 --seed 42001 --profile balanced \
+  --wards 11 --beds 10 --experiment curriculum --joint-control \
+  --adaptive-workload --ns3-compatible-actions \
+  --reuse-channels 3 --min-patient-rate 4200 \
+  --learning-rate 1e-5 --entropy-coef .01 --reward-norm --max-grad-norm .5
+
+# 2. Launch the detached tmux candidate only after explicit authorization.
+scripts/start-training.sh \
+  --warm-start-checkpoint outputs/guided-experiments-10000/icu-110-candidate/best.pt \
+  --config configs/hospital_v2_selected.json \
+  --directory "$OUT" --updates 1000 --seed 42001 --profile balanced \
+  --wards 11 --beds 10 --experiment curriculum --joint-control \
+  --adaptive-workload --ns3-compatible-actions \
+  --reuse-channels 3 --min-patient-rate 4200 \
+  --learning-rate 1e-5 --entropy-coef .01 --reward-norm --max-grad-norm .5
+
+# 3. Monitor.
+tmux attach -t hospital-training
+# From another terminal:
+tail -f "$OUT/metrics.jsonl"
+scripts/monitor-training.sh "$OUT"
+
+# 4. Graceful stop: the trainer finishes the current update, saves, then exits.
+tmux send-keys -t hospital-training C-c
+
+# 5. Resume an interrupted candidate with its original configuration.
+#    --ns3-compatible-actions is also recovered from the checkpoint config, but
+#    passing it keeps the intended provenance explicit.
+scripts/resume-training.sh \
+  --config configs/hospital_v2_selected.json --directory "$OUT" \
+  --updates 1000 --seed 42001 --profile balanced --wards 11 --beds 10 \
+  --experiment curriculum --joint-control --adaptive-workload \
+  --ns3-compatible-actions --reuse-channels 3 --min-patient-rate 4200 \
+  --learning-rate 1e-5 --entropy-coef .01 --reward-norm --max-grad-norm .5
+
+# 6. Matched packet-level evaluation after training completes.
+#    Use the same seed, duration and workload for the candidate, frozen best and
+#    heuristic; a single short run is a diagnostic, not acceptance evidence.
+EVAL=outputs/guided-experiments-10000/icu-110-candidate/final-optimization/training-readiness-20261213/candidate-evaluation
+mkdir -p "$EVAL"
+
+PYTHONPATH="NS-3 Simulation/src" .venv/bin/python -m hospital_ns3.persistent_hospital \
+  --config configs/hospital_v2_selected.json \
+  --output "$EVAL/candidate-seed10001.json" \
+  --binary "NS-3 Simulation/build/hospital-ns3" --seed 10001 \
+  --duration 120 --interval .05 --control-interval .5 --channels 3 \
+  --propagation reflected --controller mahdrl --sampling-profile priority-adaptive \
+  --checkpoint "$OUT/best.pt" --tpc on --charger off \
+  --initial-battery-j 32 --watchdog-ticks 3 --event-trace
+
+PYTHONPATH="NS-3 Simulation/src" .venv/bin/python -m hospital_ns3.persistent_hospital \
+  --config configs/hospital_v2_selected.json \
+  --output "$EVAL/frozen-best-seed10001.json" \
+  --binary "NS-3 Simulation/build/hospital-ns3" --seed 10001 \
+  --duration 120 --interval .05 --control-interval .5 --channels 3 \
+  --propagation reflected --controller mahdrl --sampling-profile priority-adaptive \
+  --checkpoint outputs/guided-experiments-10000/icu-110-candidate/best.pt \
+  --tpc on --charger off --initial-battery-j 32 --watchdog-ticks 3 --event-trace
+
+PYTHONPATH="NS-3 Simulation/src" .venv/bin/python -m hospital_ns3.persistent_hospital \
+  --config configs/hospital_v2_selected.json \
+  --output "$EVAL/heuristic-seed10001.json" \
+  --binary "NS-3 Simulation/build/hospital-ns3" --seed 10001 \
+  --duration 120 --interval .05 --control-interval .5 --channels 3 \
+  --propagation reflected --controller heuristic --sampling-profile priority-adaptive \
+  --tpc on --charger off --initial-battery-j 32 --watchdog-ticks 3 --event-trace
+
+# Optional managed-network variant: add --server-arp-prefill to every arm. It
+# pre-provisions the sensor-to-server ARP entry and removes startup resolution
+# loss without changing packet timing, radio settings or any hardware model.

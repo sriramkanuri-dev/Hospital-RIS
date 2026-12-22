@@ -1,0 +1,39 @@
+66a67,69
+>     if policy == 'fixed-code':
+>         # Controlled ablation: the caller substitutes the requested code afterwards.
+>         return int(learned_code)
+197a201
+>         self.force_codes()
+227a232,241
+>     def force_codes(self):
+>         """Apply ``--ris-policy fixed-code``: every ward uses ``--ris-code`` (controlled ablation)."""
+>         if getattr(self.args, 'ris_policy', 'controller') != 'fixed-code':
+>             return
+>         code = int(self.args.ris_code)
+>         for ward in self.sim.topology.wards:
+>             if not 0 <= code < len(self.sim.radios[ward.id].codebook):
+>                 raise ValueError(f'--ris-code {code} outside the ward {ward.id} codebook')
+>             self.codes[ward.id] = code
+> 
+302a317
+>             self.force_codes()
+393a409
+>         forced = getattr(self.args, 'ris_policy', 'controller') == 'fixed-code'
+400a417,418
+>             if forced:
+>                 self.codes[wid] = int(self.args.ris_code)
+581,582c599,602
+<     ap.add_argument('--ris-policy', choices=('controller', 'geometry-minimax'), default='controller',
+<                     help='controller-selected phase or an explicitly labelled geometry-minimax ablation')
+---
+>     ap.add_argument('--ris-policy', choices=('controller', 'geometry-minimax', 'fixed-code'), default='controller',
+>                     help='controller-selected phase, an explicitly labelled geometry-minimax ablation, or '
+>                          'fixed-code (every ward uses --ris-code; controlled RIS ablation)')
+>     ap.add_argument('--ris-code', type=int, default=None, help='RIS code for --ris-policy fixed-code')
+610a631,632
+>     if (args.ris_policy == 'fixed-code') != (args.ris_code is not None):
+>         ap.error('--ris-code is required with, and only with, --ris-policy fixed-code')
+841c863
+<         'ris_policy': args.ris_policy,
+---
+>         'ris_policy': args.ris_policy, 'ris_code': args.ris_code,

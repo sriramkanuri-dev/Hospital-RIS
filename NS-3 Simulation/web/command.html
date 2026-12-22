@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital Command Centre</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body class="command"><header><div><h1>Hospital Command Centre</h1><span class="muted">Synthetic hospital &nbsp; / &nbsp; <b id="controller">Connecting</b></span></div>
+<div class="toolbar" id="controls"><span id="status" role="status">Connecting</span>
+<button data-command="start">Start</button><button data-command="stop">Stop</button>
+<button data-command="suspend">Suspend transmissions</button><button data-command="resume">Resume transmissions</button>
+<button data-command="restart">Restart</button></div></header>
+<nav id="pages" aria-label="Command centre pages"></nav>
+<main><div id="message" role="status"></div><div id="view"></div></main>
+<script type="module" src="/assets/command.js"></script></body></html>

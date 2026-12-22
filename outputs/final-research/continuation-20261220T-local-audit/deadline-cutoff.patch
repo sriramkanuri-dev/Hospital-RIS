@@ -1,0 +1,13 @@
+--- NS-3 Simulation/src/hospital_ns3/deadline_metrics.py.before
++++ NS-3 Simulation/src/hospital_ns3/deadline_metrics.py
+@@ -22,6 +22,10 @@
+                     generated.setdefault(key, float(row["generation_s"]))
+                 elif row["event"] == "received":
+                     t_rx = float(row["server_receive_s"])
++                    # A full trace may be reused for an earlier observation
++                    # window. Future receptions are unavailable at its cutoff.
++                    if t_rx > observation_end_s:
++                        continue
+                     received[key] = min(received.get(key, float("inf")), t_rx)
+ 
+     by_patient = defaultdict(lambda: {"matured": 0, "violations": 0, "late_received": 0,

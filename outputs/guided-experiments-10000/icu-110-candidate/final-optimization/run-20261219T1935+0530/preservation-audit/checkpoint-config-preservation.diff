@@ -1,0 +1,8 @@
+--- outputs/guided-experiments-10000/icu-110-candidate/final-optimization/run-20261219T1935+0530/preservation-audit/hashes-before.sha256	2026-12-19 19:37:31.585957935 +0530
++++ outputs/guided-experiments-10000/icu-110-candidate/final-optimization/run-20261219T1935+0530/preservation-audit/hashes-after.sha256	2026-12-19 20:08:22.933285572 +0530
+@@ -3,4 +3,4 @@
+ ce7e5668becc9ffde72c6262f66c818e5839bb5819bceb24b7d3e97c97ecb32c  outputs/guided-experiments-10000/icu-110-candidate/metrics.jsonl
+ 9376cf8b0f120da7b20d1cb2304562161b57d6529b1726be79a8f6c814c820ed  configs/hospital_v2_selected.json
+ 68392e1eb864b32b40b4048ac03ba19430c06144e197670e34964aa8e27f5383  outputs/guided-experiments-10000/icu-110-candidate/final-optimization/candidates/config/hospital_v2_candidate_50j_rxfloor.json
+-85bb5bd63bbbd4cbe5ccb3be284789be1588d0769a5920bdde09bc8f1eb8ffd5  NS-3 Simulation/src/cpp/hospital-ns3.cc
++084fd016d6a7ea20eca1c8618e6893698b7aa8ab5d4e8a69fcaea3e0e7515a7f  NS-3 Simulation/src/cpp/hospital-ns3.cc

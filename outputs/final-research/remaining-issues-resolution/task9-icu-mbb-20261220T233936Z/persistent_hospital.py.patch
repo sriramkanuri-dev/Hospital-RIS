@@ -1,0 +1,120 @@
+--- outputs/final-research/remaining-issues-resolution/task9-icu-mbb-20261220T233936Z/baseline-snapshot/persistent_hospital.py	2026-12-21 05:09:36.832169318 +0530
++++ "NS-3 Simulation/src/hospital_ns3/persistent_hospital.py"	2026-12-21 05:20:21.599653438 +0530
+@@ -295,7 +295,7 @@
+     raise ValueError(f'unknown RIS policy {policy!r}')
+ 
+ 
+-def live_minimax_ris_code(gains, active_aps, fallback_code):
++def live_minimax_ris_code(gains, active_aps, fallback_code, allowed=None):
+     """Protect the weakest patient using currently observed large-scale CSI.
+ 
+     gains is codes x patients x APs. A single passive phase is selected per
+@@ -305,7 +305,12 @@
+     active = np.asarray(active_aps, dtype=bool)
+     if not active.any() or gains.shape[1] == 0:
+         return int(fallback_code)
+-    best_ap = np.asarray(gains)[:, :, active].max(axis=2)
++    gains = np.asarray(gains)
++    if allowed is not None:
++        # Association-aware option (Task 9): a patient that the association rule
++        # will keep on its current AP (beds x APs mask) is scored on that AP only.
++        gains = np.where(np.asarray(allowed, dtype=bool)[None], gains, 0.)
++    best_ap = gains[:, :, active].max(axis=2)
+     return int(np.argmax(best_ap.min(axis=1)))
+ 
+ 
+@@ -502,6 +507,10 @@
+         self.dynamics = getattr(sim, 'dynamics', None)
+         self.base_priority = {pid: int(p.priority) for pid, p in sim.patients.items()}
+         self.ap_changes = {'startup': 0, 'forced': 0, 'discretionary': 0}
++        # Task 9 diagnostics (observation only unless the opt-in guards are on).
++        self.association_diagnostics = {'residence_holds_on_infeasible_ap': 0,
++                                        'residence_guard_overrides': 0,
++                                        'ris_association_aware_changes': 0}
+         self.ap_change_log = []
+ 
+     def uplink_feasible(self, gains):
+@@ -781,8 +790,18 @@
+                                                 self.args.propagation)
+             if self.args.ris_policy == 'geometry-live-minimax':
+                 gains = np.stack([self.csi_gains(ward, code) for code in range(len(radio.codebook))])
+-                self.codes[wid] = live_minimax_ris_code(
+-                    gains, [self.ap_available.get((wid, ap), True) for ap in radio.ap_ids], self.codes[wid])
++                active = [self.ap_available.get((wid, ap), True) for ap in radio.ap_ids]
++                allowed = None
++                if getattr(self.args, 'ris_association_aware', 'off') == 'on':
++                    allowed = np.ones(gains.shape[1:], dtype=bool)
++                    for local, bed in enumerate(ward.beds):
++                        current = rows.get(bed.id, {}).get('ap_id')
++                        if (current in radio.ap_ids and self.ap_available.get((wid, current), True)
++                                and now - self.last_ap_change.get(bed.id, 0.) < self.net.min_residence_s):
++                            allowed[local] = [ap == current for ap in radio.ap_ids]
++                unaware = live_minimax_ris_code(gains, active, self.codes[wid])
++                self.codes[wid] = live_minimax_ris_code(gains, active, self.codes[wid], allowed)
++                self.association_diagnostics['ris_association_aware_changes'] += int(self.codes[wid] != unaware)
+             if forced:
+                 self.codes[wid] = int(self.args.ris_code)
+             if getattr(self.args, 'mahdrl_ap_activation', 'off') == 'on':
+@@ -841,6 +860,7 @@
+                 for ap_index, ap_id in enumerate(ap_ids):
+                     if not self.ap_available.get((wid, ap_id), True):
+                         score[ap_index] = -np.inf
++                feasible = None
+                 if self.dynamics is not None:
+                     feasible = self.uplink_feasible(gains[local:local + 1])[0]
+                     if (np.isfinite(score) & feasible).any():
+@@ -853,10 +873,29 @@
+                     min_residence = now - self.last_ap_change.get(pid, 0.) < self.net.min_residence_s
+                     # Residence and hysteresis are safety constraints for every
+                     # learned association mode, not only the "sticky" mode.
+-                    if self.ap_available.get((wid, old), True) and (min_residence or (
++                    hold = self.ap_available.get((wid, old), True) and (min_residence or (
+                             not parity and gains[local, old_index] >= gains[local, best] *
+-                            10 ** (-self.net.handover_hysteresis_db / 10))):
++                            10 ** (-self.net.handover_hysteresis_db / 10)))
++                    if (hold and feasible is not None and not feasible[old_index] and feasible[best]
++                            and best != old_index):
++                        # The controller's own CSI predicts the current uplink cannot be
++                        # decoded while a feasible AP exists: residence/hysteresis would
++                        # hold a genuinely failing link.
++                        self.association_diagnostics['residence_holds_on_infeasible_ap'] += 1
++                        if getattr(self.args, 'residence_guard', 'off') == 'on':
++                            self.association_diagnostics['residence_guard_overrides'] += 1
++                            hold = False
++                    if hold:
+                         best = old_index
++                if os.environ.get('HOSPITAL_ASSOC_DIAG_LOG') and ward.config.kind == 'icu':
++                    # Observation-only Task 9 diagnostic (no effect on decisions).
++                    rssi = self.nominal + 10. * np.log10(np.maximum(gains[local], 1e-30))
++                    with open(os.environ['HOSPITAL_ASSOC_DIAG_LOG'], 'a') as diag:
++                        diag.write(json.dumps({'time_s': now, 'patient_id': pid, 'code': int(self.codes[wid]),
++                            'current_ap': old, 'target_ap': ap_ids[best], 'ap_ids': ap_ids,
++                            'predicted_rssi_dbm': [round(float(x), 2) for x in rssi],
++                            'feasible': None if feasible is None else [bool(x) for x in feasible],
++                            'in_residence': bool(old in ap_ids and now - self.last_ap_change.get(pid, 0.) < self.net.min_residence_s)}) + '\n')
+                 target = ap_ids[best]
+                 if old is None and not recovery_only:
+                     # For a learned association action, use the model's selected
+@@ -1087,6 +1126,13 @@
+                     help='legacy: historical ns-3 scoring (sticky == balanced). parity: the '
+                          'Python training simulator\'s association quality for the learned '
+                          'mode (balanced/sinr/sticky stickiness, additive hysteresis, penalty)')
++    ap.add_argument('--residence-guard', choices=('off', 'on'), default='off',
++                    help='Task 9 opt-in: let a patient leave its AP within the minimum residence '
++                         'time (or hysteresis) when the controller CSI predicts that AP infeasible '
++                         'and a feasible AP exists. off keeps the historical rule.')
++    ap.add_argument('--ris-association-aware', choices=('off', 'on'), default='off',
++                    help='Task 9 opt-in (geometry-live-minimax only): score each RIS code on the '
++                         'current AP for patients held there by the minimum residence time.')
+     ap.add_argument('--mahdrl-packet-caps', choices=('off', 'on'), default='off',
+                     help='on: apply the learned WardAction.max_packets as per-patient ns-3 admission '
+                          'caps, rescaled from the Python step to the controller interval. off keeps '
+@@ -1424,6 +1470,8 @@
+             'ap_failure_events': controller.dynamics.failure_events,
+             'escalation_events': controller.dynamics.escalation_events}),
+         'ap_changes': dict(controller.ap_changes),
++        'association_diagnostics': dict(controller.association_diagnostics),
++        'residence_guard': args.residence_guard, 'ris_association_aware': args.ris_association_aware,
+         'ap_change_log': controller.ap_change_log,
+         'final_ris_codes': {str(k): int(v) for k, v in controller.codes.items()},
+         'final_intervals_s': {str(k): v for k, v in controller.intervals.items()},

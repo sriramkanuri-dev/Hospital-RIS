@@ -1,0 +1,36 @@
+--- outputs/final-research/dynamic-icu-policy-20261220T133717Z/before-persistent_hospital.py	2026-12-20 15:33:21.808301882 +0530
++++ "NS-3 Simulation/src/hospital_ns3/persistent_hospital.py"	2026-12-20 19:14:11.112667828 +0530
+@@ -1024,6 +1024,10 @@
+                     help='on: power learned-inactive APs off/on with the Python _controls rule '
+                          '(ICU standby AP, ap_limit ranking); stations move via the AID-releasing '
+                          'disassociation path')
++    ap.add_argument('--beacon-loss-trigger', type=int, default=0, metavar='BEACONS',
++                    help='opt-in link-failure trigger: a station declares its AP link lost after this many '
++                         'missed beacons (ns3::StaWifiMac::MaxMissedBeacons). 0 (default) keeps the ns-3 '
++                         'default of 10; acknowledged-disassociation and RIS-retune gates are unchanged')
+     ap.add_argument('--watchdog-ticks', type=int, default=0,
+                     help='re-associate a sensor after this many consecutive ticks with packets generated '
+                          'but none delivered (0 disables; default 0 = no recovery beyond ns-3 itself)')
+@@ -1050,6 +1054,12 @@
+     if not args.binary.is_file():
+         ap.error('Build ns-3 first with scripts/build_ns3.sh')
+     settings = HospitalSettings.load(args.config)
++    if args.beacon_loss_trigger:
++        if args.beacon_loss_trigger < 1:
++            ap.error('--beacon-loss-trigger must be >= 1 (0 disables)')
++        if any(a.startswith('ns3::StaWifiMac::MaxMissedBeacons=') for a in args.ns3_attribute):
++            ap.error('--beacon-loss-trigger conflicts with an explicit MaxMissedBeacons --ns3-attribute')
++        args.ns3_attribute = [*args.ns3_attribute, f'ns3::StaWifiMac::MaxMissedBeacons={args.beacon_loss_trigger}']
+     if args.ns3_attribute:
+         os.environ['HOSPITAL_NS3_ATTRIBUTES'] = ' '.join(args.ns3_attribute)
+     args.tpc = settings.network.tx_power_control if args.tpc == 'config' else args.tpc == 'on'
+@@ -1284,7 +1294,8 @@
+         'config': str(args.config.resolve()), 'duration_s': args.duration, 'base_interval_s': args.interval,
+         'control_interval_s': args.control_interval, 'channel_groups': len(payload['per_channel']),
+         'ris_policy': args.ris_policy, 'ris_code': args.ris_code,
+-        'ns3_attributes': list(args.ns3_attribute), 'server_arp_prefilled': server_arp_prefilled,
++        'ns3_attributes': list(args.ns3_attribute), 'beacon_loss_trigger': args.beacon_loss_trigger,
++        'server_arp_prefilled': server_arp_prefilled,
+         'tpc': args.tpc, 'tpc_rule': args.tpc_rule, 'rssi_floor_dbm': args.rssi_floor_dbm,
+         'rssi_margin_db': args.rssi_margin_db, 'tx_target_sinr_linear': settings.network.tx_target_sinr, 'charger': args.charger,
+         'checkpoint': str(args.checkpoint.resolve()) if args.checkpoint else None,

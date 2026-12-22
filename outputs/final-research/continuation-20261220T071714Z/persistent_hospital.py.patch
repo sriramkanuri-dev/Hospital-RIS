@@ -1,0 +1,144 @@
+--- NS-3 Simulation/src/hospital_ns3/persistent_hospital.py.before
++++ NS-3 Simulation/src/hospital_ns3/persistent_hospital.py
+@@ -180,7 +180,8 @@
+ 
+ 
+ def persistent_rate_allocation_caps(choices, wards, ap_of, *, network, control_interval_s,
+-                                    python_step_s, communication_fraction=1.):
++                                    python_step_s, communication_fraction=1., return_rates=False,
++                                    queued_patients=None):
+     """Map rate_fraction, patient_weights and max_packets to ns-3 admission caps.
+ 
+     Uses the Python simulator's own allocator (``HospitalSimulation._allocate``)
+@@ -192,6 +193,9 @@
+     The allocated rate becomes a packet budget per controller interval, rounded
+     up, at least one packet (ns-3 treats 0 as uncapped; the floor prevents
+     starvation). This is application admission shaping, not MAC airtime control.
++    ``return_rates=True`` instead returns exact bit/s, including zero, for the
++    opt-in queued service protocol. ``queued_patients`` excludes idle demand in
++    that mode; it does not change historical admission-cap calculations.
+     """
+     from wardrl.hospital.sim import HospitalSimulation
+     if not control_interval_s > 0 or not python_step_s > 0:
+@@ -213,6 +217,11 @@
+         portion = float(np.clip(fraction, 0., 1.)) if math.isfinite(fraction) else 0.
+         budget = network.ward_rate_bps * portion * communication_fraction
+         aps = [ap_of.get(pid) for pid in pids]
++        if return_rates:
++            # Queued service reserves capacity only for associated demand.
++            # Legacy admission shaping remains unchanged for reproduction.
++            rate_caps = np.where([ap is not None and (queued_patients is None or pid in queued_patients)
++                                  for pid, ap in zip(pids, aps)], rate_caps, 0.)
+         for ap in sorted({ap for ap in aps if ap is not None}):
+             mask = np.array([value == ap for value in aps], dtype=bool)
+             rate_caps[mask] = HospitalSimulation._allocate(
+@@ -220,7 +229,8 @@
+                 network.min_patient_rate_bps)
+         rates = HospitalSimulation._allocate(scores, rate_caps, budget, network.min_patient_rate_bps)
+         for pid, rate in zip(pids, rates):
+-            caps[pid] = max(1, math.ceil(float(rate) * control_interval_s / network.packet_bits - 1e-9))
++            caps[pid] = (float(rate) if return_rates else
++                         max(1, math.ceil(float(rate) * control_interval_s / network.packet_bits - 1e-9)))
+     return caps
+ 
+ 
+@@ -238,12 +248,26 @@
+     """Return learned phase or an explicitly labelled geometry-minimax ablation."""
+     if policy == 'controller':
+         return int(learned_code)
+-    if policy == 'geometry-minimax':
++    if policy in {'geometry-minimax', 'geometry-live-minimax'}:
+         return int(radio.coverage_code(propagation, objective='minimax'))
+     if policy == 'fixed-code':
+         # Controlled ablation: the caller substitutes the requested code afterwards.
+         return int(learned_code)
+     raise ValueError(f'unknown RIS policy {policy!r}')
++
++
++def live_minimax_ris_code(gains, active_aps, fallback_code):
++    """Protect the weakest patient using currently observed large-scale CSI.
++
++    gains is codes x patients x APs. A single passive phase is selected per
++    ward; disabled APs cannot contribute. This is an explicit model-based hybrid,
++    not a modification to any learned weights or a prediction of future fades.
++    """
++    active = np.asarray(active_aps, dtype=bool)
++    if not active.any() or gains.shape[1] == 0:
++        return int(fallback_code)
++    best_ap = np.asarray(gains)[:, :, active].max(axis=2)
++    return int(np.argmax(best_ap.min(axis=1)))
+ 
+ 
+ def patient_sampling_interval(network, priority_index, ward_scale, profile, fixed_interval,
+@@ -668,7 +692,14 @@
+                                  wf, len(radio.codebook), len(ward.access_points), priors.get(ward.id)))
+         with torch.no_grad():
+             actions = self.model.decision(observations, greedy=True)[0]
+-        if getattr(self.args, 'mahdrl_rate_allocation', 'off') == 'on':
++        if getattr(self.args, 'mahdrl_service_allocation', 'off') == 'on':
++            self.service_rates = persistent_rate_allocation_caps(
++                actions, sim.topology.wards, {pid: rows.get(pid, {}).get('ap_id') for pid in sim.patients},
++                network=self.net, control_interval_s=self.args.control_interval,
++                python_step_s=self.net.interval_s, return_rates=True,
++                queued_patients={pid for pid, row in rows.items()
++                                 if row.get('application_pending_packets', 0) > 0})
++        elif getattr(self.args, 'mahdrl_rate_allocation', 'off') == 'on':
+             self.packet_caps = persistent_rate_allocation_caps(
+                 actions, sim.topology.wards, {pid: rows.get(pid, {}).get('ap_id') for pid in sim.patients},
+                 network=self.net, control_interval_s=self.args.control_interval,
+@@ -685,6 +716,10 @@
+             radio = sim.radios[wid]
+             self.codes[wid] = selected_ris_code(self.args.ris_policy, action.code, radio,
+                                                 self.args.propagation)
++            if self.args.ris_policy == 'geometry-live-minimax':
++                gains = np.stack([self.csi_gains(ward, code) for code in range(len(radio.codebook))])
++                self.codes[wid] = live_minimax_ris_code(
++                    gains, [self.ap_available.get((wid, ap), True) for ap in radio.ap_ids], self.codes[wid])
+             if forced:
+                 self.codes[wid] = int(self.args.ris_code)
+             if getattr(self.args, 'mahdrl_ap_activation', 'off') == 'on':
+@@ -876,6 +911,9 @@
+                 **({'patient_reassociate': {str(k): 1 for k in self.reassociate}} if self.reassociate else {}),
+                 **({'patient_packet_caps': {str(pid): int(cap) for pid, cap in self.packet_caps.items()}}
+                    if self.packet_caps else {})}
++        if getattr(self, 'service_rates', None):
++            action['patient_service_bps'] = {str(pid): rate for pid, rate in self.service_rates.items()}
++            action['patient_service_queue_limits'] = {str(pid): self.net.queue_limit for pid in self.service_rates}
+         if self.dynamics is not None:
+             action['patient_link_shadowing_db'] = self.dynamics.link_shadowing_map()
+         if self.dynamics is not None or getattr(self.args, 'mahdrl_ap_activation', 'off') == 'on':
+@@ -953,7 +991,7 @@
+     ap.add_argument('--reward-profile', choices=('primary', 'freshness', 'joint', 'curriculum-joint'),
+                     default='curriculum-joint',
+                     help='diagnostic uses the exact shared PPO reward variant; selected 10k model used curriculum-joint')
+-    ap.add_argument('--ris-policy', choices=('controller', 'geometry-minimax', 'fixed-code'), default='controller',
++    ap.add_argument('--ris-policy', choices=('controller', 'geometry-minimax', 'geometry-live-minimax', 'fixed-code'), default='controller',
+                     help='controller-selected phase, an explicitly labelled geometry-minimax ablation, or '
+                          'fixed-code (every ward uses --ris-code; controlled RIS ablation)')
+     ap.add_argument('--ris-code', type=int, default=None, help='RIS code for --ris-policy fixed-code')
+@@ -976,6 +1014,8 @@
+                     help='on: apply the learned WardAction.max_packets as per-patient ns-3 admission '
+                          'caps, rescaled from the Python step to the controller interval. off keeps '
+                          'historical runs unchanged')
++    ap.add_argument('--mahdrl-service-allocation', choices=('off', 'on'), default='off',
++                    help='queued fractional application service; legacy admission shaping remains separate')
+     ap.add_argument('--mahdrl-rate-allocation', choices=('off', 'on'), default='off',
+                     help='on: apply learned rate_fraction, patient_weights and max_packets through the '
+                          'Python allocator as per-patient ns-3 admission budgets (supersedes '
+@@ -995,6 +1035,8 @@
+                     help='publish live telemetry every N controller ticks (default 1); '
+                          'final telemetry is always published')
+     args = ap.parse_args(argv)
++    if args.mahdrl_service_allocation == 'on' and (args.mahdrl_rate_allocation == 'on' or args.mahdrl_packet_caps == 'on'):
++        ap.error('queued service and legacy admission caps are alternative mechanisms')
+     if args.duration <= 0 or args.interval <= 0 or args.control_interval <= 0:
+         ap.error('duration, interval and control interval must be positive')
+     if args.control_interval > args.duration:
+@@ -1250,6 +1292,7 @@
+         'mahdrl_association': args.mahdrl_association,
+         'mahdrl_packet_caps': args.mahdrl_packet_caps,
+         'mahdrl_rate_allocation': args.mahdrl_rate_allocation,
++        'mahdrl_service_allocation': args.mahdrl_service_allocation,
+         'mahdrl_ap_activation': args.mahdrl_ap_activation,
+         'ap_activation_safety_overrides': controller.ap_activation_overrides,
+         'watchdog_reassociations': controller.watchdog_actions,

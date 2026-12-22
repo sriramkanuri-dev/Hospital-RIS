@@ -1,0 +1,71 @@
+--- NS-3 Simulation/src/hospital_ns3/persistent_hospital.py.before
++++ NS-3 Simulation/src/hospital_ns3/persistent_hospital.py
+@@ -56,6 +56,11 @@
+     return 10 * math.log10(settings.radio.sensor_power_w / 1e-3)
+ 
+ 
++def policy_observed_ris_code(requested_codes, applied_codes, ward_id):
++    """The observation describes physical state, including deferred RIS commands."""
++    return int(applied_codes.get(ward_id, requested_codes[ward_id]))
++
++
+ def policy_ap_feature(ap_id, ap_ids):
+     """Encode AP identity like the training observation (ID, not list index)."""
+     return float(ap_id or 0) / max(1, len(ap_ids)) if ap_id in ap_ids else 0.
+@@ -93,7 +98,7 @@
+ 
+ 
+ def ns3_reward_snapshot(settings, sim, rows, deltas, energy_rows, ap_available, duty,
+-                        enabled, debt, now_s, dt):
++                        enabled, debt, now_s, dt, applied_codes=None):
+     """Map persistent ns-3 observations to the shared training reward schema.
+ 
+     Application deliveries and unique first MAC transmissions define the packet
+@@ -145,7 +150,7 @@
+             'queue': float(row.get('application_pending_packets', 0.)),
+             'interference_w': interference,
+         })
+-    ward_controls = {ward.id: {'code': int(sim.ward_controls.get(ward.id, {}).get('code', 0)),
++    ward_controls = {ward.id: {'code': int((applied_codes or {}).get(ward.id, sim.ward_controls.get(ward.id, {}).get('code', 0))),
+                                'charging_w': settings.radio.max_charging_w * float(duty[ward.id])}
+                      for ward in sim.topology.wards}
+     active = {ward.id: [ap for ap in ward.access_points if ap_available.get((ward.id, ap), True)]
+@@ -453,6 +458,9 @@
+         self.codes = {w.id: WardRadio(w, settings.radio).coverage_code(args.propagation, objective='minimax')
+                       for w in sim.topology.wards}
+         self.force_codes()
++        # Initial phase is the geometry plan passed to ns-3; later endpoint
++        # observations update this independently of requested commands.
++        self.applied_codes = dict(self.codes)
+         self.intervals = {w.id: args.interval for w in sim.topology.wards}
+         self.sampling_scales = {w.id: 1. for w in sim.topology.wards}
+         self.patient_sampling_intervals = {pid: patient_sampling_interval(
+@@ -704,7 +712,8 @@
+             priors = {item[0]: item[6] for item in training_observe(sim, sim.snapshot(), True)}
+         for ward in sim.topology.wards:
+             features = []; ids = []
+-            radio = sim.radios[ward.id]; code = self.codes[ward.id]
++            radio = sim.radios[ward.id]
++            code = policy_observed_ris_code(self.codes, self.applied_codes, ward.id)
+             gains = self.csi_gains(ward, code)
+             ap_ids = list(ward.access_points)
+             for local, bed in enumerate(ward.beds):
+@@ -860,6 +869,8 @@
+ 
+     # ----- one barrier tick for the whole hospital -----
+     def tick(self, states):
++        for state in states.values():
++            self.applied_codes.update({int(w): int(c) for w, c in state.get('applied_ris_codes', {}).items()})
+         now = float(next(iter(states.values()))['time_s'])
+         dt = now - self.last_time
+         self.last_time = now
+@@ -904,7 +915,8 @@
+         self.last_energy_rows = energy_rows
+         reward_snapshot, self.reward_debt = ns3_reward_snapshot(
+             self.settings, self.sim, rows, deltas, energy_rows, self.ap_available,
+-            self.duty, self.enabled, self.reward_debt, now - 1., dt)
++            self.duty, self.enabled, self.reward_debt, now - 1., dt,
++            applied_codes=self.applied_codes)
+         if self.reward_previous is None:
+             reward_previous = {'time_s': max(0., now - 1. - dt), 'patients': [
+                 {'id': pid, 'attempted': 0., 'received': 0., 'handovers': 0.,

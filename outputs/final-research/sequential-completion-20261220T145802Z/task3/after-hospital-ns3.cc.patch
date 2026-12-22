@@ -1,0 +1,10 @@
+--- NS-3 Simulation/src/cpp/hospital-ns3.cc.before
++++ NS-3 Simulation/src/cpp/hospital-ns3.cc
+@@ -1031,6 +1031,7 @@
+             Mac48Address::ConvertFrom(stream->staMac->GetAddress())).has_value() ? 1 : 0);
+         state
+              <<",\"latest_generation_s\":"<<stream->lastGeneration
++             <<",\"last_application_send_s\":"<<std::max(1.,stream->lastApplicationSend)
+              <<",\"application_pending_packets\":"<<stream->applicationPending.size()
+              <<",\"roam_pending\":"<<stream->disassociationPending
+              <<",\"roam_ack\":"<<stream->disassociationAcked

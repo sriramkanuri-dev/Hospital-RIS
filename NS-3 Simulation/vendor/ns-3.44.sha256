@@ -1,0 +1,12 @@
+# Upstream ns-3.44 source archive used for every recorded experiment.
+# Archive top-level directory: ns-3-dev-ns-3.44/
+14539f7e73d54788514597c03f110d2cf9a251386543bd389b28bf9ab122e58e  ns-3.44.tar.gz
+# Upstream (unpatched) hashes of the files touched by patches/ns-3.44-hospital.patch
+# and by scripts/build_recovery_library.py. Used when the archive hash differs.
+02f9a42a9caf39d797db06c2778a7b13790339807634f03373d98b07e2fc5e7f  src/wifi/model/ap-wifi-mac.cc
+af3beb3010ed3e7dee7feeafce4f299b7d1377f487b3f800c90a45d73e742574  src/wifi/model/mpdu-aggregator.cc
+7b3cb1b05bb26389502786bce71f5ef05a738ec8d2884a967ec0111bbccf79d3  src/wifi/model/block-ack-manager.cc
+9252ef6f92053120b7431c8b3b3e863892cbc7db83bb278b4e16aee66c2ae318  src/wifi/model/ht/ht-frame-exchange-manager.cc
+# Hashes after applying patches/ns-3.44-hospital.patch (the recorded experiment state)
+9a3d79c97159272dfa0ade7478b0bd270d0b81fec255401a764697333baa1826  patched:src/wifi/model/ap-wifi-mac.cc
+4cfad3660c22592fdd88f084f4e1bf5275526681f05203af9cbcfdb6ab31ce9b  patched:src/wifi/model/mpdu-aggregator.cc

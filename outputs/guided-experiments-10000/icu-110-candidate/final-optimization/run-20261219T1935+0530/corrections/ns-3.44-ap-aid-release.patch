@@ -1,0 +1,70 @@
+--- /dev/fd/63	2026-12-19 20:03:47.170175014 +0530
++++ "NS-3 Simulation/vendor/ns-3.44-src/src/wifi/model/ap-wifi-mac.cc"	2026-12-19 19:53:56.374219789 +0530
+@@ -2087,33 +2087,43 @@
+             }
+             case WIFI_MAC_MGT_DISASSOCIATION: {
+                 NS_LOG_DEBUG("Disassociation received from " << from);
+-                GetWifiRemoteStationManager(linkId)->RecordDisassociated(from);
++                auto manager = GetWifiRemoteStationManager(linkId);
++                const auto aid = manager->GetAssociationId(from);
++                if (aid == SU_STA_ID)
++                {
++                    NS_LOG_DEBUG("Station " << from << " is not associated");
++                    return;
++                }
+                 auto& staList = GetLink(linkId).staList;
+-                for (auto it = staList.begin(); it != staList.end(); ++it)
++                auto it = staList.find(aid);
++                if (it != staList.end() && it->second == from)
+                 {
+-                    if (it->second == from)
++                    const auto address = manager->GetMldAddress(from).value_or(from);
++                    // Log while the iterator is valid. The upstream 3.44 code
++                    // erased `it` and then dereferenced it, which is undefined.
++                    m_deAssocLogger(aid, address);
++                    staList.erase(it);
++                    // Release the AID reservation as well as the station-list
++                    // slot. Without this, returning stations eventually hit
++                    // "AID already present" and repeated roam exhausts 1..2007.
++                    m_aidToMldOrLinkAddress.erase(aid);
++                    manager->RecordDisassociated(from);
++                    if (manager->GetDsssSupported(from) &&
++                        !manager->GetErpOfdmSupported(from))
++                    {
++                        GetLink(linkId).numNonErpStations--;
++                    }
++                    if (!manager->GetHtSupported(from) &&
++                        !manager->GetStationHe6GhzCapabilities(from))
++                    {
++                        GetLink(linkId).numNonHtStations--;
++                    }
++                    UpdateShortSlotTimeEnabled(linkId);
++                    UpdateShortPreambleEnabled(linkId);
++                    StaSwitchingToActiveModeOrDeassociated(from, linkId);
++                    if (m_gcrManager)
+                     {
+-                        staList.erase(it);
+-                        m_deAssocLogger(it->first, it->second);
+-                        if (GetWifiRemoteStationManager(linkId)->GetDsssSupported(from) &&
+-                            !GetWifiRemoteStationManager(linkId)->GetErpOfdmSupported(from))
+-                        {
+-                            GetLink(linkId).numNonErpStations--;
+-                        }
+-                        if (!GetWifiRemoteStationManager(linkId)->GetHtSupported(from) &&
+-                            !GetWifiRemoteStationManager(linkId)->GetStationHe6GhzCapabilities(
+-                                from))
+-                        {
+-                            GetLink(linkId).numNonHtStations--;
+-                        }
+-                        UpdateShortSlotTimeEnabled(linkId);
+-                        UpdateShortPreambleEnabled(linkId);
+-                        StaSwitchingToActiveModeOrDeassociated(from, linkId);
+-                        if (m_gcrManager)
+-                        {
+-                            m_gcrManager->NotifyStaDeassociated(from);
+-                        }
+-                        break;
++                        m_gcrManager->NotifyStaDeassociated(address);
+                     }
+                 }
+                 return;

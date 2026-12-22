@@ -1,0 +1,42 @@
+--- /home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/vendor/ns-3.44-src/src/wifi/model/ht/ht-frame-exchange-manager.cc
++++ /home/ideapad/Documents/CNNP/PROJECT/outputs/final-research/sequential-completion-20261220T145802Z/task4/private-wifi/source/ht-frame-exchange-manager.cc
+@@ -33,6 +33,9 @@
+ 
+ namespace ns3
+ {
++static uint64_t hospitalMissingBaResponses=0;
++extern "C" uint64_t hospital_missing_ba_delba_count() {return hospitalMissingBaResponses;}
++
+ 
+ NS_LOG_COMPONENT_DEFINE("HtFrameExchangeManager");
+ 
+@@ -1864,6 +1867,29 @@
+             if (!agreement)
+             {
+                 NS_LOG_DEBUG("There's not a valid agreement for this BlockAckReq");
++                // A single-TID unicast peer needs DELBA recovery, not an
++                // unanswered BAR loop. Queue through normal MAC access/retry.
++                if (!blockAckReq.IsGcr()) {
++                    auto queue = m_mac->GetQosTxop(tid)->GetWifiMacQueue();
++                    const WifiContainerQueueId id(WIFI_MGT_QUEUE, WIFI_UNICAST, sender, std::nullopt);
++                    Ptr<WifiMpdu> queued;
++                    bool alreadyQueued = false;
++                    while ((queued = queue->PeekByQueueId(id, queued))) {
++                        if (!queued->GetHeader().IsAction()) continue;
++                        auto packet = queued->GetPacket()->Copy();
++                        WifiActionHeader action;
++                        packet->RemoveHeader(action);
++                        if (action.GetCategory() != WifiActionHeader::BLOCK_ACK ||
++                            action.GetAction().blockAck != WifiActionHeader::BLOCK_ACK_DELBA) continue;
++                        MgtDelBaHeader delba;
++                        packet->PeekHeader(delba);
++                        if (!delba.IsByOriginator() && delba.GetTid()==tid) {alreadyQueued=true;break;}
++                    }
++                    if (!alreadyQueued) {
++                        SendDelbaFrame(sender, tid, false, std::nullopt);
++                        ++hospitalMissingBaResponses;
++                    }
++                }
+                 return;
+             }
+ 

@@ -1,0 +1,17 @@
+60c60,62
+<     # message is at 1.05 s; service wakes at 1.10..6.95 s (118 decisions).
+---
+>     # message is at 1.05 s; as in Python's step, that interval's credit is
+>     # spent at once, so service decides at 1.05..6.95 s (119 decisions;
+>     # before the 2026-12-20 phase fix it started one quantum late at 1.10 s).
+63c65
+<     for _ in range(118):
+---
+>     for _ in range(119):
+72a75,76
+>     # A valid newest-first delivery supersedes older queued samples (Python
+>     # discards them); overflow drops and superseded samples are counted apart.
+74c78
+<                r["service_queue_dropped"] for r in final)
+---
+>                r["service_queue_dropped"] + r["service_superseded"] for r in final)

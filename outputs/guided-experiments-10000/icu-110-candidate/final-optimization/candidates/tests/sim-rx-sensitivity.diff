@@ -1,0 +1,110 @@
+--- /tmp/claude-1000/s/423073581011/sim.before.py	2026-12-13 19:38:31.332616532 +0530
++++ wardrl/hospital/sim.py	2026-12-13 19:40:24.812309026 +0530
+@@ -381,6 +381,13 @@
+     reuse_channels: int = 1
+     reliability_exponent: float = .5
+     max_attempts_per_interval: int = 8
++    # Receiver sensitivity (ns-3 evidence: ThresholdPreambleDetectionModel ignores
++    # frames below -82 dBm whatever their SINR). None preserves the historical
++    # SINR-only model. When set, transmit power control keeps the received power
++    # at least ``rx_sensitivity_margin_db`` above the floor, and a frame whose
++    # received power is below the floor is not decoded.
++    rx_sensitivity_dbm: float | None = None
++    rx_sensitivity_margin_db: float = 3.
+     # Infrastructure power model
+     ap_power_w: float = 8.
+     switch_power_w: float = 5.
+@@ -425,6 +432,10 @@
+             raise ValueError("Invalid reliability exponent")
+         if type(self.max_attempts_per_interval) is not int or self.max_attempts_per_interval < 1:
+             raise ValueError("Invalid attempt limit")
++        if self.rx_sensitivity_dbm is not None and not (isfinite(self.rx_sensitivity_dbm)
++                                                        and isfinite(self.rx_sensitivity_margin_db)
++                                                        and self.rx_sensitivity_margin_db >= 0):
++            raise ValueError("Invalid receiver sensitivity")
+         if not 0 < self.adaptive_trigger_fraction <= 2:
+             raise ValueError("adaptive_trigger_fraction must be in (0, 2]")
+         if self.patient_aoi_target_s is not None and not (
+@@ -859,6 +870,14 @@
+             1. if abs(rf.charging_hz - rf.communication_hz) < rf.bandwidth_hz / 2
+             else 10 ** (-rf.adjacent_isolation_db / 10))
+         noise = noise_power_w(rf.bandwidth_hz, 7.)
++        sensitivity_w = (None if config.rx_sensitivity_dbm is None
++                         else 1e-3 * 10 ** (config.rx_sensitivity_dbm / 10))
++
++        def detected(index, ap_index):
++            # Frames below the receiver floor are not detected (always true when disabled).
++            if sensitivity_w is None or ap_index is None:
++                return True
++            return rf.sensor_power_w * power_scale[index] * gains[index, ap_index] >= sensitivity_w
+         interference = charge_w * radio.charger_gain[code] * leak
+         wall_gain = 10 ** (-rf.interward_wall_db / 10)
+         channel = (ward.id - 1) % config.reuse_channels
+@@ -1026,6 +1045,12 @@
+             if active:
+                 def quality(ap, index=index):
+                     local = np.log1p(sinr[index, radio.ap_ids.index(ap)])
++                    if (sensitivity_w is not None and rf.sensor_power_w * gains[index, radio.ap_ids.index(ap)]
++                            < sensitivity_w * 10 ** (config.rx_sensitivity_margin_db / 10)):
++                        # As in ns-3, a station cannot hold an association with an AP
++                        # whose frames arrive below the preamble-detection floor
++                        # (with the TPC margin). Such APs rank below every usable one.
++                        return -1e6 + local
+                     if association_mode == "sinr":
+                         # Best instantaneous link; may concentrate load.
+                         value = local * (1.15 if ap == previous else 1.)
+@@ -1070,8 +1095,14 @@
+                 # Turn the power down until the link sits at the SINR target,
+                 # never below 5 % of nominal. The success probability is then
+                 # computed from this lower effective SINR.
+-                power_scale[index] = float(np.clip(config.tx_target_sinr /
+-                                                   max(signal, 1e-12), .05, 1.))
++                target = config.tx_target_sinr / max(signal, 1e-12)
++                if sensitivity_w is not None:
++                    # Receiver-aware rule (same as the persistent ns-3 controller):
++                    # also stay margin dB above the preamble-detection floor.
++                    nominal_rx = rf.sensor_power_w * gains[index, radio.ap_ids.index(patient.ap)]
++                    target = max(target, sensitivity_w * 10 ** (config.rx_sensitivity_margin_db / 10)
++                                 / max(nominal_rx, 1e-30))
++                power_scale[index] = float(np.clip(target, .05, 1.))
+                 signal = signal * power_scale[index]
+             tx_cost = (config.transmit_j * power_scale[index] + config.reception_j
+                        + (config.active_w * config.tx_active_extra_s if config.duty_cycling else 0.))
+@@ -1093,7 +1124,8 @@
+             multiplier = patient_weights.get(bed.id, 1.)
+             multiplier = float(np.clip(multiplier, .1, 10.)) if isfinite(multiplier) else 1.
+             fairness = (now - patient.last_service_s) / max(config.deadlines_s)
+-            expected = bpsk_packet_success(signal, config.packet_bits)
++            expected = (bpsk_packet_success(signal, config.packet_bits)
++                        if detected(index, radio.ap_ids.index(patient.ap)) else 0.)
+             scores[index] = self._score(policy, patient, signal, draws[index], now, expected) * multiplier
+             if policy in {"aoi", "aoi_reliability"}:
+                 scores[index] += fairness + patient.violation_debt / 10
+@@ -1152,7 +1184,7 @@
+                 ap_powered = (self.infrastructure_power is None
+                               or self.infrastructure_power.ap_powered.get((ward.id, patient.ap), False))
+                 link_available = server_available and ap_powered and patient.ap is not None
+-                success = (link_available and delivery_draws[index, received]
++                success = (link_available and detected(index, ap_index) and delivery_draws[index, received]
+                            < bpsk_packet_success(signal, config.packet_bits))
+                 received += 1
+                 self.events.append({"time_s": attempt_time, "ward": ward.id, "bed": bed.id, "ap": patient.ap,
+@@ -1215,7 +1247,7 @@
+                     spending[index] += tx_cost
+                     patient.buffered_attempted += 1
+                     received += 1
+-                    success = (delivery_draws[index, received - 1]
++                    success = (detected(index, ap_index) and delivery_draws[index, received - 1]
+                                < bpsk_packet_success(signal, config.packet_bits))
+                     self.events.append({"time_s": buffer_time, "ward": ward.id, "bed": bed.id,
+                         "ap": patient.ap, "kind": "buffered_packet", "delivered": bool(success),
+@@ -1269,7 +1301,8 @@
+             patient.violation_debt = min(10., max(0., debt + int(violation) - config.lyapunov_violation_target))
+             used_airtime = (min(communication_fraction, (received * config.packet_bits) / (achievable[index] * dt))
+                             if received and achievable[index] > 0 else 0.)
+-            selected_success = bpsk_packet_success(signal, config.packet_bits)
++            selected_success = (bpsk_packet_success(signal, config.packet_bits)
++                                if detected(index, ap_index) else 0.)
+             patient.telemetry = {
+                 "decode_outage_proxy": bpsk_packet_success(float(best_snr[index]), config.packet_bits) < .5,
+                 "code_recovery_proxy": selected_success < .5 <= bpsk_packet_success(

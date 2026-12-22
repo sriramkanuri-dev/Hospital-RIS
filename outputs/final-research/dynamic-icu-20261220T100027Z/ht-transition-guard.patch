@@ -1,0 +1,18 @@
+--- NS-3 Simulation/vendor/ns-3.44-src/src/wifi/model/mpdu-aggregator.cc.before
++++ NS-3 Simulation/vendor/ns-3.44-src/src/wifi/model/mpdu-aggregator.cc
+@@ -177,7 +177,14 @@
+     }
+     else if (modulation == WIFI_MOD_CLASS_HT)
+     {
+-        NS_ABORT_MSG_IF(!htCapabilities, "HT Capabilities element not received for " << recipient);
++        // A queued transmission may outlive disassociation, which removes the
++        // peer capability record. No capability means no negotiated A-MPDU;
++        // let the normal MAC lifecycle handle the outstanding frame instead of
++        // aborting the entire simulation during association recovery.
++        if (!htCapabilities)
++        {
++            return 0;
++        }
+ 
+         maxAmpduSize = std::min(maxAmpduSize, htCapabilities->GetMaxAmpduLength());
+     }

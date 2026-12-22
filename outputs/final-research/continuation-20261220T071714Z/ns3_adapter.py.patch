@@ -1,0 +1,11 @@
+--- NS-3 Simulation/src/hospital_ns3/ns3_adapter.py.before
++++ NS-3 Simulation/src/hospital_ns3/ns3_adapter.py
+@@ -386,6 +386,8 @@
+                            ("patient_sampling_thresholds_s", "station_sampling_thresholds_s"),
+                            ("patient_sampling_cooldowns_s", "station_sampling_cooldowns_s"),
+                            ("patient_packet_caps", "station_packet_caps"),
++                           ("patient_service_bps", "station_service_bps"),
++                           ("patient_service_queue_limits", "station_service_queue_limits"),
+                            ("patient_priority_tids", "station_priority_tids")):
+         values = action.pop(source, None)
+         if values:

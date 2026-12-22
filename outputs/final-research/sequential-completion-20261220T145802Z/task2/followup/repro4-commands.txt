@@ -1,0 +1,16 @@
+# env HOSPITAL_LIFECYCLE_TRACE=<OUT>/repro4-<seed>-lifecycle
+.venv/bin/python -c 'import sys,json
+from pathlib import Path
+from hospital_ns3 import persistent_hospital as m
+out=Path(sys.argv[sys.argv.index('"'"'--output'"'"')+1]).with_suffix('"'"'.raw-icu.jsonl'"'"')
+original=m.HospitalController.tick
+def tick(self,states):
+ with out.open('"'"'a'"'"') as f:
+  for state in states.values():
+   for row in state['"'"'per_patient'"'"']:
+    if 101<=int(row['"'"'patient_id'"'"'])<=110:
+     f.write(json.dumps(dict(time_s=state['"'"'time_s'"'"'],applied_ris_codes=state.get('"'"'applied_ris_codes'"'"'),**row))+'"'"'\n'"'"')
+ return original(self,states)
+m.HospitalController.tick=tick
+m.main(sys.argv[1:])
+' --config /home/ideapad/Documents/CNNP/PROJECT/outputs/guided-experiments-10000/icu-110-candidate/final-optimization/candidates/dynamic-20261214/config/hospital_v2_dynamic_50j_rxfloor.json --output /home/ideapad/Documents/CNNP/PROJECT/outputs/final-research/sequential-completion-20261220T145802Z/task2/followup/repro4-97412.json --duration 60 --interval .05 --control-interval .5 --sampling-profile priority-adaptive --charger off --initial-battery-j 50 --server-arp-prefill --seed 97412 --controller mahdrl --event-trace --channels 3 --propagation reflected --tpc on --watchdog-ticks 3 --checkpoint /home/ideapad/Documents/CNNP/PROJECT/outputs/guided-experiments-10000/icu-110-candidate/best.pt --mahdrl-rate-allocation on --mahdrl-ap-activation on --mahdrl-association parity --ris-policy geometry-live-minimax --binary /home/ideapad/Documents/CNNP/PROJECT/outputs/final-research/sequential-completion-20261220T145802Z/task2/lifecycle-trace-hospital-ns3 --control-interval .25

@@ -1,0 +1,218 @@
+--- /tmp/claude-1000/s/423073581011/persistent_hospital.before-dynamic.py	2026-12-14 04:54:02.553798773 +0530
++++ "NS-3 Simulation/src/hospital_ns3/persistent_hospital.py"	2026-12-14 05:32:09.116592547 +0530
+@@ -103,9 +103,14 @@
+     former implementation repeatedly disassociated such stations and flushed
+     their stable same-subnet ARP entry, preventing IP delivery.
+     """
++    # A second, directly observed failure mode: the station believes it is associated
++    # but the AP's association table does not contain it (lost association handshake
++    # under fading). Its data frames then decode at the AP PHY (sinr_samples > 0) and
++    # are discarded by the AP MAC, so the SINR-based test alone never fires.
++    unknown_to_ap = row.get('ap_has_station') == 0
+     return (threshold > 0 and enabled and row.get('ap_id') is not None
+             and delta.get('generated', 0) > 0 and delta.get('received', 0) == 0
+-            and delta.get('sinr_samples', 0) == 0
++            and (delta.get('sinr_samples', 0) == 0 or unknown_to_ap)
+             and now_s - last_action_s >= cooldown_s)
+ 
+ 
+@@ -227,6 +232,40 @@
+         self.tick_rows = 0
+         self.last_energy_rows = {}
+         self.objective = 'minimax'
++        # Shared dynamic scenario (wardrl.hospital.dynamics), None for static configurations.
++        self.dynamics = getattr(sim, 'dynamics', None)
++        self.base_priority = {pid: int(p.priority) for pid, p in sim.patients.items()}
++        self.ap_changes = {'startup': 0, 'forced': 0, 'discretionary': 0}
++        self.ap_change_log = []
++
++    def uplink_feasible(self, gains):
++        """Boolean (beds x APs): predicted uplink RSSI at nominal power reaches the
++        receiver floor plus margin, i.e. the AP can decode the station's frames."""
++        floor = self.args.rssi_floor_dbm + self.args.rssi_margin_db
++        return self.nominal + 10. * np.log10(np.maximum(gains, 1e-30)) >= floor
++
++    def failure_aware_code(self, ward):
++        """RIS code maximising the worst patient's best *available* AP gain (CSI included)."""
++        radio = self.sim.radios[ward.id]
++        available = [i for i, ap in enumerate(radio.ap_ids) if self.ap_available.get((ward.id, ap), True)]
++        if not available:
++            return self.codes[ward.id]
++        scores = [float(np.min(np.max(self.csi_gains(ward, code)[:, available], axis=1)))
++                  for code in range(len(radio.codebook))]
++        return int(np.argmax(scores))
++
++    def csi_gains(self, ward, code):
++        """Channel power gains (beds x APs) the controllers may use for this code.
++
++        Static configurations: the geometry/RIS model only (historical behaviour).
++        Dynamic scenario: the same model times the scenario's current large-scale
++        shadowing, i.e. identical channel-state information for every controller.
++        """
++        radio = self.sim.radios[ward.id]
++        gains = np.abs(radio.communication(code)) ** 2
++        if self.dynamics is not None:
++            gains = gains * self.dynamics.ward_shadow_linear(ward.id, [bed.id for bed in ward.beds], radio.ap_ids)
++        return gains
+ 
+     # ----- helpers -----
+     def force_codes(self):
+@@ -315,6 +354,12 @@
+                                                                                  objective=objective)
+                           for w in self.sim.topology.wards}
+             self.force_codes()
++        if self.dynamics is not None and getattr(self.args, 'ris_policy', 'controller') == 'controller':
++            # Failover support: while an AP of a ward is down, re-aim the ward's RIS at the
++            # remaining APs (worst-patient best-available-AP gain). Static runs never reach this.
++            for ward in self.sim.topology.wards:
++                if any(not self.ap_available.get((ward.id, ap), True) for ap in ward.access_points):
++                    self.codes[ward.id] = self.failure_aware_code(ward)
+         # Association uses modeled channel gain, offered patient load, live AP
+         # availability, and the configured hysteresis/residence constraints.
+         # The resulting target remains a request until ns-3 confirms it by an
+@@ -324,7 +369,7 @@
+             ap_ids = list(ward.access_points)
+             if len(ap_ids) < 2:
+                 continue
+-            gains = np.abs(self.sim.radios[ward.id].communication(self.codes[ward.id])) ** 2
++            gains = self.csi_gains(ward, self.codes[ward.id])
+             load = np.zeros(len(ap_ids), dtype=float)
+             bed_ids = [bed.id for bed in ward.beds]
+             for pid in bed_ids:
+@@ -340,6 +385,12 @@
+                     continue
+                 congestion_db = 10. * np.log10(1. + load[local_ap] / max(self.net.ap_rate_bps, 1.))
+                 scores[:, local_ap] = 10. * np.log10(np.maximum(gains[:, local_ap], 1e-30)) - congestion_db
++            if self.dynamics is not None:
++                # Never steer a station to an AP it cannot reach on the uplink (unless none can).
++                feasible = self.uplink_feasible(gains)
++                for local in range(len(bed_ids)):
++                    if (np.isfinite(scores[local]) & feasible[local]).any():
++                        scores[local, ~feasible[local]] = -np.inf
+             for local, pid in enumerate(bed_ids):
+                 old = rows.get(pid, {}).get('ap_id')
+                 if not np.isfinite(scores[local]).any():
+@@ -369,7 +420,7 @@
+         for ward in sim.topology.wards:
+             features = []; ids = []
+             radio = sim.radios[ward.id]; code = self.codes[ward.id]
+-            gains = np.abs(radio.communication(code)) ** 2
++            gains = self.csi_gains(ward, code)
+             ap_ids = list(ward.access_points)
+             for local, bed in enumerate(ward.beds):
+                 pid = bed.id; item = rows.get(pid, {}); d = deltas.get(pid, {k: 0. for k in COUNTERS})
+@@ -433,7 +484,7 @@
+             if not ap_ids:
+                 continue
+             bed_ids = [bed.id for bed in ward.beds]
+-            gains = np.abs(radio.communication(self.codes[wid])) ** 2
++            gains = self.csi_gains(ward, self.codes[wid])
+             usage = np.zeros(len(ap_ids), dtype=float)
+             current = {}
+             for local, pid in enumerate(bed_ids):
+@@ -451,6 +502,10 @@
+                 for ap_index, ap_id in enumerate(ap_ids):
+                     if not self.ap_available.get((wid, ap_id), True):
+                         score[ap_index] = -np.inf
++                if self.dynamics is not None:
++                    feasible = self.uplink_feasible(gains[local:local + 1])[0]
++                    if (np.isfinite(score) & feasible).any():
++                        score[~feasible] = -np.inf
+                 if not np.isfinite(score).any():
+                     continue
+                 best = int(np.argmax(score))
+@@ -485,9 +540,30 @@
+         for pid, item in rows.items():
+             actual = item.get('ap_id')
+             if actual is not None and actual != self.previous_ap.get(pid):
+-                if self.previous_ap.get(pid) is not None:
++                old = self.previous_ap.get(pid)
++                if old is not None:
+                     self.last_ap_change[pid] = now
++                    ward_id = self.ward_of[pid].id
++                    # Classify every confirmed change: startup association correction (t < 2 s),
++                    # forced failover (the old AP was failed during the last interval), or a
++                    # discretionary handover the controller chose.
++                    kind = ('startup' if now - 1. < 2. else
++                            'forced' if (ward_id, old) in getattr(self, '_unavailable_last', set()) else
++                            'discretionary')
++                    self.ap_changes[kind] += 1
++                    self.ap_change_log.append({'time_s': now - 1., 'patient_id': pid, 'from': old,
++                                               'to': actual, 'kind': kind})
+                 self.previous_ap[pid] = actual
++        if self.dynamics is not None:
++            # Scenario state for the coming control interval: AP faults and deterioration
++            # are applied to the shared HospitalSimulation object exactly as in Python.
++            self.sim._apply_dynamics(now - 1.)
++            for key in self.ap_available:
++                if key in self.sim.failed_aps:
++                    self.ap_available[key] = False
++                elif key in getattr(self, '_unavailable_last', set()):
++                    self.ap_available[key] = True
++        self._unavailable_last = {key for key, value in self.ap_available.items() if not value}
+         deltas = self.deltas(rows)
+         energy_rows = {}
+         for pid in rows:
+@@ -513,7 +589,13 @@
+                 self.reassociate.add(pid); self.silent_ticks[pid] = 0; self.watchdog_actions += 1
+                 self.last_reassociate_time[pid] = now
+         for pid in rows:
+-            self.power[pid] = self.tpc(pid, deltas[pid])
++            if rows[pid].get('ap_id') is None or pid in self.association_targets or pid in self.reassociate:
++                # Searching/handover: the reduced power tuned for the previous AP may not
++                # reach the new one (association requests are lost). Use nominal power;
++                # TPC re-converges from the new AP's measured RSSI afterwards.
++                self.power[pid] = self.nominal
++            else:
++                self.power[pid] = self.tpc(pid, deltas[pid])
+             need = self.net.cold_start_j + self.worst_case_tick_j(pid, self.args.control_interval,
+                                                                    rows[pid].get('mac_queue_packets', 0))
+             self.enabled[pid] = self.ledger.battery[pid] >= need
+@@ -533,6 +615,11 @@
+                 **({'patient_ap_association': {str(k): int(v) for k, v in self.association_targets.items()}}
+                    if self.association_targets else {}),
+                 **({'patient_reassociate': {str(k): 1 for k in self.reassociate}} if self.reassociate else {})}
++        if self.dynamics is not None:
++            action['patient_link_shadowing_db'] = self.dynamics.link_shadowing_map()
++            failed = self.sim.failed_aps
++            action['hospital_ap_enabled'] = {f'{ward}:{ap}': int((ward, ap) not in failed)
++                                             for ward, ap in self.ap_available}
+         if self.sampling_profile in {'priority-config', 'priority-adaptive'}:
+             action['patient_sampling_intervals_s'] = {
+                 str(pid): value for pid, value in self.patient_sampling_intervals.items()}
+@@ -688,6 +775,7 @@
+                         'requested_ap_predicted_rx_dbm': row.get('requested_ap_predicted_rx_dbm'),
+                         'assoc_events': row.get('assoc_events', 0),
+                         'deassoc_events': row.get('deassoc_events', 0),
++                        'ap_has_station': row.get('ap_has_station'),
+                         'generated_total': row.get('generated', 0), 'received_total': row.get('received', 0),
+                         'generated_delta': delta.get('generated', 0), 'received_delta': delta.get('received', 0),
+                         'mac_retries_total': row.get('data_mpdu_retries', 0),
+@@ -833,6 +921,7 @@
+     for pid, x in sorted(final.items()):
+         priority = PRIORITIES[sim.patients[pid].priority]
+         per_patient.append({'patient_id': pid, 'ward': int(x['ward']), 'priority': priority,
++                            'base_priority': PRIORITIES[controller.base_priority[pid]],
+                             'generated': x['generated'], 'received': x['received'],
+                             'ap_index': x.get('ap_index'),
+                             'assoc_events': x['assoc_events'], 'deassoc_events': x['deassoc_events'],
+@@ -893,6 +982,19 @@
+                    'patients_below_cold_start': len(controller.ledger.first_below_cold),
+                    'radio_data_energy_per_received_packet_uj': 1e6 * totals['radio_data_j'] / max(1, rx),
+                    'sensor_energy_per_received_packet_uj': 1e6 * totals['spent_j'] / max(1, rx)},
++        'dynamic_scenario': (None if controller.dynamics is None else {
++            'shadowing_std_db': settings.network.dynamic_shadowing_std_db,
++            'shadowing_tau_s': settings.network.dynamic_shadowing_tau_s,
++            'update_s': settings.network.dynamic_update_s,
++            'ap_failure_rate_per_s': settings.network.dynamic_ap_failure_rate_per_s,
++            'ap_repair_s': list(settings.network.dynamic_ap_repair_s),
++            'escalation_rate_per_s': settings.network.dynamic_escalation_rate_per_s,
++            'escalation_s': list(settings.network.dynamic_escalation_s),
++            'nakagami_m': settings.network.dynamic_nakagami_m,
++            'ap_failure_events': controller.dynamics.failure_events,
++            'escalation_events': controller.dynamics.escalation_events}),
++        'ap_changes': dict(controller.ap_changes),
++        'ap_change_log': controller.ap_change_log,
+         'final_ris_codes': {str(k): int(v) for k, v in controller.codes.items()},
+         'final_intervals_s': {str(k): v for k, v in controller.intervals.items()},
+         'final_sampling_scales': {str(k): v for k, v in controller.sampling_scales.items()},

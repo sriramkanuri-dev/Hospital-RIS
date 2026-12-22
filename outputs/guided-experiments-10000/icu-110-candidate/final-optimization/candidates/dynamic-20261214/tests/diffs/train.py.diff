@@ -1,0 +1,34 @@
+--- /tmp/claude-1000/s/423073581011/train.before-dynamic.py	2026-12-14 04:57:42.061062088 +0530
++++ wardrl/hospital/train.py	2026-12-14 04:57:42.079108895 +0530
+@@ -75,6 +75,10 @@
+                         help="Scale critic value targets by rollout RMS (legacy CLI name)")
+     parser.add_argument("--max-grad-norm", type=float, default=1.,
+                         help="Gradient-norm clip (stability experiment)")
++    parser.add_argument("--dynamic-phase-max-s", type=float, default=0.,
++                        help="Dynamic scenarios only: start each training episode at a uniformly random "
++                             "scenario time in [0, value] s so short episodes sample AP faults, "
++                             "deterioration and steady-state shadowing (0 keeps historical behaviour)")
+     parser.add_argument("--dry-run", action="store_true",
+                         help="Resolve and validate the warm start/configuration, then exit before "
+                              "any optimizer step or checkpoint write")
+@@ -167,6 +171,10 @@
+     if network_overrides:
+         hospital = replace(hospital, network=replace(hospital.network, **network_overrides))
+         provenance["network_overrides"] = network_overrides
++    if args.dynamic_phase_max_s < 0:
++        parser.error("--dynamic-phase-max-s must be nonnegative")
++    if args.dynamic_phase_max_s > 0:
++        provenance["dynamic_phase_max_s"] = args.dynamic_phase_max_s
+     provenance["hospital"] = hospital.export()
+     config_hash = hashlib.sha256(json.dumps(provenance, sort_keys=True).encode()).hexdigest()
+     if state and args.config is None:
+@@ -249,6 +257,9 @@
+             environment = replace(hospital, network=replace(hospital.network, sampling_intervals_s=tuple(
+                 x * interval_factor for x in hospital.network.sampling_intervals_s)))
+         simulation = environment.simulation(seed=args.seed + update)
++        if args.dynamic_phase_max_s > 0 and getattr(simulation, "dynamics", None) is not None:
++            phase = np.random.default_rng([args.seed, update, 0x504841]).uniform(0., args.dynamic_phase_max_s)
++            simulation.dynamics_offset_s = float(phase)
+         snapshot = simulation.snapshot()
+         rollout = []
+         samples = []

@@ -1,0 +1,31 @@
+--- /tmp/claude-1000/s/423073581011/train.before-horizon.py	2026-12-15 21:05:10.976366376 +0530
++++ wardrl/hospital/train.py	2026-12-15 21:05:10.994868284 +0530
+@@ -79,6 +79,8 @@
+                         help="Dynamic scenarios only: start each training episode at a uniformly random "
+                              "scenario time in [0, value] s so short episodes sample AP faults, "
+                              "deterioration and steady-state shadowing (0 keeps historical behaviour)")
++    parser.add_argument("--horizon", type=int, default=None,
++                        help="Override the profile's steps per update (episode length = horizon x interval)")
+     parser.add_argument("--dry-run", action="store_true",
+                         help="Resolve and validate the warm start/configuration, then exit before "
+                              "any optimizer step or checkpoint write")
+@@ -128,6 +130,10 @@
+     if min(args.wards, args.beds, args.updates, args.retain) < 1 or args.max_rss_gib <= 0:
+         parser.error("wards, beds, updates and retention must be positive")
+     threads, horizon = PROFILES[args.profile]
++    if args.horizon is not None:
++        if args.horizon < 2:
++            parser.error("--horizon must be at least 2")
++        horizon = args.horizon
+     torch.set_num_threads(threads)
+     if torch.get_num_interop_threads() != 1:
+         torch.set_num_interop_threads(1)
+@@ -175,6 +181,8 @@
+         parser.error("--dynamic-phase-max-s must be nonnegative")
+     if args.dynamic_phase_max_s > 0:
+         provenance["dynamic_phase_max_s"] = args.dynamic_phase_max_s
++    if args.horizon is not None:
++        provenance["horizon"] = horizon
+     provenance["hospital"] = hospital.export()
+     config_hash = hashlib.sha256(json.dumps(provenance, sort_keys=True).encode()).hexdigest()
+     if state and args.config is None:

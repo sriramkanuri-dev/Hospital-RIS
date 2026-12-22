@@ -1,0 +1,92 @@
+--- /tmp/claude-1000/s/423073581011/sim.before-dynamic.py	2026-12-14 04:52:34.413386400 +0530
++++ wardrl/hospital/sim.py	2026-12-14 04:57:42.078410833 +0530
+@@ -388,6 +388,16 @@
+     # received power is below the floor is not decoded.
+     rx_sensitivity_dbm: float | None = None
+     rx_sensitivity_margin_db: float = 3.
++    # Dynamic network conditions (wardrl.hospital.dynamics), shared with persistent ns-3.
++    # All rates/spreads default to zero, which keeps every static configuration unchanged.
++    dynamic_shadowing_std_db: float = 0.
++    dynamic_shadowing_tau_s: float = 5.
++    dynamic_update_s: float = 1.
++    dynamic_ap_failure_rate_per_s: float = 0.
++    dynamic_ap_repair_s: tuple = (10., 30.)
++    dynamic_escalation_rate_per_s: float = 0.
++    dynamic_escalation_s: tuple = (60., 180.)
++    dynamic_nakagami_m: float = 0.
+     # Infrastructure power model
+     ap_power_w: float = 8.
+     switch_power_w: float = 5.
+@@ -438,6 +448,16 @@
+             raise ValueError("Invalid receiver sensitivity")
+         if not 0 < self.adaptive_trigger_fraction <= 2:
+             raise ValueError("adaptive_trigger_fraction must be in (0, 2]")
++        dynamic = (self.dynamic_shadowing_std_db, self.dynamic_shadowing_tau_s, self.dynamic_ap_failure_rate_per_s,
++                   self.dynamic_escalation_rate_per_s, self.dynamic_nakagami_m,
++                   *self.dynamic_ap_repair_s, *self.dynamic_escalation_s)
++        if (any(not isfinite(x) or x < 0 for x in dynamic) or not isfinite(self.dynamic_update_s)
++                or self.dynamic_update_s <= 0 or len(self.dynamic_ap_repair_s) != 2
++                or len(self.dynamic_escalation_s) != 2
++                or self.dynamic_ap_repair_s[0] > self.dynamic_ap_repair_s[1]
++                or self.dynamic_escalation_s[0] > self.dynamic_escalation_s[1]
++                or 0 < self.dynamic_nakagami_m < .5):
++            raise ValueError("Invalid dynamic scenario parameters")
+         if self.patient_aoi_target_s is not None and not (
+                 isfinite(self.patient_aoi_target_s) and self.patient_aoi_target_s > 0):
+             raise ValueError("patient_aoi_target_s must be positive or None")
+@@ -588,6 +608,27 @@
+                 self.topology, infrastructure_power_config)
+             self.mains_on = infrastructure_power_config.mains_available
+         self._synchronize()
++        from .dynamics import DynamicScenario, dynamics_enabled
++        self.dynamics = (DynamicScenario(self.topology, config, seed, self.icu_bed_ids,
++                                         {pid: patient.priority for pid, patient in self.patients.items()})
++                         if dynamics_enabled(config) else None)
++        self._dynamic_failed = set()
++        # Training-only phase shift of the dynamic scenario (0 in every evaluation).
++        self.dynamics_offset_s = 0.
++
++    def _apply_dynamics(self, now):
++        """Apply the shared dynamic scenario (AP faults, deterioration) for this step."""
++        scenario = self.dynamics.advance_to(now + self.dynamics_offset_s)
++        failed = scenario.failed_aps()
++        for ward_id, ap_id in self._dynamic_failed - failed:
++            self.set_component_failure("ap", False, ward_id=ward_id, ap_id=ap_id)
++        for ward_id, ap_id in failed - self._dynamic_failed:
++            self.set_component_failure("ap", True, ward_id=ward_id, ap_id=ap_id)
++        self._dynamic_failed = failed
++        for pid in scenario.eligible:
++            priority = scenario.priority(pid)
++            if pid in self.patients and priority is not None and self.patients[pid].priority != priority:
++                self.set_priority(pid, PRIORITIES[priority], "dynamic")
+ 
+     def set_mains_power(self, available):
+         """Set hospital mains state for the next simulation interval."""
+@@ -845,6 +886,8 @@
+         config = self.config
+         now = self.time_s
+         end = now + config.interval_s
++        if getattr(self, "dynamics", None) is not None:
++            self._apply_dynamics(now)
+         if self.infrastructure_power is not None:
+             self.infrastructure_power.step(config.interval_s, self.mains_on, self.topology)
+         wards = self.topology.wards
+@@ -905,12 +948,18 @@
+             gains = np.abs(radio.blocked_direct * rician) ** 2 * fading
+         else:
+             gains = np.abs(radio.communication(code) * rician) ** 2 * fading
++        shadow = (self.dynamics.ward_shadow_linear(ward.id, [bed.id for bed in ward.beds], radio.ap_ids) if getattr(self, "dynamics", None) is not None
++                  else None)
++        if shadow is not None:
++            gains = gains * shadow
+         sinr = rf.sensor_power_w * gains / (noise + interference)
+         if ward.id in self.failed_ris:
+             best_static_gain = np.abs(radio.blocked_direct) ** 2
+         else:
+             alternative_fields = radio.reflected + radio.blocked_direct if rf.direct else radio.reflected
+             best_static_gain = (np.abs(alternative_fields) ** 2).max(axis=0)
++        if shadow is not None:
++            best_static_gain = best_static_gain * shadow
+         best_snr = (rf.sensor_power_w * best_static_gain / noise).max(axis=1)
+         active_indices = [radio.ap_ids.index(ap) for ap in active]
+         best_candidate_sinr = ((rf.sensor_power_w * best_static_gain[:, active_indices] /

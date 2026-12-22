@@ -1,0 +1,209 @@
+--- outputs/final-research/remaining-issues-resolution/task9-icu-mbb-20261220T233936Z/baseline-snapshot/hospital-ns3.cc	2026-12-21 05:09:36.832169318 +0530
++++ outputs/final-research/remaining-issues-resolution/task9-icu-mbb-20261220T233936Z/hospital-ns3-mbb.cc	2026-12-21 05:29:35.927456843 +0530
+@@ -72,9 +72,38 @@
+     {
+         static TypeId tid = TypeId("ns3::HospitalStaWifiMac")
+             .SetParent<StaWifiMac>()
+-            .AddConstructor<HospitalStaWifiMac>();
++            .AddConstructor<HospitalStaWifiMac>()
++            // Task 9 (opt-in): make-before-break roaming. Default false keeps the
++            // acknowledged over-the-air Disassociation (break-before-make) path.
++            .AddAttribute("MakeBeforeBreak", "Verify the target from recent beacons, roam without "
++                          "waiting for an over-the-air Disassociation ACK, and release the old AP over "
++                          "the wired distribution system after the target confirms association",
++                          BooleanValue(false), MakeBooleanAccessor(&HospitalStaWifiMac::m_mbb),
++                          MakeBooleanChecker())
++            .AddAttribute("MbbVerifyAge", "Maximum age (s) of the last target beacon",
++                          DoubleValue(1.0), MakeDoubleAccessor(&HospitalStaWifiMac::m_mbbVerifyAge),
++                          MakeDoubleChecker<double>(0.))
++            .AddAttribute("MbbMinSnrDb", "Minimum SNR (dB) of the last target beacon",
++                          DoubleValue(10.), MakeDoubleAccessor(&HospitalStaWifiMac::m_mbbMinSnrDb),
++                          MakeDoubleChecker<double>())
++            .AddAttribute("MbbReleaseTimeout", "Release the old AP via the DS if the target has not "
++                          "confirmed within this time (s)",
++                          DoubleValue(1.0), MakeDoubleAccessor(&HospitalStaWifiMac::m_mbbReleaseTimeout),
++                          MakeDoubleChecker<double>(0.))
++            .AddAttribute("DsReleaseLatency", "Wired distribution-system release latency (s)",
++                          DoubleValue(0.002), MakeDoubleAccessor(&HospitalStaWifiMac::m_dsLatency),
++                          MakeDoubleChecker<double>(0.))
++            .AddAttribute("MbbMinPredictedRxDbm", "Also accept a target whose ns-3 path budget for the "
++                          "RIS code of this same action predicts at least this level (dBm); -inf "
++                          "(default) keeps beacon-only verification",
++                          DoubleValue(-std::numeric_limits<double>::infinity()),
++                          MakeDoubleAccessor(&HospitalStaWifiMac::m_mbbMinPredictedRxDbm),
++                          MakeDoubleChecker<double>());
+         return tid;
+     }
++    bool m_mbb{false};
++    double m_mbbVerifyAge{1.0}, m_mbbMinSnrDb{10.}, m_mbbReleaseTimeout{1.0}, m_dsLatency{0.002};
++    double m_mbbMinPredictedRxDbm{-std::numeric_limits<double>::infinity()};
+     void QueueDisassociationFrame(Mac48Address bssid, Ptr<Packet> packet)
+     {
+         WifiMacHeader header;
+@@ -179,6 +208,12 @@
+     uint64_t beaconInfoFrames{0}, requestedApBeaconFrames{0};
+     Mac48Address requestedBssid;
+     std::map<std::string,uint64_t> beaconBssids;
++    // Task 9 make-before-break state (unused unless MakeBeforeBreak=true).
++    std::map<Mac48Address,std::pair<double,double>> beaconLastSeen; // BSSID -> (time s, SNR dB)
++    bool mbbDeferred{false}, dsReleasePending{false};
++    Ptr<ApWifiMac> dsReleaseAp; Mac48Address dsReleaseBssid; double dsReleaseSince{0.};
++    uint64_t mbbHandovers{0}, mbbUnverifiedFallbacks{0}, dsReleases{0}, dsReleaseTimeouts{0},
++             dsReleaseOnRetarget{0}, mbbModelVerified{0};
+     double peakAge{0.};
+     uint64_t arpDropped{0}, ipDropped{0}, forcedReassociations{0};
+     // --server-arp-prefill: this sensor's ARP cache and how often the provisioned
+@@ -379,6 +414,7 @@
+     ++stream->arpReprovisions;
+ }
+ 
++void DsRelease(Stream* stream);
+ void SensorAssoc(Stream* stream, Mac48Address bssid)
+ {
+     ProvisionServerArp(stream);
+@@ -387,6 +423,8 @@
+     { ++stream->handoverConfirmations; stream->lastHandoverTime=Simulator::Now().GetSeconds(); }
+     stream->lastAssociationTime=Simulator::Now().GetSeconds();
+     stream->associatedBssid=bssid; stream->hasAssociation=true; stream->everAssociated=true;
++    if (stream->dsReleasePending && stream->staMac)
++        Simulator::Schedule(Seconds(stream->staMac->m_dsLatency), &DsRelease, stream);
+     // Association confirmation ends the pending request. Keeping the old target
+     // latched after a later disassociation prevented the controller from
+     // retrying that target or selecting a new reachable AP.
+@@ -407,6 +445,7 @@
+     ++stream->beaconInfoFrames;
+     std::ostringstream address; address << info.m_bssid;
+     ++stream->beaconBssids[address.str()];
++    stream->beaconLastSeen[info.m_bssid] = {Simulator::Now().GetSeconds(), 10. * std::log10(std::max(info.m_snr, 1e-30))};
+     if (stream->requestedAp != std::numeric_limits<uint32_t>::max() &&
+         info.m_bssid == stream->requestedBssid)
+         ++stream->requestedApBeaconFrames;
+@@ -627,6 +666,37 @@
+     return true;
+ }
+ 
++// The old AP's Disassociation handler is private in ns-3.44. Model the
++// distribution-system (wired backbone) release notification, as in an
++// IAPP/802.11r over-the-DS transition, by delivering the same Disassociation
++// MPDU to that handler instead of over the failing air link.
++using ApReceiveFn = void (ApWifiMac::*)(Ptr<const WifiMpdu>, uint8_t);
++ApReceiveFn ApReceiveAccess();
++template <ApReceiveFn F> struct ApReceiveTap { friend ApReceiveFn ApReceiveAccess() { return F; } };
++template struct ApReceiveTap<&ApWifiMac::Receive>;
++
++void DsRelease(Stream* stream)
++{
++    if (!stream || !stream->dsReleasePending || !stream->dsReleaseAp || !stream->staMac) return;
++    WifiMacHeader header;
++    header.SetType(WIFI_MAC_MGT_DISASSOCIATION);
++    header.SetAddr1(stream->dsReleaseAp->GetAddress());
++    header.SetAddr2(stream->staMac->GetAddress());
++    header.SetAddr3(stream->dsReleaseBssid);
++    header.SetDsNotFrom();
++    header.SetDsNotTo();
++    const uint8_t reason[2] = {3, 0};
++    auto mpdu = Create<WifiMpdu>(Create<Packet>(reason, sizeof(reason)), header);
++    (PeekPointer(stream->dsReleaseAp)->*ApReceiveAccess())(mpdu, 0);
++    const auto& stations = stream->dsReleaseAp->GetStaList(0);
++    const auto address = stream->staMac->GetAddress();
++    if (std::none_of(stations.begin(), stations.end(), [&](const auto& e) { return e.second == address; }))
++        ++stream->oldApAssociationReleases;
++    ++stream->dsReleases;
++    stream->dsReleasePending = false;
++    stream->dsReleaseAp = nullptr;
++}
++
+ void BeginTargetScan(Stream* stream)
+ {
+     if (!stream || !stream->disassociationPending || !stream->staMac ||
+@@ -639,7 +709,15 @@
+         const bool remains = std::any_of(stations.begin(), stations.end(),
+             [&](const auto& entry) { return entry.second == address; });
+         if (!remains) ++stream->oldApAssociationReleases;
++        if (stream->mbbDeferred && remains)
++        {
++            stream->dsReleasePending = true;
++            stream->dsReleaseAp = stream->pendingOldAp;
++            stream->dsReleaseBssid = stream->pendingOldBssid;
++            stream->dsReleaseSince = Simulator::Now().GetSeconds();
++        }
+     }
++    stream->mbbDeferred = false;
+     if (stream->associationManager &&
+         stream->associationManager != stream->pendingAssociationManager)
+         stream->associationManager->Dispose();
+@@ -1104,6 +1182,13 @@
+              <<",\"handover_requests\":"<<stream->handoverRequests
+              <<",\"handover_confirmations\":"<<stream->handoverConfirmations
+              <<",\"handover_rejections\":"<<stream->handoverRejections
++             <<(stream->staMac && stream->staMac->m_mbb ? ",\"mbb_handovers\":"+std::to_string(stream->mbbHandovers)
++                +",\"mbb_unverified_fallbacks\":"+std::to_string(stream->mbbUnverifiedFallbacks)
++                +",\"ds_releases\":"+std::to_string(stream->dsReleases)
++                +",\"ds_release_timeouts\":"+std::to_string(stream->dsReleaseTimeouts)
++                +",\"ds_release_on_retarget\":"+std::to_string(stream->dsReleaseOnRetarget)
++                +",\"mbb_model_verified\":"+std::to_string(stream->mbbModelVerified)
++                +",\"ds_release_pending\":"+std::to_string(int(stream->dsReleasePending)) : std::string())
+              <<",\"disassociation_frames_acked\":"<<stream->disassociationFramesAcked
+              <<",\"old_ap_association_releases\":"<<stream->oldApAssociationReleases
+              <<",\"handover_request_time_s\":"<<stream->handoverRequestTime
+@@ -1220,6 +1305,10 @@
+     ParseWardMap(line,"station_tx_power_dbm",stationPower);
+     ParseWardMap(line,"station_enabled",stationEnabled);
+     std::set<uint32_t> reassociatedNow;
++    for (auto* stream : control->streams)
++        if (stream && stream->dsReleasePending && stream->staMac &&
++            now - stream->dsReleaseSince >= stream->staMac->m_mbbReleaseTimeout)
++        { ++stream->dsReleaseTimeouts; DsRelease(stream); }
+     for (const auto& [station, flag] : stationReassociate)
+     {
+         // Watchdog action: restart this sensor's association. Do not flush ARP:
+@@ -1255,6 +1344,9 @@
+             if (!stream->staMac->IsAssociated() && stream->requestedAp == ap &&
+                 now - stream->handoverRequestTime < roamRetryAfter)
+                 continue;
++            // Make-before-break: never steer a station anywhere else while its old
++            // AP still holds its AID (ns-3 aborts on a duplicate AID).
++            if (stream->dsReleasePending) { ++stream->dsReleaseOnRetarget; DsRelease(stream); }
+             std::ostringstream targetText; targetText << control->apBssids.at(ap);
+             // Do not break a working association to a target this station has
+             // never actually heard unless the same action has changed the shared
+@@ -1293,6 +1385,39 @@
+             {
+                 auto targetManager = CreateObject<TargetApAssocManager>();
+                 targetManager->SetTargetBssid(control->apBssids.at(ap));
++                if (stream->staMac->IsAssociated() && stream->staMac->m_mbb)
++                {
++                    const auto seen = stream->beaconLastSeen.find(control->apBssids.at(ap));
++                    const bool beaconVerified = seen != stream->beaconLastSeen.end() &&
++                        now - seen->second.first <= stream->staMac->m_mbbVerifyAge &&
++                        seen->second.second >= stream->staMac->m_mbbMinSnrDb;
++                    const bool modelVerified = std::isfinite(stream->staMac->m_mbbMinPredictedRxDbm) &&
++                        std::isfinite(predictedRxDbm) &&
++                        predictedRxDbm >= stream->staMac->m_mbbMinPredictedRxDbm;
++                    if (!beaconVerified && modelVerified) ++stream->mbbModelVerified;
++                    const bool verified = beaconVerified || modelVerified;
++                    if (stream->disassociationPending) { ++stream->handoverRejections; continue; }
++                    if (verified)
++                    {
++                        stream->pendingAssociationManager = targetManager;
++                        stream->pendingOldAp = control->apMacs.at(actual);
++                        stream->pendingOldBssid = stream->staMac->GetBssid(0);
++                        stream->disassociationPending = true;
++                        stream->disassociationAcked = true; // no air ACK wait: DS release follows
++                        stream->mbbDeferred = true;
++                        stream->requestedAp = ap;
++                        stream->requestedBssid = control->apBssids.at(ap);
++                        stream->requestedApPredictedRxDbm = predictedRxDbm;
++                        stream->pendingRoamWard = control->sensorWards.at(station);
++                        control->pendingWardRoams[stream->pendingRoamWard].push_back(stream);
++                        Simulator::Schedule(NanoSeconds(1), &CompleteWardRoams, control, stream->pendingRoamWard);
++                        ++stream->mbbHandovers;
++                        ++stream->handoverRequests;
++                        stream->handoverRequestTime = now;
++                        continue;
++                    }
++                    ++stream->mbbUnverifiedFallbacks; // unverified target: legacy path below
++                }
+                 if (stream->staMac->IsAssociated())
+                 {
+                     // Keep the current association alive until the old AP has

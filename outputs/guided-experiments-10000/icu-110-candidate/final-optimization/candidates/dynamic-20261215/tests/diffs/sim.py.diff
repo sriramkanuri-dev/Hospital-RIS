@@ -1,0 +1,49 @@
+--- /tmp/claude-1000/s/423073581011/sim.before-handover-cost.py	2026-12-15 21:04:26.692678329 +0530
++++ wardrl/hospital/sim.py	2026-12-15 21:04:26.714080806 +0530
+@@ -350,6 +350,10 @@
+     handover_hysteresis_db: float = 0.
+     min_residence_s: float = 0.
+     handover_penalty: float = 0.
++    # Link interruption after an AP change (disassociation, scan, association).
++    # 0 keeps the historical instantaneous handover; dynamic configurations set
++    # it from persistent ns-3 measurements (excess undelivered packets per event).
++    handover_interruption_s: float = 0.
+     # Optional ICU-only overrides allow a Critical stream that approaches its
+     # AoI tail to reassociate more freely while general-ward handover stability
+     # remains unchanged. None inherits the corresponding global setting.
+@@ -471,7 +475,7 @@
+         nonnegative = (self.sleep_w, self.active_w, self.sample_active_s,
+                        self.tx_active_extra_s, self.tx_target_sinr,
+                        self.handover_hysteresis_db, self.min_residence_s,
+-                       self.handover_penalty)
++                       self.handover_penalty, self.handover_interruption_s)
+         optional_nonnegative = (self.icu_handover_hysteresis_db,
+                                 self.icu_min_residence_s,
+                                 self.icu_handover_penalty)
+@@ -535,6 +539,7 @@
+     discarded: int = 0
+     handovers: int = 0
+     last_handover_s: float = 0.
++    link_blocked_until_s: float = 0.
+     aoi_integral: float = 0.
+     age_duration_s: float = 0.
+     peak_aoi_s: float = 0.
+@@ -1132,6 +1137,8 @@
+                 if previous is not None and patient.ap != previous:
+                     patient.last_handover_s = now
+                     patient.handovers += 1
++                    if config.handover_interruption_s:
++                        patient.link_blocked_until_s = now + config.handover_interruption_s
+             else:
+                 # All operational APs have failed or lost power. In particular,
+                 # never use ICU AP-3 as a logical fallback when it is itself
+@@ -1139,6 +1146,9 @@
+                 patient.ap = None
+             if not patient.queue or patient.ap is None or self.transmissions_suspended:
+                 continue
++            if now < patient.link_blocked_until_s:
++                # Re-association in progress: the station cannot send data frames.
++                continue
+             signal = sinr[index, radio.ap_ids.index(patient.ap)]
+             if config.tx_power_control:
+                 # Turn the power down until the link sits at the SINR target,

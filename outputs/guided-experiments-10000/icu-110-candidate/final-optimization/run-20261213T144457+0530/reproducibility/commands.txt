@@ -1,0 +1,30 @@
+Run from /home/ideapad/Documents/CNNP/PROJECT. The commands use the existing Python 3.11 venv; no training or weight updates are involved.
+
+# NS-3 package regression tests (37 tests)
+PYTHONPATH="NS-3 Simulation/src" .venv/bin/python -m pytest -q "NS-3 Simulation/tests"
+
+# Project regression suite; exclude the test that performs a synthetic optimizer update.
+PYTEST_ADDOPTS="-k 'not trainer_one_update_cpu'" scripts/run-tests.sh
+
+# Rebuild the package binary from the corrected persistent simulator source.
+bash "NS-3 Simulation/scripts/build_ns3.sh"
+
+# Deterministic per-patient periodic generation schedule parity (no training).
+.venv/bin/python outputs/guided-experiments-10000/icu-110-candidate/final-optimization/run-20261213T144457+0530/reproducibility/verify_sampling_parity.py
+
+# Matched 30 s development diagnostic example (do not treat as final held-out evidence)
+PYTHONPATH="NS-3 Simulation/src" .venv/bin/python -m hospital_ns3.persistent_hospital \
+  --config configs/hospital_v2_selected.json \
+  --output outputs/guided-experiments-10000/icu-110-candidate/final-optimization/run-20261213T144457+0530/corrections/mahdrl-priority-adaptive-events-seed95602.json \
+  --binary outputs/guided-experiments-10000/icu-110-candidate/final-optimization/run-20261213T144457+0530/ns3-validation/hospital-ns3-final-correction \
+  --seed 95602 --duration 30 --interval 0.05 --sampling-profile priority-adaptive \
+  --control-interval 0.5 --channels 3 --propagation reflected --controller mahdrl \
+  --checkpoint outputs/guided-experiments-10000/icu-110-candidate/best.pt \
+  --tpc on --charger off --initial-battery-j 32 --watchdog-ticks 3 --event-trace
+
+# Rebuild all summary CSV/JSON and 300-DPI PNGs from already completed raw data
+.venv/bin/python outputs/guided-experiments-10000/icu-110-candidate/final-optimization/run-20261213T144457+0530/reproducibility/analyze_turn.py
+.venv/bin/python outputs/guided-experiments-10000/icu-110-candidate/final-optimization/run-20261213T144457+0530/reproducibility/summarize_six_hour.py
+.venv/bin/python outputs/guided-experiments-10000/icu-110-candidate/final-optimization/run-20261213T144457+0530/reproducibility/build_manifest.py
+
+# The latter extracts the completed six-hour failure; it does not rerun ns-3.

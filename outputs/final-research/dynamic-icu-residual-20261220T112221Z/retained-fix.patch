@@ -1,0 +1,65 @@
+--- NS-3 Simulation/src/cpp/hospital-ns3.cc.before
++++ NS-3 Simulation/src/cpp/hospital-ns3.cc
+@@ -612,7 +612,7 @@
+ {
+     auto it = control->pendingWardRoams.find(ward);
+     if (it == control->pendingWardRoams.end()) return;
+-    const auto& roams = it->second;
++    auto& roams = it->second;
+     // The finite MAC retry train can also end before the AP receives the
+     // management frame. Keep retrying that same requested handover at controller
+     // ticks; do not depend on new application samples or replace the manager.
+@@ -627,7 +627,7 @@
+                         [&](const auto& entry) { return entry.second == address; }))
+             QueueDisassociation(stream, stream->pendingOldAp);
+     }
+-    if (std::any_of(roams.begin(), roams.end(), [](const Stream* stream) {
++    const auto stillReleasing = [](const Stream* stream) {
+             if (stream->disassociationAcked) return false;
+             // The AP can release its AID after receiving Disassociation even
+             // when the return ACK is lost. Waiting forever for that ACK strands
+@@ -637,8 +637,19 @@
+             const auto address = stream->staMac->GetAddress();
+             return std::any_of(stations.begin(), stations.end(),
+                                [&](const auto& entry) { return entry.second == address; });
+-        }))
++        };
++    if (std::any_of(roams.begin(), roams.end(), stillReleasing))
++    {
++        // Releasing the STA's old local association does not retune the shared
++        // RIS. Once its own AP released it, let that STA scan while other peers
++        // finish; retaining a local association to a released AP only drops data.
++        std::vector<Stream*> ready;
++        for (auto* stream : roams) if (!stillReleasing(stream)) ready.push_back(stream);
++        roams.erase(std::remove_if(roams.begin(), roams.end(),
++                    [&](Stream* stream) { return !stillReleasing(stream); }), roams.end());
++        for (auto* stream : ready) BeginTargetScan(stream);
+         return;
++    }
+     if (const auto code = control->pendingWardRisCodes.find(ward);
+         code != control->pendingWardRisCodes.end())
+     {
+@@ -999,6 +1010,23 @@
+         state
+              <<",\"latest_generation_s\":"<<stream->lastGeneration
+              <<",\"application_pending_packets\":"<<stream->applicationPending.size()
++             <<",\"roam_pending\":"<<stream->disassociationPending
++             <<",\"roam_ack\":"<<stream->disassociationAcked
++             <<",\"roam_last_send_s\":"<<std::max(0.,stream->lastDisassociationSend)
++             <<",\"roam_old_ap_holds\":"<<([&]() {
++                if (!stream->pendingOldAp || !stream->staMac) return -1;
++                const auto& stations=stream->pendingOldAp->GetStaList(0);
++                const auto address=stream->staMac->GetAddress();
++                return std::any_of(stations.begin(),stations.end(),[&](const auto& entry){return entry.second==address;}) ? 1 : 0;
++             })()
++             <<",\"ward_roam_members\":"<<([&]() {
++                std::ostringstream ids;ids<<'[';bool first=true;
++                const auto it=control->pendingWardRoams.find(stream->ward);
++                if(it!=control->pendingWardRoams.end())for(const auto* peer:it->second){
++                    if(!first)ids<<',';first=false;ids<<peer->station;}
++                ids<<']';return ids.str();
++             })()
++
+              <<",\"service_bps\":"<<stream->serviceBps
+              <<",\"service_credit_bits\":"<<stream->serviceCreditBits
+              <<",\"service_queue_dropped\":"<<stream->serviceQueueDropped

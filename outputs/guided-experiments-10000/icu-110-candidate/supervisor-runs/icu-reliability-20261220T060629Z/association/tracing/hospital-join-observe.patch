@@ -1,0 +1,83 @@
+--- outputs/guided-experiments-10000/icu-110-candidate/supervisor-runs/icu-reliability-20261220T060629Z/tracing/hospital-observe.cc
++++ outputs/guided-experiments-10000/icu-110-candidate/supervisor-runs/icu-reliability-20261220T060629Z/association/tracing/hospital-join-observe.cc
+@@ -28,6 +28,7 @@
+ #include <unistd.h>
+ #include <cerrno>
+ #include <csignal>
++#include <numeric>
+ 
+ using namespace ns3;
+ 
+@@ -175,6 +176,8 @@
+     Mac48Address requestedBssid;
+     std::map<std::string,uint64_t> beaconBssids;
+     double peakAge{0.};
++    bool restoreScanDwell{false};
++    Time baseScanDwell{Seconds(0)};
+     uint64_t arpDropped{0}, ipDropped{0}, forcedReassociations{0};
+     // --server-arp-prefill: this sensor's ARP cache and how often the provisioned
+     // server entry had to be restored after ns-3 cleared it (link/association events).
+@@ -342,6 +345,9 @@
+         for (std::size_t i = 0; i < psdu->GetNMpdus(); ++i)
+         {
+             const auto& header = psdu->GetHeader(i);
++            if (header.IsAssocReq())
++                Observe(stream, header.IsRetry() ? "assoc_retry_tx" : "assoc_tx",
++                        -1, -1, "", -1, header.GetSequenceNumber());
+             if (header.IsData())
+             {
+                 ++stream->dataMpduTx;
+@@ -374,6 +380,12 @@
+ {
+     ProvisionServerArp(stream);
+     ++stream->assocEvents;
++    if (stream->restoreScanDwell)
++    {
++        // A later loss or voluntary roam follows standard station timing.
++        stream->staMac->SetAttribute("WaitBeaconTimeout", TimeValue(stream->baseScanDwell));
++        stream->restoreScanDwell = false;
++    }
+     if (stream->everAssociated && stream->associatedBssid != bssid)
+     { ++stream->handoverConfirmations; stream->lastHandoverTime=Simulator::Now().GetSeconds(); }
+     stream->lastAssociationTime=Simulator::Now().GetSeconds();
+@@ -1297,6 +1309,7 @@
+     std::string input, profile = "pi4", mode = "offline", eventPath;
+     double duration = 8., interval = .05, powerDbm = 17., staggerFraction = .9;
+     uint32_t seed = 1, bytes = 128, testDropFirst = 0;
++    uint32_t associationSlotUs = 0;
+     bool adaptiveBackpressure = false;
+     int controlFd = -1;
+     double controlInterval = 1., samplingQuantum = 0., nakagamiM = 0.;
+@@ -1309,6 +1322,7 @@
+     cli.AddValue("duration", "Traffic generation duration in seconds", duration);
+     cli.AddValue("interval", "Per-station packet generation interval in seconds", interval);
+     cli.AddValue("seed", "ns-3 seed", seed);
++    cli.AddValue("associationSlotUs", "Initial passive scan spacing in us (0=legacy, 4000=staggered)", associationSlotUs);
+     cli.AddValue("bytes", "Application payload bytes", bytes);
+     cli.AddValue("powerDbm", "Transmit power in dBm", powerDbm);
+     cli.AddValue("eventFile", "Optional CSV with packet generation and server receive timestamps", eventPath);
+@@ -1591,6 +1605,24 @@
+             manager->TraceConnectWithoutContext("MacTxFinalDataFailed", MakeBoundCallback(&SensorMacFinalFailed, bound));
+             auto staMac = DynamicCast<HospitalStaWifiMac>(device->GetMac());
+             stream.staMac = staMac;
++            // Commissioning rule, independent of workload and patient priority.
++            // Only offset the end of the initial passive scan. Do not gate traffic,
++            // move the traffic epoch, bypass L2, change AP choices or reduce retries.
++            if (associationSlotUs)
++            {
++                if (associationSlotUs != 4000 || !staMac || std::gcd(17U, stations) != 1)
++                {
++                    std::cerr << "Unsupported initial scan spacing or station count\n";
++                    return 13;
++                }
++                TimeValue dwell;
++                staMac->GetAttribute("WaitBeaconTimeout", dwell);
++                stream.baseScanDwell = dwell.Get();
++                stream.restoreScanDwell = true;
++                const auto rank = (17U * id + 7U) % stations;
++                const auto delay = MicroSeconds(static_cast<uint64_t>(rank) * associationSlotUs);
++                staMac->SetAttribute("WaitBeaconTimeout", TimeValue(dwell.Get() + delay));
++            }
+             stream.associationManager = targetManagers[id];
+             stream.ipv4 = sensors.Get(id)->GetObject<Ipv4L3Protocol>();
+             if (staMac)
