@@ -99,3 +99,5 @@ All arguments are listed in chapters 16-17 and 29 of the technical documentation
 All results come from simulation, firmware compilation and emulation. No physical sensor,
 radio or RF charger was measured, the BLE stack is a custom model rather than a qualified
 Bluetooth implementation, RF exposure is modelled, and no regulatory approval is claimed.
+## Installation
+For step-by-step instructions on installing dependencies, running simulations, reproducing results, generating graphs, and launching the hospital dashboard, refer to the [MAHDRL Execution and Results Guide](docs/MAHDRL_GitHub_Execution_and_Results_Guide%281%29.docx).
