@@ -1,0 +1,7 @@
+{
+  "runner_status":"READY",
+  "current_task":null,
+  "tasks": {
+    "P0":{"status":"PENDING","attempt":0,"checkpoint":null},"C01":{"status":"PENDING","attempt":0,"checkpoint":null},"C02":{"status":"PENDING","attempt":0,"checkpoint":null},"C03":{"status":"PENDING","attempt":0,"checkpoint":null},"C04":{"status":"PENDING","attempt":0,"checkpoint":null},"C05":{"status":"PENDING","attempt":0,"checkpoint":null},"C06":{"status":"PENDING","attempt":0,"checkpoint":null},"C07":{"status":"PENDING","attempt":0,"checkpoint":null},"C08":{"status":"PENDING","attempt":0,"checkpoint":null},"C09":{"status":"PENDING","attempt":0,"checkpoint":null},"C10":{"status":"PENDING","attempt":0,"checkpoint":null},"C11":{"status":"PENDING","attempt":0,"checkpoint":null},"C12":{"status":"PENDING","attempt":0,"checkpoint":null}
+  }
+}

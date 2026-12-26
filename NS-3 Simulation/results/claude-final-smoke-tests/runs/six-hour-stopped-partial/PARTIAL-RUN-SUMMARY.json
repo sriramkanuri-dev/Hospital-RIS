@@ -1,0 +1,58 @@
+{
+  "status": "STOPPED BY USER REQUEST before 21,600 s; partial telemetry only, not a six-hour result",
+  "stopped_at_local_time": "2026-12-12 10:01 IST",
+  "method": "SIGTERM to each runner; runner cleanup terminated its ns-3 children; per-tick traces were already on disk",
+  "runs": {
+    "fixed-notpc-seed9101": {
+      "ticks_recorded": 1523,
+      "simulated_time_reached_s": 15230.0,
+      "fraction_of_six_hours": 0.7050925925925926,
+      "wall_s": 5539.156816561997,
+      "generated": 6701200,
+      "received": 6701195,
+      "pdr": 0.9999992538649795,
+      "weighted_aoi_s": 0.12545513205006956,
+      "battery_min_j": 4.386995195049618,
+      "battery_mean_j": 5.234663869425949,
+      "enabled_sensors": 110,
+      "energy_spent_total_j": 2942.5116743631943,
+      "energy_unserved_total_j": 0.0,
+      "runner_rss_mib_last": 57.8125,
+      "ns3_rss_mib_last": 140.66015625
+    },
+    "fixed-tpc-seed9101": {
+      "ticks_recorded": 1647,
+      "simulated_time_reached_s": 16470.0,
+      "fraction_of_six_hours": 0.7625,
+      "wall_s": 5542.702070505991,
+      "generated": 7246800,
+      "received": 7246794,
+      "pdr": 0.9999991720483524,
+      "weighted_aoi_s": 0.12545814968133817,
+      "battery_min_j": 9.991451234431757,
+      "battery_mean_j": 18.85017845398451,
+      "enabled_sensors": 110,
+      "energy_spent_total_j": 1444.6686700613361,
+      "energy_unserved_total_j": 0.0,
+      "runner_rss_mib_last": 56.40625,
+      "ns3_rss_mib_last": 140.03515625
+    },
+    "fixed-tpc-seed9102": {
+      "ticks_recorded": 1686,
+      "simulated_time_reached_s": 16860.0,
+      "fraction_of_six_hours": 0.7805555555555556,
+      "wall_s": 5540.079243524997,
+      "generated": 7418400,
+      "received": 7418388,
+      "pdr": 0.9999983824005176,
+      "weighted_aoi_s": 0.12545437246424676,
+      "battery_min_j": 9.650421491959193,
+      "battery_mean_j": 18.558816285285104,
+      "enabled_sensors": 110,
+      "energy_spent_total_j": 1476.67560861818,
+      "energy_unserved_total_j": 0.0,
+      "runner_rss_mib_last": 57.12890625,
+      "ns3_rss_mib_last": 139.94140625
+    }
+  }
+}

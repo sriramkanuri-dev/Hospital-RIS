@@ -1,0 +1,2 @@
+{"epoch": 0, "pdr": 0.9920454545454546, "weighted_aoi_s": 0.1242818259282912, "mean_aoi_s": 0.12219072117080676, "energy_net_j": -0.3849699974794247, "sampling_interval_s": 0.25, "ris_code": -1, "association": "sticky"}
+closed_loop.py: interrupted; completed epochs remain in /home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/claude-final-smoke-tests/runs/robustness/ctrl-c/run.json

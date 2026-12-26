@@ -1,0 +1,32 @@
+{
+  "label": "persistent-fixed-120s-tick1",
+  "command": [
+    "/home/ideapad/Documents/CNNP/PROJECT/.venv/bin/python",
+    "-m",
+    "hospital_ns3.persistent_hospital",
+    "--seed",
+    "9501",
+    "--duration",
+    "120",
+    "--control-interval",
+    "1",
+    "--output",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/claude-final-smoke-tests/runs/perf-persistent/persistent-fixed-120s-tick1.json"
+  ],
+  "exit_code": 0,
+  "wall_s": 22.595744641002966,
+  "cpu_user_s": 56.258281,
+  "cpu_system_s": 1.524552,
+  "cpu_total_s": 57.782833,
+  "mean_cpu_percent_one_core": 255.7244026167007,
+  "mean_cores_busy": 2.557244026167007,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 48.28125,
+  "peak_sampled_tree_rss_mib": 173.91015625,
+  "peak_sampled_cpu_percent_one_core": 796.3004199666326,
+  "max_processes": 4,
+  "sample_interval_s": 0.2,
+  "sample_count": 107,
+  "finished_at": "2026-12-12T10:28:37+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

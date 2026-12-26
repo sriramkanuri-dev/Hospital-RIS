@@ -1,0 +1,147 @@
+{
+ "protocol": {
+  "seeds": [
+   1001,
+   1002,
+   1003
+  ],
+  "steps": 200,
+  "scenario": "C",
+  "network": {
+   "reuse_channels": 4,
+   "min_patient_rate_bps": 4200.0,
+   "adaptive_sampling": true,
+   "adaptive_backpressure": true,
+   "adaptive_stale_replacement": false,
+   "sampling_intervals_s": [
+    0.5,
+    0.35,
+    0.2
+   ],
+   "adaptive_age_target_s": [
+    0.25,
+    0.22,
+    0.18
+   ],
+   "adaptive_sampling_min_s": [
+    0.2,
+    0.15,
+    0.1
+   ]
+  },
+  "note": "Independent seeds, never used for training or selection. Greedy actions. `best` is the checkpoint selected by each arm's own validation episode; `latest` is the update-500 checkpoint. They are reported separately because validation episodes are not matched across arms."
+ },
+ "rows": [
+  {
+   "arm": "joint-s331-best",
+   "checkpoint": "outputs/final-research/training-joint/joint-s331/best.pt",
+   "seeds": [
+    1001,
+    1002,
+    1003
+   ],
+   "aoi_s": 0.40694656985058103,
+   "aoi_sd": 0.00125919743856489,
+   "pdr": 0.9998088075194981,
+   "worst_patient_mean_aoi_s": 0.7270833333333333,
+   "p95_patient_mean_aoi_s": 0.6410208333333333,
+   "fraction_patients_lt_500ms": 0.9,
+   "samples_per_patient_interval": 0.95885,
+   "mean_net_battery_j": -0.0005217522499997668,
+   "handovers": 943.6666666666666,
+   "mean_sampling_scale": 1.0,
+   "association_sinr_fraction": 1.0,
+   "association_sticky_fraction": 0.0,
+   "battery_lifetime_h": 0.6654925248954411
+  },
+  {
+   "arm": "joint-s331-latest",
+   "checkpoint": "outputs/final-research/training-joint/joint-s331/latest.pt",
+   "seeds": [
+    1001,
+    1002,
+    1003
+   ],
+   "aoi_s": 1.1659992642790915,
+   "aoi_sd": 0.10654881399296103,
+   "pdr": 0.998612713510659,
+   "worst_patient_mean_aoi_s": 5.2129166666666675,
+   "p95_patient_mean_aoi_s": 4.445541666666666,
+   "fraction_patients_lt_500ms": 0.6999999999999998,
+   "samples_per_patient_interval": 0.78085,
+   "mean_net_battery_j": -0.0005066222499998653,
+   "handovers": 0.0,
+   "mean_sampling_scale": 1.0,
+   "association_sinr_fraction": 0.0,
+   "association_sticky_fraction": 0.0,
+   "battery_lifetime_h": 0.6853670998901342
+  },
+  {
+   "arm": "control-s332-best",
+   "checkpoint": "outputs/final-research/training-joint/control-s332/best.pt",
+   "seeds": [
+    1001,
+    1002,
+    1003
+   ],
+   "aoi_s": 0.5664664235628272,
+   "aoi_sd": 0.02200704895470529,
+   "pdr": 0.9992973887190555,
+   "worst_patient_mean_aoi_s": 3.2087499999999998,
+   "p95_patient_mean_aoi_s": 1.6509374999999995,
+   "fraction_patients_lt_500ms": 0.8000000000000002,
+   "samples_per_patient_interval": 0.8777833333333334,
+   "mean_net_battery_j": -0.0005148615833331644,
+   "handovers": 0.0,
+   "mean_sampling_scale": 1.0,
+   "association_sinr_fraction": 0.0,
+   "association_sticky_fraction": 0.0,
+   "battery_lifetime_h": 0.6743991656443641
+  },
+  {
+   "arm": "control-s332-latest",
+   "checkpoint": "outputs/final-research/training-joint/control-s332/latest.pt",
+   "seeds": [
+    1001,
+    1002,
+    1003
+   ],
+   "aoi_s": 0.5922637326352157,
+   "aoi_sd": 0.029760605683732275,
+   "pdr": 0.9992945967662058,
+   "worst_patient_mean_aoi_s": 1.7854166666666667,
+   "p95_patient_mean_aoi_s": 1.569145833333333,
+   "fraction_patients_lt_500ms": 0.8000000000000002,
+   "samples_per_patient_interval": 0.8506833333333333,
+   "mean_net_battery_j": -0.0005125580833330712,
+   "handovers": 0.0,
+   "mean_sampling_scale": 1.0,
+   "association_sinr_fraction": 0.0,
+   "association_sticky_fraction": 0.0,
+   "battery_lifetime_h": 0.6774299996681348
+  },
+  {
+   "arm": "curriculum-reference",
+   "checkpoint": "outputs/guided-experiments-500/curriculum/best.pt",
+   "seeds": [
+    1001,
+    1002,
+    1003
+   ],
+   "aoi_s": 0.3915029581329567,
+   "aoi_sd": 0.0012326572986617649,
+   "pdr": 0.9998967285813628,
+   "worst_patient_mean_aoi_s": 0.5529166666666666,
+   "p95_patient_mean_aoi_s": 0.49983333333333335,
+   "fraction_patients_lt_500ms": 0.9466666666666667,
+   "samples_per_patient_interval": 0.9676999999999999,
+   "mean_net_battery_j": -0.0005297011666658157,
+   "handovers": 768.3333333333334,
+   "mean_sampling_scale": 1.0,
+   "association_sinr_fraction": 0.0,
+   "association_sticky_fraction": 0.0,
+   "battery_lifetime_h": 0.6555058664639151
+  }
+ ],
+ "conclusion": "Joint control improved weighted AoI by 0.1595 s (28.2 %) over the matched architecture-v3 arm on independent seeds. It remains +0.0154 s away from the preserved curriculum reference (0.3915 s), so the extra action heads do not make the joint policy the best learned controller. The joint policy does not meet the individual target either: its worst-patient time-average is 0.727 s. The update-500 checkpoint is 1.166 s, far worse than the validation-selected one, so the 500-update run is unstable and the validation-selected checkpoint is the one reported."
+}

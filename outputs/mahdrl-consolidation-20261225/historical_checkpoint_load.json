@@ -1,0 +1,51 @@
+{
+  "ppo_10000_update_best": {
+    "path": "outputs/guided-experiments-10000/icu-110-candidate/best.pt",
+    "loaded": true,
+    "parameters": 9455,
+    "sha256": "fe96ffb4731c0723e499bff6e3e6443894defc48c11af0e43d44d4d280f093c8",
+    "unchanged_after_load": true
+  },
+  "ppo_10000_update_final": {
+    "path": "outputs/guided-experiments-10000/icu-110-candidate/update-00010000.pt",
+    "loaded": true,
+    "parameters": 9455,
+    "sha256": "edec0818689703f884cefdc3d5345942c49d877452770db78e20f9259e417076",
+    "unchanged_after_load": true
+  },
+  "ppo_500_update_candidate": {
+    "path": "outputs/guided-experiments-10000/icu-110-candidate/candidates/full-actions-lr1e-4-seed42301/update-00000500.pt",
+    "loaded": true,
+    "parameters": 9455,
+    "sha256": "85c66ab273f161af010202ae42da0c104de0bb3c290012baf8b0d2421584e02f",
+    "unchanged_after_load": true
+  },
+  "ppo_500_update_control_best": {
+    "path": "outputs/guided-experiments-500/control/best.pt",
+    "loaded": true,
+    "parameters": 7366,
+    "sha256": "5dd5a7f7df341e48142c3f22d14ba87d51b745f77f0170828253f63ca2ed5ecd",
+    "unchanged_after_load": true
+  },
+  "ppo_500_update_curriculum_best": {
+    "path": "outputs/guided-experiments-500/curriculum/best.pt",
+    "loaded": true,
+    "parameters": 7366,
+    "sha256": "3460e89ae23b7661fa1b4cc2fc3ca24a2cb66190da0b29c6a5e1ac8b1e82811a",
+    "unchanged_after_load": true
+  },
+  "ppo_500_update_freshness_best": {
+    "path": "outputs/guided-experiments-500/freshness/best.pt",
+    "loaded": true,
+    "parameters": 7366,
+    "sha256": "05f3640209eada6b43d64d2644f490e086857f4b38ccc1784cd4d421b4c433e2",
+    "unchanged_after_load": true
+  },
+  "ppo_500_update_guided_best": {
+    "path": "outputs/guided-experiments-500/guided/best.pt",
+    "loaded": true,
+    "parameters": 7366,
+    "sha256": "879f77170f9bd3533669b8861f74e4b79a094c6d135be1a30cd06390c1e0439b",
+    "unchanged_after_load": true
+  }
+}

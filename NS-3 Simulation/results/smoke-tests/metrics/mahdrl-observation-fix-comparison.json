@@ -1,0 +1,64 @@
+{
+  "before": "unmodified code (sandbox replica), seed 2801, 2 x 2 s epochs",
+  "after": "fixed code, seed 2801, 3 x 2 s epochs",
+  "rows": [
+    {
+      "epoch": 0,
+      "same_epoch0_packets": true,
+      "pdr_before": 0.9875,
+      "pdr_after": 0.9875,
+      "codes_before": [
+        7
+      ],
+      "codes_after": {
+        "1": 7,
+        "2": 7,
+        "3": 7,
+        "4": 7,
+        "5": 7,
+        "6": 7,
+        "7": 7,
+        "8": 7,
+        "9": 7,
+        "10": 7,
+        "11": 7
+      },
+      "charging_before": [
+        1.0
+      ],
+      "charging_after": [
+        1.0
+      ],
+      "geometry_prior_after": true
+    },
+    {
+      "epoch": 1,
+      "same_epoch0_packets": true,
+      "pdr_before": 0.9926136363636363,
+      "pdr_after": 0.9926136363636363,
+      "codes_before": [
+        7
+      ],
+      "codes_after": {
+        "1": 7,
+        "2": 7,
+        "3": 7,
+        "4": 7,
+        "5": 7,
+        "6": 7,
+        "7": 7,
+        "8": 7,
+        "9": 7,
+        "10": 7,
+        "11": 7
+      },
+      "charging_before": [
+        1.0
+      ],
+      "charging_after": [
+        1.0
+      ],
+      "geometry_prior_after": true
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{"controller": "mahdrl", "seed": 9501, "pdr": 0.999905303030303, "priority_weighted_aoi_s": 0.12564189354644487, "ticks": 120, "wall_s": 24.3980962469941, "simulated_s_per_wall_s": 4.918416534846823, "battery_final_min_j": 31.83458547740946, "residual_j": -9.110934229283885e-12}
+[measure] persistent-mahdrl-120s-tick1: exit=0 wall=25.81s cpu=69.44s peakRSS=360.2MiB

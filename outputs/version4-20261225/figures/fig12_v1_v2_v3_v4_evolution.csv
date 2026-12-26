@@ -1,0 +1,5 @@
+version,icu_cons_uw,icu_harv_uw
+V1 (Wi-Fi 1×RIS),2021.3,44.7
+V2 (Wi-Fi 2×512 RIS),1068.8,44.7
+V3 (BLE Lookup RIS),208.93,482.82
+V4 (BLE Complex RIS),219.0,79.25

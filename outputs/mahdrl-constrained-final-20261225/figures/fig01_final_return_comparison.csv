@@ -1,0 +1,10 @@
+controller,mean_return,std_return
+random,-150.8296,1.6312
+fixed,-87.7085,0.8771
+heuristic,-88.0712,0.9484
+greedy,-100.3404,1.715
+dqn,-87.6661,1.0992
+ddpg,-88.4936,0.7277
+qmix,-90.0471,1.3427
+dueling-per-dqn,-88.4419,0.956
+mahdrl-ddm-v4,-88.2231,0.4847

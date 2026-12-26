@@ -1,0 +1,26 @@
+{
+  "label": "repository-suite-final",
+  "command": [
+    "scripts/run-tests.sh",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=NS-3 Simulation/results/claude-final-smoke-tests/logs/repository-suite-final.xml"
+  ],
+  "exit_code": 0,
+  "wall_s": 47.502165077006794,
+  "cpu_user_s": 38.912225,
+  "cpu_system_s": 19.010998,
+  "cpu_total_s": 57.923223,
+  "mean_cpu_percent_one_core": 121.93806936188993,
+  "mean_cores_busy": 1.2193806936188993,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 491.38671875,
+  "peak_sampled_tree_rss_mib": 686.49609375,
+  "peak_sampled_cpu_percent_one_core": 404.31227625775176,
+  "max_processes": 2,
+  "sample_interval_s": 0.2,
+  "sample_count": 224,
+  "finished_at": "2026-12-12T10:33:59+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

@@ -1,0 +1,90 @@
+{
+  "version": "4.0-round2-5charger",
+  "name": "hospital_v4_2p4ghz_5charger",
+  "evidence_class": "physics_grounded_python_simulation",
+  "topology": {
+    "n_wards": 11,
+    "beds_per_ward": 10,
+    "total_patients": 110,
+    "icu_ward_index": 10,
+    "icu_patient_ids": [101, 110],
+    "icu_gateways": 3,
+    "normal_gateways_per_ward": 2
+  },
+  "radio": {
+    "protocol": "BLE_5_3_nRF52840_class",
+    "frequency_hz": 2440000000.0,
+    "bandwidth_hz": 1000000.0,
+    "noise_figure_db": 6.0,
+    "tx_power_default_dbm": 0.0,
+    "tx_power_min_dbm": -8.0,
+    "tx_power_max_dbm": 4.0,
+    "tx_power_regulatory_cap_dbm": 17.0,
+    "supply_voltage_v": 3.0,
+    "rx_current_ma": 4.6,
+    "sleep_current_ua": 1.5,
+    "idle_current_ua": 12.0,
+    "wake_current_ma": 2.0,
+    "wake_duration_ms": 1.5,
+    "phy_rate_bps": 1000000.0,
+    "packet_bytes": 64,
+    "conn_interval_ms": 50.0,
+    "supervision_timeout_ms": 500.0,
+    "max_retries": 3,
+    "sensor_afe_power_uw": 85.0,
+    "mcu_active_avg_uw": 25.0,
+    "afh_data_channels": 37,
+    "rx_sensitivity_dbm": -95.0
+  },
+  "ris": {
+    "ward11_panels": 2,
+    "elements_per_panel": 512,
+    "panel_rows": 16,
+    "panel_cols": 32,
+    "phase_bits": 2,
+    "element_spacing_m": 0.061475,
+    "reflection_efficiency": 0.80,
+    "codebook_size": 5
+  },
+  "rf_charging": {
+    "frequency_hz": 2400000000.0,
+    "chargers_per_ward": 5,
+    "charger_height_m": 1.75,
+    "eirp_w": 4.0,
+    "nominal_distance_m": 1.0,
+    "rx_antenna_gain_dbi": 3.0,
+    "min_duty_cycle": 0.10,
+    "max_duty_cycle": 0.90,
+    "pmu_efficiency": 0.90,
+    "rectenna_max_efficiency": 0.72,
+    "rectenna_mid_power_dbm": -8.0,
+    "rectenna_slope": 0.35,
+    "icnirp_public_limit_wm2": 10.0,
+    "regulatory_source": "WPC India G.S.R. 45(E) (<=4 W EIRP per charger @ 2.4 GHz) & DoT/ICNIRP aggregate (<=10 W/m^2)"
+  },
+  "workload": {
+    "icu_sampling_hz": 5.0,
+    "normal_sampling_hz": 1.0,
+    "icu_peak_aoi_limit_s": 0.5,
+    "episode_duration_s": 60.0,
+    "step_dt_s": 0.25
+  },
+  "battery": {
+    "initial_j": 50.0,
+    "capacity_j": 50.0,
+    "leakage_uw": 1.0
+  },
+  "scenarios": [
+    "stationary",
+    "moving_staff",
+    "body_shadowing",
+    "wifi_ble_interference",
+    "charger_obstruction",
+    "power_fluctuation",
+    "gateway_failure",
+    "network_congestion",
+    "changing_positions",
+    "battery_depletion",
+    "combined_worst_case"
+  ]
+}

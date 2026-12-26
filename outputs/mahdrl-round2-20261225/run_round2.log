@@ -1,0 +1,49 @@
+=== ROUND 2 PHASE 1: Retrain ALL 5 algos x 3 seeds on 5-charger infra (10 workers) ===
+[R2 TRAIN DONE] dqn-s0 final10=-92.86 wall=225.36s
+[R2 TRAIN DONE] ddpg-s0 final10=-89.85 wall=228.57s
+[R2 TRAIN DONE] dqn-s1 final10=-93.72 wall=231.06s
+[R2 TRAIN DONE] dqn-s2 final10=-93.47 wall=238.31s
+[R2 TRAIN DONE] qmix-s0 final10=-93.52 wall=239.61s
+[R2 TRAIN DONE] ddpg-s2 final10=-91.41 wall=239.97s
+[R2 TRAIN DONE] ddpg-s1 final10=-89.76 wall=246.35s
+[R2 TRAIN DONE] qmix-s1 final10=-92.74 wall=253.0s
+[R2 TRAIN DONE] qmix-s2 final10=-94.27 wall=254.9s
+[R2 TRAIN DONE] dueling-per-dqn-s0 final10=-94.32 wall=255.03s
+[R2 TRAIN DONE] dueling-per-dqn-s1 final10=-94.49 wall=182.8s
+[R2 TRAIN DONE] dueling-per-dqn-s2 final10=-96.66 wall=183.15s
+[R2 TRAIN DONE] mahdrl-ddm-v4-s0 final10=-100.87 wall=211.81s
+[R2 TRAIN DONE] mahdrl-ddm-v4-s2 final10=-97.86 wall=216.65s
+[R2 TRAIN DONE] mahdrl-ddm-v4-s1 final10=-96.56 wall=227.69s
+=== ROUND 2 PHASE 2: ALL 9 controllers on fresh independent seeds 99201-99230 ===
+[R2 EVAL random          ] ret=-151.56 viol=24/300 ( 8.0%) pdr=0.9776 neut=76.0/110 ho=493.4
+[R2 EVAL fixed           ] ret= -89.62 viol=18/300 ( 6.0%) pdr=0.9832 neut=109.1/110 ho=22.0
+[R2 EVAL heuristic       ] ret= -87.84 viol= 6/300 ( 2.0%) pdr=0.9903 neut=104.2/110 ho=22.0
+[R2 EVAL greedy          ] ret=-100.67 viol=11/300 ( 3.7%) pdr=0.9862 neut=109.2/110 ho=141.7
+[R2 EVAL dqn             ] ret= -87.06 viol=20/900 ( 2.2%) pdr=0.9902 neut=109.1/110 ho=11.0 duty=0.900 tx=+0.00dBm
+[R2 EVAL ddpg            ] ret= -90.08 viol=22/900 ( 2.4%) pdr=0.9889 neut=91.8/110 ho=22.0 duty=0.704 tx=-0.03dBm
+[R2 EVAL qmix            ] ret= -90.46 viol=26/900 ( 2.9%) pdr=0.9905 neut=109.1/110 ho=17.5 duty=0.900 tx=+0.00dBm
+[R2 EVAL dueling-per-dqn ] ret= -90.02 viol=20/900 ( 2.2%) pdr=0.9903 neut=109.1/110 ho=15.4 duty=0.900 tx=+0.00dBm
+[R2 EVAL mahdrl-ddm-v4   ] ret= -94.32 viol=11/900 ( 1.2%) pdr=0.9867 neut=86.3/110 ho=20.3 duty=0.606 tx=-0.65dBm
+=== ROUND 2 PHASE 3: Parallel 11-scenario robustness (99201-99230) ===
+[R2 SCEN moving_staff          ] fixed= -82.07 ddm= -88.58 viol= 0/300 pdr=0.9998 neut=110.0/110
+[R2 SCEN changing_positions    ] fixed= -82.06 ddm= -88.34 viol= 0/300 pdr=1.0000 neut=101.0/110
+[R2 SCEN charger_obstruction   ] fixed= -82.74 ddm= -88.98 viol= 0/300 pdr=1.0000 neut=108.6/110
+[R2 SCEN wifi_ble_interference ] fixed= -82.50 ddm= -91.79 viol= 0/300 pdr=0.9975 neut=110.0/110
+[R2 SCEN gateway_failure       ] fixed= -85.24 ddm= -91.15 viol= 0/300 pdr=0.9933 neut=110.0/110
+[R2 SCEN body_shadowing        ] fixed= -82.08 ddm= -88.74 viol= 0/300 pdr=0.9998 neut=110.0/110
+[R2 SCEN power_fluctuation     ] fixed= -82.06 ddm= -87.74 viol= 0/300 pdr=0.9999 neut=110.0/110
+[R2 SCEN stationary            ] fixed= -82.06 ddm= -87.98 viol= 0/300 pdr=0.9999 neut=110.0/110
+[R2 SCEN battery_depletion     ] fixed= -82.06 ddm= -91.36 viol= 0/300 pdr=1.0000 neut=110.0/110
+[R2 SCEN network_congestion    ] fixed= -82.06 ddm= -88.07 viol= 0/300 pdr=1.0000 neut=110.0/110
+[R2 SCEN combined_worst_case   ] fixed= -89.62 ddm= -96.65 viol= 3/300 pdr=0.9856 neut=92.5/110
+=== ROUND 2 PHASE 4: Parallel 9-configuration ablation (99201-99230) ===
+[R2 ABL  single_ris                    ] ret= -96.61 viol=  3/300 pdr=0.9856 neut=92.4/110
+[R2 ABL  dqn_without_ddpg              ] ret= -93.91 viol= 18/300 pdr=0.9832 neut=109.1/110
+[R2 ABL  without_energy_projection     ] ret=-106.71 viol= 72/300 pdr=0.9684 neut=62.7/110
+[R2 ABL  fixed_ris                     ] ret= -90.36 viol=  3/300 pdr=0.9849 neut=92.4/110
+[R2 ABL  no_gateway_redundancy         ] ret=-591.38 viol=300/300 pdr=0.7834 neut=96.8/110
+[R2 ABL  ddpg_without_adaptive_discrete] ret= -91.31 viol= 10/300 pdr=0.9815 neut=92.5/110
+[R2 ABL  fixed_charging                ] ret= -96.16 viol=  1/300 pdr=0.9863 neut=108.4/110
+[R2 ABL  full_mahdrl_ddm_v4            ] ret= -96.65 viol=  3/300 pdr=0.9856 neut=92.5/110
+[R2 ABL  hybrid_without_qmix           ] ret= -96.65 viol=  3/300 pdr=0.9856 neut=92.5/110
+=== ROUND 2 ALL DONE in 1330.7s ===

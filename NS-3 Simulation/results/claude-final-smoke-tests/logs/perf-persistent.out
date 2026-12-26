@@ -1,0 +1,6 @@
+persistent-fixed-120s-tick1 exit=0
+persistent-fixed-600s-tick10 exit=0
+persistent-mahdrl-120s-tick1 exit=0
+persistent-fixed-120s-interval50ms exit=0
+PERF_PERSISTENT_DONE
+PERF_ALL_DONE

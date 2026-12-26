@@ -1,0 +1,16 @@
+pre-session files checked: 2030
+unchanged: 2020
+changed source/script/test files (intended fixes): 10
+  NS-3 Simulation/scripts/run_matched_validation.sh
+  NS-3 Simulation/scripts/test.sh
+  NS-3 Simulation/scripts/website_smoke.sh
+  NS-3 Simulation/src/hospital_ns3/closed_loop.py
+  NS-3 Simulation/src/hospital_ns3/ns3_adapter.py
+  NS-3 Simulation/src/hospital_ns3/runner.py
+  NS-3 Simulation/src/hospital_ns3/verify_live_website.py
+  NS-3 Simulation/src/hospital_ns3/verify_replay_website.py
+  NS-3 Simulation/src/hospital_ns3/website_replay.py
+  NS-3 Simulation/tests/test_integrated.py
+changed result/checkpoint/other files: 0
+removed: 0
+new files outside smoke-tests: 0

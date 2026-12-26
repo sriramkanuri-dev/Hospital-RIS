@@ -1,0 +1,25 @@
+{
+  "label": "repository-suite-before",
+  "command": [
+    "scripts/run-tests.sh",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 0,
+  "wall_s": 48.804562574005104,
+  "cpu_user_s": 41.0235,
+  "cpu_system_s": 18.764214,
+  "cpu_total_s": 59.787713999999994,
+  "mean_cpu_percent_one_core": 122.50435378729298,
+  "mean_cores_busy": 1.2250435378729299,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 489.05078125,
+  "peak_sampled_tree_rss_mib": 685.80859375,
+  "peak_sampled_cpu_percent_one_core": 399.4956841641617,
+  "max_processes": 2,
+  "sample_interval_s": 0.2,
+  "sample_count": 230,
+  "finished_at": "2026-12-12T04:40:19+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

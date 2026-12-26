@@ -1,0 +1,10 @@
+ns3 scaling exit=0
+ns3 load exit=0
+ns3 repeat exit=0
+python 2 exit=0
+python 8 exit=0
+python 32 exit=0
+python mahdrl exit=0
+closed loop long exit=0
+closed loop mahdrl exit=0
+CAMPAIGN_PERF_DONE

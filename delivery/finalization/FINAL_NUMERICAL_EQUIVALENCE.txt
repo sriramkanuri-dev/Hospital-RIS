@@ -1,0 +1,24 @@
+MAHDRL final numerical equivalence (2026-12-26T06:09:07+0530)
+
+1. Clean package vs recorded episodes: 7 episodes re-run from the extracted package with `scripts/mahdrl simulate`
+   (frozen checkpoints, identical seeds and settings), every reported field compared with the recorded row in
+   outputs/mahdrl-final-figures-20261226/episodes.csv (1,560 episodes; its 20 aggregate groups equal FINAL_VALIDATION_100801.json).
+   Rule: exact equality for every field; return compared after rounding the recorded value to 4 decimals (the CLI prints 4 decimals).
+   Fields compared: 266; mismatches: 0; largest return rounding difference 2.6e-05.
+   dqn         train seed 0  combined_worst_case  seed 100804     30 s  return   -80.2103  fields 38  mismatches 0
+   fixed       train seed 0  combined_worst_case  seed 100805     30 s  return   -80.3323  fields 38  mismatches 0
+   mahdrl-ddm  train seed 0  combined_worst_case  seed 100801     30 s  return   -79.4043  fields 38  mismatches 0
+   mahdrl-ddm  train seed 0  combined_worst_case  seed 100801    300 s  return  -784.7368  fields 38  mismatches 0
+   mahdrl-ddm  train seed 1  combined_worst_case  seed 100802     30 s  return   -79.6275  fields 38  mismatches 0
+   mahdrl-ddm  train seed 1  moving_staff         seed 100806     30 s  return   -75.8666  fields 38  mismatches 0
+   mahdrl-ddm  train seed 2  combined_worst_case  seed 100803     30 s  return   -79.7306  fields 38  mismatches 0
+
+2. Frozen evidence and aggregates: 16/16 final evidence checksums OK in the clean package; `mahdrl compare`
+   reproduces the frozen 9-controller table; the 26 Dec re-run of all 1,560 evaluation episodes reproduced all 20 aggregate groups
+   of FINAL_VALIDATION_100801.json exactly (outputs/mahdrl-final-figures-20261226/aggregate_check.json).
+3. Consolidation (25 Dec): 350/350 stored fields bitwise identical, 2,880 step comparisons, 0 mismatches
+   (MAHDRL_EQUIVALENCE_VERIFICATION.md).
+4. Trained weights unchanged: 22/22 indexed checkpoints load from the extracted package with SHA-256 equal to
+   models/MODEL_INDEX.csv; checkpoints in the repository: 22/22 (models/MODEL_INDEX.csv).
+Scientific calculations, acceptance criteria and website behaviour were not changed by F01-F13 (no file under wardrl/, configs/,
+outputs/mahdrl-final-gap0093-20261225/ or outputs/mahdrl-5hz-final-20261225/ was modified: 507 hashed files compared with PRE_ORGANIZATION_SHA256SUMS, 0 changed).

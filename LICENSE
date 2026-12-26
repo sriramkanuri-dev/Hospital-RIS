@@ -1,0 +1,24 @@
+MAHDRL: Multi-Agent Hybrid Deep Reinforcement Learning for RIS-Assisted Energy-Efficient Hospital Monitoring
+
+Licence status
+  The authors have not yet chosen a licence for the MAHDRL source code, models, data or
+  documents. Until they do, default copyright applies: the materials may be read and run for
+  academic review, but redistribution or reuse needs the authors' permission.
+  [AUTHORS: replace this paragraph with the chosen licence, for example MIT or Apache-2.0.]
+
+Third-party components used by the project (each keeps its own licence)
+  ns-3.44 network simulator   NS-3 Simulation/vendor/ns-3.44-src/LICENSE (GNU GPL v2)
+  PyTorch 2.7.1 (CPU)         BSD-3-Clause
+  NumPy 1.26.4                BSD-3-Clause
+  SciPy 1.14.1                BSD-3-Clause
+  pandas 2.2.3                BSD-3-Clause
+  Gymnasium 1.0.0             MIT
+  Matplotlib 3.9.2            Matplotlib licence (PSF-based)
+  FastAPI 0.166.0             MIT
+  Uvicorn 0.56.0              BSD-3-Clause
+  Pydantic 2.10.3             MIT
+  pytest 8.3.3                MIT
+  python-docx 1.2.0           MIT
+  Zephyr RTOS, Nordic nRF Connect SDK, ESP-IDF / Arduino-ESP32, Renode: see the licence files
+  shipped with each toolchain under PHYSICAL_HARDWARE_VERIFICATION/toolchains/ (not
+  redistributed in the MAHDRL packages).

@@ -1,0 +1,2 @@
+aggregates equal frozen: True {'random': True, 'fixed': True, 'heuristic': True, 'greedy': True, 'dqn': True, 'ddpg': True, 'qmix': True, 'dueling-per-dqn': True, 'mahdrl-ddm': True, 'mahdrl_300s': True, 'stationary': True, 'moving_staff': True, 'body_shadowing': True, 'wifi_ble_interference': True, 'charger_obstruction': True, 'power_fluctuation': True, 'gateway_failure': True, 'network_congestion': True, 'changing_positions': True, 'battery_depletion': True}
+done

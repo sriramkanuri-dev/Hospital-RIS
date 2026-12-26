@@ -1,0 +1,55 @@
+{
+  "summary": {
+    "dqn": {
+      "ret": -79.5783,
+      "weighted_parts": {
+        "aoi": 75.2259,
+        "viol": 0.0,
+        "drop": 0.2184,
+        "ho": 1.1733,
+        "ris": 0.22,
+        "energy": 1.1407,
+        "tx": 1.6
+      },
+      "ho_cnt": 14.67,
+      "ris_cnt": 11.0,
+      "viol": 0,
+      "pdr": 0.999844,
+      "neut": 108.43,
+      "tx_norm_dbm": 0.0,
+      "tx_icu_dbm": 0.0,
+      "duty_norm": 0.9,
+      "duty_icu": 0.9
+    },
+    "mahdrl": {
+      "ret": -79.6715,
+      "weighted_parts": {
+        "aoi": 75.4887,
+        "viol": 0.0,
+        "drop": 0.33,
+        "ho": 0.9636,
+        "ris": 0.0891,
+        "energy": 1.3157,
+        "tx": 1.4844
+      },
+      "ho_cnt": 12.04,
+      "ris_cnt": 4.46,
+      "viol": 0,
+      "pdr": 0.999681,
+      "neut": 108.26,
+      "tx_norm_dbm": -0.657,
+      "tx_icu_dbm": 0.214,
+      "duty_norm": 0.8125,
+      "duty_icu": 0.8956
+    }
+  },
+  "weighted_diff_mahdrl_minus_dqn": {
+    "aoi": 0.2628,
+    "viol": 0.0,
+    "drop": 0.1116,
+    "ho": -0.2097,
+    "ris": -0.1309,
+    "energy": 0.175,
+    "tx": -0.1156
+  }
+}

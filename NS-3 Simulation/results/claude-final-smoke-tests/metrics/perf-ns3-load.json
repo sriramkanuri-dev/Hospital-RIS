@@ -1,0 +1,112 @@
+{
+  "study": "load",
+  "logical_cpus": 16,
+  "note": "ns-3 children run sequentially (one per channel group)",
+  "rows": [
+    {
+      "duration_s": 8.0,
+      "interval_s": 0.25,
+      "seed": 1603,
+      "generated": 3520,
+      "received": 3518,
+      "pdr": 0.9994318181818181,
+      "mac_failed_data_attempts": 519,
+      "rx_sinr_samples": 3628,
+      "python_plus_ns3_wall_s": 4.654342445006478,
+      "ns3_wall_s_sum": 4.554632445986499,
+      "ns3_cpu_s_sum": 4.54248,
+      "ns3_peak_rss_mib": 42.765625,
+      "adapter_overhead_s": 0.09970999901997857,
+      "simulated_s_per_channel": 9.25,
+      "real_time_factor": 6.092698001230165,
+      "packet_events_per_wall_s": 1545.2399471228073,
+      "children": [
+        {
+          "wall_s": 1.6920457419910235,
+          "cpu_s": 1.690901,
+          "max_rss_mib": 42.765625
+        },
+        {
+          "wall_s": 1.736072116997093,
+          "cpu_s": 1.7294360000000002,
+          "max_rss_mib": 42.765625
+        },
+        {
+          "wall_s": 1.1265145869983826,
+          "cpu_s": 1.1221430000000001,
+          "max_rss_mib": 42.765625
+        }
+      ]
+    },
+    {
+      "duration_s": 8.0,
+      "interval_s": 0.1,
+      "seed": 1603,
+      "generated": 8800,
+      "received": 8794,
+      "pdr": 0.9993181818181818,
+      "mac_failed_data_attempts": 706,
+      "rx_sinr_samples": 8908,
+      "python_plus_ns3_wall_s": 9.231506960000843,
+      "ns3_wall_s_sum": 9.125301029998809,
+      "ns3_cpu_s_sum": 9.080966,
+      "ns3_peak_rss_mib": 42.9140625,
+      "adapter_overhead_s": 0.10620593000203371,
+      "simulated_s_per_channel": 9.25,
+      "real_time_factor": 3.0409955692172517,
+      "packet_events_per_wall_s": 1928.0459835966963,
+      "children": [
+        {
+          "wall_s": 3.3982873640052276,
+          "cpu_s": 3.397344,
+          "max_rss_mib": 42.9140625
+        },
+        {
+          "wall_s": 3.456568340989179,
+          "cpu_s": 3.436374,
+          "max_rss_mib": 42.765625
+        },
+        {
+          "wall_s": 2.2704453250044025,
+          "cpu_s": 2.247248,
+          "max_rss_mib": 42.765625
+        }
+      ]
+    },
+    {
+      "duration_s": 8.0,
+      "interval_s": 0.05,
+      "seed": 1603,
+      "generated": 17600,
+      "received": 17571,
+      "pdr": 0.9983522727272728,
+      "mac_failed_data_attempts": 1057,
+      "rx_sinr_samples": 17683,
+      "python_plus_ns3_wall_s": 16.63003829700756,
+      "ns3_wall_s_sum": 16.53095065400703,
+      "ns3_cpu_s_sum": 16.521144,
+      "ns3_peak_rss_mib": 42.83984375,
+      "adapter_overhead_s": 0.09908764300053008,
+      "simulated_s_per_channel": 9.25,
+      "real_time_factor": 1.6786693385521372,
+      "packet_events_per_wall_s": 2127.5848398636836,
+      "children": [
+        {
+          "wall_s": 6.1033020879986,
+          "cpu_s": 6.102056,
+          "max_rss_mib": 42.83984375
+        },
+        {
+          "wall_s": 6.33246635600517,
+          "cpu_s": 6.3255230000000005,
+          "max_rss_mib": 42.83984375
+        },
+        {
+          "wall_s": 4.095182210003259,
+          "cpu_s": 4.093565,
+          "max_rss_mib": 42.83984375
+        }
+      ]
+    }
+  ]
+}

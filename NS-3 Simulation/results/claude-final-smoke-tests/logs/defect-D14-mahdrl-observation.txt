@@ -1,0 +1,15 @@
+Feature means per ward as fed to MAHDRL at a channel-0 tick (Nemotron continuous_runner):
+ward  1 channel 0: priority=0.35 age=0.00 deadline=0.70 queue=0.00 battery=1.00 rf=0.00 stored=0.00 sinr=0.00 gain=0.42 loss=0.00 goodput=0.06 ap=0.50
+ward  2 channel 1: priority=0.35 age=0.00 deadline=0.70 queue=0.00 battery=1.00 rf=0.00 stored=0.00 sinr=0.00 gain=0.42 loss=1.00 goodput=0.00 ap=0.50
+ward  3 channel 2: priority=0.35 age=0.00 deadline=0.70 queue=0.00 battery=1.00 rf=0.00 stored=0.00 sinr=0.00 gain=0.42 loss=1.00 goodput=0.00 ap=0.50
+ward  4 channel 0: priority=0.35 age=0.00 deadline=0.70 queue=0.00 battery=1.00 rf=0.00 stored=0.00 sinr=0.00 gain=0.42 loss=0.00 goodput=0.06 ap=0.50
+ward  5 channel 1: priority=0.35 age=0.00 deadline=0.70 queue=0.00 battery=1.00 rf=0.00 stored=0.00 sinr=0.00 gain=0.42 loss=1.00 goodput=0.00 ap=0.50
+ward  6 channel 2: priority=0.35 age=0.00 deadline=0.70 queue=0.00 battery=1.00 rf=0.00 stored=0.00 sinr=0.00 gain=0.42 loss=1.00 goodput=0.00 ap=0.50
+ward  7 channel 0: priority=0.35 age=0.00 deadline=0.70 queue=0.00 battery=1.00 rf=0.00 stored=0.00 sinr=0.00 gain=0.42 loss=0.00 goodput=0.06 ap=0.50
+ward  8 channel 1: priority=0.35 age=0.00 deadline=0.70 queue=0.00 battery=1.00 rf=0.00 stored=0.00 sinr=0.00 gain=0.42 loss=1.00 goodput=0.00 ap=0.50
+ward  9 channel 2: priority=0.35 age=0.00 deadline=0.70 queue=0.00 battery=1.00 rf=0.00 stored=0.00 sinr=0.00 gain=0.42 loss=1.00 goodput=0.00 ap=0.50
+ward 10 channel 0: priority=0.35 age=0.00 deadline=0.70 queue=0.00 battery=1.00 rf=0.00 stored=0.00 sinr=0.00 gain=0.42 loss=0.00 goodput=0.06 ap=0.50
+ward 11 channel 1: priority=1.00 age=0.00 deadline=0.25 queue=0.00 battery=1.00 rf=0.00 stored=0.00 sinr=0.00 gain=0.42 loss=1.00 goodput=0.00 ap=0.33
+Wards of channels 1 and 2 appear with loss=1.00 (100 % packet loss) and age=0 although they were not observed;
+battery is always 1.00 (never updated), rf/stored are 0 (energy_rows=[]), sinr is 0 (per-station SINR key absent),
+and every patient is attached to the first AP of its ward regardless of the real association.

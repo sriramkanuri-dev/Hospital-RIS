@@ -1,0 +1,8 @@
+metric,before_99901,after_100001,change,status
+icu_aoi_violations,6/900 (0.67%),2/900 (0.22%),-66.7% (3.0x fewer),IMPROVED (PARTIAL)
+icu_pdr,99.41%,99.80%,+0.39 pp,IMPROVED
+mean_return,-81.12,-80.61,+0.51,IMPROVED
+energy_neutrality_avg,107.4/110,107.4/110,0.0,NO REGRESSION
+gw_handovers_per_ep,13.2,13.4,+0.2,NO REGRESSION
+scenarios_zero_violations,10/11,10/11 (maxAoI=0.25s in 9/11),0,PRESERVED
+scenarios_100pct_pdr,7/11,9/11 (10/11 >= 99.99%),+2 scenarios,IMPROVED

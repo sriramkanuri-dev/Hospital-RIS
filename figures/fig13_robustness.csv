@@ -1,0 +1,12 @@
+scenario,mean_return,mean_icu_pdr,icu_violations,icu_pairs,avg_neutral,min_neutral
+stationary,-75.8223,1.0,0,900,110.0,110
+moving_staff,-76.0268,1.0,0,900,110.0,110
+body_shadowing,-76.0734,1.0,0,900,110.0,110
+wifi_ble_interference,-76.5035,0.999948,0,900,110.0,110
+charger_obstruction,-76.6225,1.0,0,900,110.0,110
+power_fluctuation,-75.8515,1.0,0,900,110.0,110
+gateway_failure,-76.9007,1.0,0,900,110.0,110
+network_congestion,-75.8516,1.0,0,900,110.0,110
+changing_positions,-76.0419,1.0,0,900,110.0,110
+battery_depletion,-75.9463,1.0,0,900,110.0,110
+combined_worst_case,-79.4414,0.999748,0,900,108.42,106

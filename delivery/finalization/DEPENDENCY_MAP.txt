@@ -1,0 +1,50 @@
+MAHDRL dependency map (recorded before any file was moved or removed, 2026-12-26 IST)
+Per-file Python imports are in PROJECT_FILE_INVENTORY.csv (column dependency_references).
+
+1. Active package
+   wardrl/mahdrl/*            -> wardrl.version4 (env_v4, channel_v4, ble_link_v4, energy_ledger_v4,
+                                 mahdrl_ddm_v4); re-exports only, no copied code
+   wardrl/mahdrl/config.py    -> configs/mahdrl/hospital.json (canonical), configs/version4/hospital_v4_5charger.json
+                                 (frozen, used for the equality check)
+   wardrl/mahdrl/checkpoints.py -> outputs/mahdrl-5hz-final-20261225/trained/hz5-<algo>-s<seed>/final.pt (15 files)
+                                 and historical PPO paths under outputs/guided-experiments-10000/, -500/
+   wardrl/mahdrl/evaluation.py -> outputs/mahdrl-final-gap0093-20261225/ (refused as an output folder)
+   wardrl/mahdrl/web_api.py   -> wardrl/mahdrl/web/{index.html,style.css,app.js}; fastapi, uvicorn, pydantic
+   wardrl/cli.py              -> wardrl.mahdrl; outputs/mahdrl-final-gap0093-20261225/SHA256SUMS (doctor)
+   scripts/mahdrl             -> .venv/bin/python -m wardrl.cli
+   scripts/start-mahdrl-web.sh -> .venv/bin/uvicorn wardrl.mahdrl.web_api:app (127.0.0.1:8510)
+   scripts/run-tests.sh       -> .venv/bin/python -m pytest (pyproject.toml [tool.pytest])
+
+2. Frozen implementation and evidence (must keep their paths)
+   wardrl/version4/mahdrl_ddm_v4.py   recorded in outputs/mahdrl-final-gap0093-20261225/SHA256SUMS
+   wardrl/version4/*.py               imported by 34 scripts in outputs/, 15+ test files, wardrl/mahdrl
+   configs/version4/*.json            read by HospitalV4Env via its own ROOT-relative path
+   outputs/mahdrl-final-gap0093-20261225/SHA256SUMS lists paths relative to the project root, including root files
+       MAHDRL_FINAL_ACCEPTANCE_AUDIT.md, MAHDRL_FINAL_STATUS.csv, MAHDRL_IEEE_EVIDENCE_INDEX.md,
+       MAHDRL_Project_Work_Done_and_Results.docx, tests/test_normal_ward_fade_margin.py
+   19 older stage manifests also list root files (MAHDRL_*_VERIFICATION.*, MAHDRL_GATEWAY_VERIFICATION.md, ...)
+   Final checkpoint training metadata: outputs/mahdrl-5hz-final-20261225/{run_5hz_final.py,training_summary_5hz.json}
+
+3. Historical implementations (kept runnable in place)
+   wardrl/hospital/ (stage A Wi-Fi hospital, hierarchical PPO; final_evaluation.load_model loads the PPO checkpoints)
+   wardrl/research/, wardrl/*.py (stage 0), wardrl/version3/ (stage C), configs/version2|version3
+   NS-3 Simulation/src/hospital_ns3 (Python <-> ns-3 bridge), NS-3 Simulation/src/cpp (C++), build/ binaries,
+       vendor/ (ns-3.44); NS-3 Simulation/tests import hospital_ns3
+   wardrl/hospital/api.py + wardrl/hospital/web/ (historical website), scripts/start-websites.sh
+   automation/ (MAHDRL Supervisor / overnight automation: not to be modified)
+
+4. Documentation dependencies
+   scripts/run-smoke-tests.sh writes docs/SMOKE_TEST_REPORT.md (generated output).
+   wardrl/hospital/mahdrl_hybrid.py mentions docs/MAHDRL_PAPER_AUDIT.md in a comment only.
+   No test, build tool or checksum manifest reads any file inside docs/ (grep of tests, acceptance_tests,
+   wardrl, scripts, NS-3 sources and every *SHA256SUMS* file).
+   The historical .docx builders in scripts/ (build_word_report.py, build_results_explained_doc.py, ...) write
+   into docs/ when run; they are historical tools and are not run by the final system.
+
+5. Root files
+   Root files with no code reference and no checksum-manifest reference can move without breaking anything:
+   see FILE_RELOCATION_MAP.csv. Root files referenced by any manifest or script stay at the root.
+
+6. External
+   .venv (Python 3.11.18, torch 2.7.1+cpu), PHYSICAL_HARDWARE_VERIFICATION/toolchains (Zephyr SDK, ESP32, Arm),
+   NS-3 Simulation/vendor (ns-3.44 source), system: gcc/g++, cmake, ninja, LibreOffice (document rendering only).

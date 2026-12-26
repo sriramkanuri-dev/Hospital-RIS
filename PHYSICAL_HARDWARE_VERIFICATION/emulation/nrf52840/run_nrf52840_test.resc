@@ -1,0 +1,9 @@
+$bin?=@/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/builds/nrf52840_emu_fw.elf
+mach create "mahdrl-nrf52840"
+machine LoadPlatformDescription @/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/emulation/nrf52840/nrf52840_local.repl
+sysbus LoadELF $bin
+logLevel -1 sysbus.uart0
+logFile @/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/emulation/nrf52840/renode_log.txt
+sysbus.uart0 CreateFileBackend @/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/emulation/nrf52840/uart0_trace.txt
+emulation RunFor "0:00:01"
+quit

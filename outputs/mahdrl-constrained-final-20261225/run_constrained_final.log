@@ -1,0 +1,56 @@
+[Phase 1] Fair retraining 15 runs (150 ep each)...
+  trained dqn              s0 mean20= -94.11 best= -91.67 (288.8s)
+  trained dqn              s2 mean20= -93.48 best= -90.67 (309.2s)
+  trained dqn              s1 mean20= -95.52 best= -91.74 (314.6s)
+  trained dueling-per-dqn  s0 mean20= -96.90 best= -93.91 (321.1s)
+  trained ddpg             s0 mean20= -88.72 best= -86.78 (324.0s)
+  trained ddpg             s1 mean20= -88.13 best= -87.10 (325.4s)
+  trained qmix             s1 mean20= -94.53 best= -92.75 (333.1s)
+  trained ddpg             s2 mean20= -89.31 best= -86.96 (338.6s)
+  trained qmix             s0 mean20= -93.24 best= -91.45 (348.6s)
+  trained qmix             s2 mean20= -94.32 best= -92.86 (361.1s)
+  trained dueling-per-dqn  s1 mean20= -95.92 best= -93.84 (250.1s)
+  trained dueling-per-dqn  s2 mean20= -95.72 best= -92.14 (249.6s)
+  trained mahdrl-ddm-v4    s1 mean20= -98.32 best= -96.60 (370.3s)
+  trained mahdrl-ddm-v4    s2 mean20= -97.14 best= -95.18 (378.8s)
+  trained mahdrl-ddm-v4    s0 mean20= -98.66 best= -97.12 (396.8s)
+
+[Phase 2] Evaluating 19 runs on 99501-99530...
+
+=== COMBINED WORST CASE (99501-99530) ===
+  random             ret=-150.83 viol= 19/300 pdr=0.9799 neut= 76.6/110 (min  67) ho=491.7 ris=1058.6
+  fixed              ret= -87.71 viol=  5/300 pdr=0.9904 neut=108.7/110 (min 106) ho= 22.0 ris=  22.0
+  heuristic          ret= -88.07 viol=  7/300 pdr=0.9893 neut=103.8/110 (min  99) ho= 21.9 ris=   2.0
+  greedy             ret=-100.34 viol=  4/300 pdr=0.9910 neut=108.6/110 (min 106) ho=149.1 ris= 150.8
+  dqn                ret= -87.67 viol= 20/900 pdr=0.9904 neut=108.6/110 (min 106) ho= 16.0 ris=  37.3
+  ddpg               ret= -88.49 viol=  1/900 pdr=0.9957 neut=101.3/110 (min  91) ho= 22.0 ris=  22.0
+  qmix               ret= -90.05 viol= 24/900 pdr=0.9902 neut=108.6/110 (min 106) ho= 14.6 ris= 151.9
+  dueling-per-dqn    ret= -88.44 viol= 15/900 pdr=0.9904 neut=108.6/110 (min 106) ho= 18.7 ris=  70.6
+  mahdrl-ddm-v4      ret= -88.22 viol=  1/900 pdr=0.9958 neut=106.9/110 (min 103) ho= 15.2 ris=  63.0
+
+[Phase 3] Evaluating 33 scenario runs (all 3 seeds)...
+  stationary               ret= -82.74 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  moving_staff             ret= -82.76 viol=  0/900 pdr=0.9999 neut=110.0/110 (min 110)
+  body_shadowing           ret= -82.74 viol=  0/900 pdr=0.9999 neut=110.0/110 (min 110)
+  wifi_ble_interference    ret= -83.84 viol=  0/900 pdr=0.9992 neut=110.0/110 (min 110)
+  charger_obstruction      ret= -83.85 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  power_fluctuation        ret= -83.02 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  gateway_failure          ret= -83.83 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  network_congestion       ret= -82.75 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  changing_positions       ret= -82.98 viol=  0/900 pdr=1.0000 neut=109.8/110 (min 108)
+  battery_depletion        ret= -83.44 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  combined_worst_case      ret= -88.22 viol=  1/900 pdr=0.9958 neut=106.9/110 (min 103)
+
+[Phase 4] Evaluating 10 ablation configs...
+  single_ris                       ret= -88.25 viol=  0/300 pdr=0.9961 neut=107.8/110
+  dqn_without_ddpg                 ret= -87.80 viol=  7/300 pdr=0.9902 neut=108.6/110
+  hybrid_without_qmix              ret= -88.26 viol=  0/300 pdr=0.9961 neut=107.8/110
+  fixed_charging                   ret= -88.34 viol=  1/300 pdr=0.9962 neut=107.6/110
+  without_lagrangian               ret= -88.26 viol=  0/300 pdr=0.9961 neut=107.8/110
+  no_gateway_redundancy            ret=-584.02 viol=300/300 pdr=0.7864 neut=107.1/110
+  without_energy_projection        ret= -91.39 viol=  0/300 pdr=0.9961 neut= 88.8/110
+  full_mahdrl_ddm_v4               ret= -88.26 viol=  0/300 pdr=0.9961 neut=107.8/110
+  ddpg_without_adaptive_discrete   ret= -87.80 viol=  0/300 pdr=0.9962 neut=107.7/110
+  fixed_ris                        ret= -86.51 viol=  0/300 pdr=0.9961 neut=107.7/110
+
+ALL 4 PHASES COMPLETE in 1040.6s -> /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/outputs/mahdrl-constrained-final-20261225

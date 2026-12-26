@@ -1,0 +1,35 @@
+Loading Zephyr default modules (Zephyr base).
+-- Application: /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/zephyr_apps/mahdrl_ble_gateway
+-- CMake version: 3.31.6
+-- Found Python3: /usr/bin/python3 (found suitable version "3.14.10", minimum required is "3.12") found components: Interpreter
+-- Cache files will be written to: /tmp/zephyr
+-- Zephyr version: 4.5.1 (/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/zephyr-ws/zephyr)
+-- Found west (found suitable version "1.5.0", minimum required is "0.14.0")
+-- Board: nrf52840dk, qualifiers: nrf52840
+-- Found host-tools: zephyr 1.0.1 (/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/zephyr-sdk-1.0.1)
+-- Found toolchain: zephyr 1.0.1 (/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/zephyr-sdk-1.0.1)
+-- Found Dtc: /usr/bin/dtc (found suitable version "1.8.1", minimum required is "1.4.6")
+-- Found BOARD.dts: /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/zephyr-ws/zephyr/boards/nordic/nrf52840dk/nrf52840dk_nrf52840.dts
+-- Generated zephyr.dts: /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/builds/zephyr_gateway/zephyr/zephyr.dts
+-- Generated pickled edt: /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/builds/zephyr_gateway/zephyr/edt.pickle
+-- Generated devicetree_generated.h: /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/builds/zephyr_gateway/zephyr/include/generated/zephyr/devicetree_generated.h
+Parsing /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/zephyr-ws/zephyr/Kconfig
+Loaded configuration '/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/zephyr-ws/zephyr/boards/nordic/nrf52840dk/nrf52840dk_nrf52840_defconfig'
+Merged configuration '/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/zephyr_apps/mahdrl_ble_gateway/prj.conf'
+Configuration saved to '/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/builds/zephyr_gateway/zephyr/.config'
+Kconfig header saved to '/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/builds/zephyr_gateway/zephyr/include/generated/zephyr/autoconf.h'
+-- Could NOT find Ccache (missing: CCACHE) (Required is at least version "4.12")
+Hint: The project() command has not yet been called.  It sets up system-specific search paths.
+-- Found GnuLd: /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/zephyr-sdk-1.0.1/arm-zephyr-eabi/arm-zephyr-eabi/bin/ld.bfd (found version "2.43.1")
+-- The C compiler identification is GNU 14.3.0
+-- The CXX compiler identification is GNU 14.3.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/zephyr-sdk-1.0.1/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc
+-- Found gen_kobject_list: /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/zephyr-ws/zephyr/scripts/build/gen_kobject_list.py
+CMake Warning at /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/zephyr-ws/zephyr/CMakeLists.txt:2361 (message):
+  __ASSERT() statements are globally ENABLED
+
+
+-- Configuring done (16.0s)
+-- Generating done (0.6s)
+-- Build files have been written to: /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/builds/zephyr_gateway

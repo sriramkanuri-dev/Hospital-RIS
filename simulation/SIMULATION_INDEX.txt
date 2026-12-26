@@ -1,0 +1,14 @@
+MAHDRL simulation engines (index only; paths are kept because code and manifests reference them)
+
+Final system (Python, physics-grounded):
+  wardrl/mahdrl/                  canonical interface (environment, ble, ris, harvesting, energy, gateways, ...)
+  wardrl/version4/                frozen implementation behind it (env_v4, channel_v4, ble_link_v4, energy_ledger_v4, mahdrl_ddm_v4)
+  configs/mahdrl/hospital.json    canonical configuration; configs/mahdrl/EXPERIMENT_OVERRIDES.md for overrides
+
+Independent cross-check of the earlier stage C BLE model:
+  NS-3 Simulation/                ns-3.44 (patched) source, build scripts, custom BLE link layer
+  wardrl/version3/                standalone C++17 and Python BLE link layer used in the three-way check
+  outputs/version3-20261225/three_way_ble_97421_97450.json
+
+Historical stage A (Wi-Fi) ns-3 packet simulator:
+  NS-3 Simulation/src, NS-3 Simulation/build/canonical-task10 (checksummed), wardrl/hospital/

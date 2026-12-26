@@ -1,0 +1,32 @@
+MAHDRL document quality report (F09), generated 2026-12-26T05:51:46+0530 (Asia/Kolkata)
+
+Professor report: docs/MAHDRL_Complete_Project_Report.docx -> .pdf
+  rendered pages ............. 12 (limit 12)  PASS
+  figures .................... 16 numbered, plus 9 numbered tables
+  every figure explained in 1-3 rendered lines: PASS (PROFESSOR_REPORT_FIGURE_INDEX.csv)
+  body text 11 pt Calibri (rendered with Carlito/metric-compatible substitute on this laptop), headings Georgia (rendered with a serif substitute), margins 0.75 in
+  page numbers in footer; no cover page
+
+IEEE paper: docs/MAHDRL_IEEE_Research_Paper.docx -> .pdf
+  rendered pages ............. 6 (target 6-8)  PASS
+  format ..................... US Letter, two columns, Times New Roman 10 pt (rendered with Liberation Serif), full-width bands for wide figures and Table II
+  figures referenced ......... Fig. 1-7 (7); citations used [1]-[16] of 16 references
+  author block ............... placeholders [AUTHOR NAMES], [Affiliation], [e-mail] for the authors to complete
+
+Numerical claims: 31/31 re-read from source and equal (IEEE_CLAIM_EVIDENCE_MAP.csv)  PASS
+References: 16/16 verified against Crossref or arXiv; 3 venues marked for author review (REFERENCE_VERIFICATION.csv)
+
+Visual inspection: every page of both PDFs was rendered (pdftoppm) and inspected. Corrections made during inspection:
+  - professor report: page overflow (15 -> 12 pages) fixed by cutting words and moving figure 15; tools table compacted;
+    scorecard number column widened; two captions corrected against data (gateway switch at 10.5 s, not 11 s; RIS
+    switches "less than half" of DQN's); training-stability caption corrected (mixer gradient max 5.3; ICU multiplier peaks 1.4)
+  - IEEE paper: page-number field duplicated across sections (1111) fixed; tables overflowing their column fixed with a
+    fixed-width grid; heading theme fonts removed; one nearly blank page removed by making Fig. 7 column-width;
+    safeguard and hysteresis descriptions corrected against the code
+Branding/watermark search terms found: none
+  (the tools table names Claude Code and Google Antigravity as development aids; that is a disclosure, not branding)
+Historical version labels in the documents: none (stages are described as internal development history)
+Fonts embedded: DejaVuSans, DejaVuSerif, LiberationMono, LiberationSerif, LiberationSerif-Bold, LiberationSerif-BoldItalic, LiberationSerif-Italic, NimbusMonoPS-Regular, NotoSans-Bold, NotoSans-Regular, NotoSerif-Bold, NotoSerif-Regular, OpenSymbol
+Limitations represented: simulation-based scope, no physical hardware, no Bluetooth qualification, strict 30 s neutrality not met,
+  modelled exposure, historical ablations, small margin over DQN, ICU safety from redundancy (both documents)
+Note: Calibri and Georgia are not installed on this laptop; in Word the real fonts apply and line breaks can shift slightly.

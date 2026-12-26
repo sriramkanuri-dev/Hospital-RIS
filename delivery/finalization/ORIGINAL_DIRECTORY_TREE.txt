@@ -1,0 +1,391 @@
+MAHDRL directory tree before final organization (2026-12-26 IST)
+[N files] = files below that folder. Not expanded: .git, Python environments, caches, toolchains.
+
+PROJECT/
+    .agents/  [0 files]
+    .aws/  [0 files]
+    .codex/  [0 files]
+    acceptance_tests/  [2 files]
+        test_candidate_training_evidence.py
+        test_controller_validation_evidence.py
+    archive/  [8 files]
+        pre-consolidation-20261225/  [7 files]
+        MAHDRL_Project_Work_Done_and_Results.pre-final.docx
+    audit/  [1 files]
+        legacy_cpu.py
+    automation/  [14 files]
+        overnight/  [14 files]
+            BLOCKERS.md
+            execution_state.json
+            heartbeat.json
+            README.md
+            recovery_log.jsonl
+            recovery_prompt.md
+            resume.sh
+            runner-console.log
+            runner.py
+            selftest.py
+            start.sh
+            status.sh
+            stop.sh
+            task_queue.json
+    configs/  [23 files]
+        mahdrl/  [2 files]
+            EXPERIMENT_OVERRIDES.md
+            hospital.json
+        version2/  [3 files]
+            hospital_v2_dual256.json
+            hospital_v2_dual512.json
+            hospital_v2_single512.json
+        version3/  [1 files]
+            hospital_v3_nrf52840_2p4ghz.json
+        version4/  [2 files]
+            hospital_v4_2p4ghz.json
+            hospital_v4_5charger.json
+        development_checks.json
+        frozen_study_protocol.md
+        hospital_100_historical.json
+        hospital_v2.json
+        hospital_v2_candidate.json
+        hospital_v2_icu_tail_candidate.json
+        hospital_v2_ris512_candidate.json
+        hospital_v2_ris512_handover3_candidate.json
+        hospital_v2_ris512_handover_candidate.json
+        hospital_v2_selected.json
+        rotating_ris_control.json
+        splits.yaml
+        study_candidate.json
+        synthetic_v0.yaml
+        synthetic_v0_stress.yaml
+    delivery/  [14 files]
+        dist/  [2 files]
+            MAHDRL-final-20261225.tar.gz
+            SHA256SUMS
+        finalization/  [8 files]
+            build_project_inventory.py
+            MASTER_EXECUTION.log
+            MASTER_QUEUE.json
+            PRE_ORGANIZATION_SHA256SUMS
+            PROJECT_FILE_INVENTORY.csv
+            qstatus.py
+            SCHEDULE.txt
+            tree.py
+        DELIVERY_SHA256SUMS
+        HISTORICAL_CHECKSUMS_AUDIT.md
+        PROFESSOR_HANDOVER_SUMMARY.md
+        QUEUE_STATUS.json
+    docs/  [71 files]
+        mahdrl/  [8 files]
+            ACCEPTANCE_SCORECARD.md
+            EVIDENCE_INDEX.md
+            FINAL_RESEARCH_REPORT.md
+            HARDWARE_FIRMWARE.md
+            INSTALLATION.md
+            REPRODUCTION.md
+            SIMULATION.md
+            TRAINING.md
+        storage-audit/  [14 files]
+            archive_manifest.json
+            cleanup_candidates.csv
+            cleanup_manifest.json
+            CLEANUP_REPORT.md
+            compression_manifest.json
+            duplicate_files.csv
+            duplicate_restoration_manifest.json
+            file_inventory.csv
+            LINUX_MIGRATION.md
+            PROTECTED_FILES_SHA256.txt
+            restore_data.py
+            STORAGE_AUDIT.md
+            STORAGE_BEFORE_AFTER.json
+            UNWANTED_FILES.md
+        (49 files)
+    hardware/  [19 files]
+        esp32c3_backup_radio/  [12 files]
+            build/  [11 files]
+            esp32c3_backup_radio.ino
+        version3/  [7 files]
+            BLE_BENCH_VALIDATION_GUIDE.md
+            esp32c3_ble_gateway.ino
+            esp32c3_ble_sensor.ino
+            esp32c6_ieee802154_sensor.ino
+            FIRMWARE_VERIFICATION_REPORT.md
+            measure_ppk2_ble.py
+            verify_firmware.py
+    NS-3 Simulation/  [8331 files]
+        build/  [26 files]
+        config/  [4 files]
+        docs/  [5 files]
+        graphs/  [13 files]
+        results/  [2167 files]
+        scripts/  [23 files]
+        src/  [17 files]
+        tests/  [49 files]
+        vendor/  [6015 files]
+        web/  [5 files]
+        CLAUDE_FINAL_SMOKE_TEST_REPORT.docx
+        FILE_INDEX.md
+        NS3_Simulation_Complete_User_Guide.docx
+        README.md
+        requirements-pinned.txt
+        requirements-portable.txt
+        SMOKE_TEST_PERFORMANCE_REPORT.docx
+    outputs/  [26650 files]
+        ai-baselines-smoke-20261224/  [5 files]
+        corrective-engineering-20261224/  [14 files]
+        dqn-ddm-correction-20261224/  [73 files]
+        dqn-fix-20261224/  [5 files]
+        dqn-lr1e-4-150ep-20261224/  [53 files]
+        environment-restoration/  [7706 files]
+        failure-diagnosis-20261223/  [56 files]
+        final-research/  [5125 files]
+        guided-experiments-10000/  [5353 files]
+        guided-experiments-500/  [84 files]
+        issue02-20261223/  [79 files]
+        issue02-delivery-20261223/  [94 files]
+        issue03-failover-20261223/  [251 files]
+        issue04-20261223/  [222 files]
+        issue04-tpc-fix-20261223/  [57 files]
+        issue05-20261223/  [29 files]
+        issue05-retry-evidence-20261223/  [5 files]
+        issue06-assoc-to-20261223/  [28 files]
+        issue06-diag-20261223/  [6 files]
+        issue06-mbb-20261223/  [27 files]
+        issue06-patient101-coverage-20261223/  [2 files]
+        issue06-retry250-20261223/  [27 files]
+        issue06-ris-stab-20261223/  [27 files]
+        issue06-unassoc-500ms-20261223/  [27 files]
+        issue06-unassoc-retry-20261223/  [28 files]
+        issue07-patient101-20261223/  [2 files]
+        issue08-decision-delay-20261223/  [1 files]
+        issue09-allward-hyst-20261223/  [27 files]
+        issue09-channel-isolation-20261224/  [27 files]
+        issue09-closeout-regression-20261224/  [19 files]
+        issue09-final-attempt-20261224/  [27 files]
+        issue09-final-pass-20261224/  [28 files]
+        issue09-hyst15-parity-20261223/  [27 files]
+        issue09-icu-assoc-diag-20261224/  [20 files]
+        issue09-icu-assoc-hold-20261224/  [30 files]
+        issue09-icu-mask-off-control-20261224/  [10 files]
+        issue09-icu-measured-hold-20261224/  [30 files]
+        issue09-icu-ris-hold-20261224/  [30 files]
+        issue09-icu-stay-phase-20261224/  [32 files]
+        issue09-matched-guard-20261224/  [27 files]
+        issue09-measured-escape-20261223/  [27 files]
+        issue09-measured-guard-20261224/  [27 files]
+        issue09-normal-guard-20261224/  [31 files]
+        issue09-ris-cooldown-20261223/  [27 files]
+        issue09-ris-transition-20261224/  [27 files]
+        issue09-safe-hyst15-20261223/  [27 files]
+        issue09-tpc-age-s-20261223/  [27 files]
+        issue09-tpc-boost-20261223/  [27 files]
+        issue10-socket-replay-20261224/  [13 files]
+        issue11-backup-savings-20261224/  [30 files]
+        issue11-backup-sleep-wake-20261224/  [2 files]
+        issue11-energy-audit-20261224/  [1 files]
+        issue11-phy-state-20261224/  [58 files]
+        issue11-rf-neutrality-20261224/  [2 files]
+        issue12-final-validation-20261224/  [36 files]
+        issue12-icu-stall-escape-20261224/  [30 files]
+        issue12-independent-20261224/  [30 files]
+        issue12-resumed-final-regression-20261224/  [13 files]
+        issue12-stay-phase-fresh-20261224/  [90 files]
+        mahdrl-5hz-final-20261225/  [279 files]
+        mahdrl-consolidation-20261225/  [26 files]
+        mahdrl-constrained-final-20261225/  [284 files]
+        mahdrl-energy-300s-final-20261225/  [7 files]
+        mahdrl-energy-neutrality-final-20261225/  [7 files]
+        mahdrl-final-20261225/  [264 files]
+        mahdrl-final-5hz-optimization-20261225/  [21 files]
+        mahdrl-final-corr-20261225/  [4 files]
+        mahdrl-final-gap0093-20261225/  [17 files]
+        mahdrl-final-gate-20261225/  [4 files]
+        mahdrl-final-precision-20261225/  [17 files]
+        mahdrl-icu-aoi-final-20261225/  [7 files]
+        mahdrl-icu-aoi-gateway-correction-20261225/  [7 files]
+        mahdrl-issue03-approved-20261225/  [6 files]
+        mahdrl-issue04-final-20261225/  [15 files]
+        mahdrl-precision-final-20261225/  [22 files]
+        mahdrl-round1-20261225/  [92 files]
+        mahdrl-round2-20261225/  [290 files]
+        mahdrl-system-audit-20261225/  [6 files]
+        ns3-executable-repair-20261223/  [25 files]
+        ns3-gym-integration-20261224/  [11 files]
+        preliminary-training-20261224/  [1022 files]
+        professor-progress-doc-20261225/  [30 files]
+        retraining-fixed-20261224/  [358 files]
+        task0-single-ris-codebook-20261224/  [45 files]
+        task1-ba-debug-20261224/  [40 files]
+        task2-ddm-freshness-20261224/  [65 files]
+        task2b-ddm-micro-20261224/  [103 files]
+        task2c-ddm-rf-20261224/  [27 files]
+        task3-dqn-stability-20261224/  [48 files]
+        task4-final-validation-20261224/  [37 files]
+        training-diagnosis-20261224/  [1 files]
+        training-readiness-20261224/  [93 files]
+        v2-adaptive-20261225/  [95 files]
+        v2-corrective-20261225/  [252 files]
+        v2-energy-redesign-20261225/  [3 files]
+        v2-energy-train-20261224/  [140 files]
+        v2-final-20261224/  [58 files]
+        v2-final30-20261225/  [1105 files]
+        v2-multiseed-20261224/  [446 files]
+        v2-publication-figures-20261224/  [68 files]
+        v2-residual-20261225/  [350 files]
+        v3-reference-policies-20261225/  [2 files]
+        version2-20261224/  [72 files]
+        version3-20261225/  [216 files]
+        version4-20261225/  [316 files]
+        hospital-ris-mahdrl-final-improvements-20261211-r5.zip
+        hospital-ris-mahdrl-final-improvements-20261211-r5.zip.sha256
+    PHYSICAL_HARDWARE_VERIFICATION/  [99616 files]
+        bench/  [1 files]
+        build_sketches/  [36 files]
+        builds/  [1083 files]
+        emulation/  [28 files]
+        firmware/  [1 files]
+        host_emu/  [3 files]
+        toolchains/  [external toolchains]
+        zephyr_apps/  [6 files]
+        BUILD_SHA256SUMS
+        FINAL_HARDWARE_VERIFICATION_REPORT.md
+        SHA256SUMS
+    runs/  [47 files]
+        final-v2-balanced-scale/  [2 files]
+        final-v2-eco/  [2 files]
+        final-v2-eco-scale/  [2 files]
+        final-v2-performance-scale/  [2 files]
+        hospital/  [4 files]
+        hospital-v2-balanced-scale/  [3 files]
+        hospital-v2-eco/  [4 files]
+        hospital-v2-eco-scale/  [3 files]
+        hospital-v2-performance-scale/  [3 files]
+        notifications/  [2 files]
+        ns3/  [2 files]
+        v2-full-scale-smoke/  [2 files]
+        v2-smoke/  [3 files]
+        v2-tmux-check/  [7 files]
+        v2-tmux-check-final/  [4 files]
+        experiments.log
+        hospital.sqlite3
+    scripts/  [83 files]
+        (83 files)
+    tests/  [67 files]
+        fixtures/  [1 files]
+            readiness_smoke_report.json
+        (66 files)
+    validation/  [2 files]
+        hospital-ns3.cc
+        rectenna.cir
+    wardrl/  [121 files]
+        hospital/  [41 files]
+            data/  [2 files]
+            web/  [5 files]
+            (34 files)
+        mahdrl/  [24 files]
+            web/  [3 files]
+            (21 files)
+        research/  [15 files]
+            __init__.py
+            arms.py
+            development.py
+            figures.py
+            fixture.py
+            metrics.py
+            qualification_plot.py
+            qualify.py
+            radio.py
+            readiness_cpu.py
+            recurrent.py
+            rotating.py
+            sim.py
+            study.py
+            workload.py
+        version3/  [3 files]
+            __init__.py
+            ble_ll.py
+            sim.py
+        version4/  [6 files]
+            __init__.py
+            ble_link_v4.py
+            channel_v4.py
+            energy_ledger_v4.py
+            env_v4.py
+            mahdrl_ddm_v4.py
+        (32 files)
+    wardrl.egg-info/  [6 files]
+        dependency_links.txt
+        entry_points.txt
+        PKG-INFO
+        requires.txt
+        SOURCES.txt
+        top_level.txt
+    .dynamic-icu-peak-run
+    .dynamic-icu-policy-run
+    .dynamic-icu-residual-run
+    .dynamic-icu-run
+    .gitignore
+    .sequential-completion-run
+    AGENTS.md
+    ANTIGRAVITY_FINAL_FIX_REPORT.md
+    BLOCKERS.md
+    CLAUDE_HANDOVER.md
+    DEVELOPMENT_PROGRESS.md
+    ENVIRONMENT_REPORT.md
+    EXECUTION_LOG.md
+    EXPERIMENT_RESULTS.csv
+    FAILED_TASKS.md
+    FILE_INDEX.md
+    FINAL_ACCEPTANCE_REPORT.md
+    FINAL_RESEARCH_HANDOVER.md
+    GOOGLE_ANTIGRAVITY_RECOVERY_CHECKPOINT.md
+    HANDOVER.md
+    MAHDRL_BLE_VERIFICATION.md
+    MAHDRL_COMPLETE_SYSTEM_VERIFICATION.md
+    MAHDRL_COMPONENT_INVENTORY.csv
+    MAHDRL_CONSOLIDATION_REPORT.md
+    MAHDRL_CONSOLIDATION_SHA256SUMS
+    MAHDRL_EQUIVALENCE_VERIFICATION.md
+    MAHDRL_FILE_INVENTORY.csv
+    MAHDRL_FINAL_ACCEPTANCE_AUDIT.md
+    MAHDRL_FINAL_DIRECTORY_TREE.txt
+    MAHDRL_FINAL_STATUS.csv
+    MAHDRL_GATEWAY_VERIFICATION.md
+    MAHDRL_HISTORICAL_EVIDENCE_INDEX.md
+    MAHDRL_IEEE_EVIDENCE_INDEX.md
+    MAHDRL_PATIENT_VERIFICATION.csv
+    MAHDRL_Project_Work_Done_and_Results.docx
+    MAHDRL_REMAINING_ISSUES_ROOT_CAUSE_REPORT.md
+    MAHDRL_RF_CHARGER_VERIFICATION.md
+    MAHDRL_RIS_VERIFICATION.md
+    MAHDRL_UNIFIED_ARCHITECTURE.md
+    MAHDRL_WARD_VERIFICATION.csv
+    MAHDRL_WEBSITE_COMPATIBILITY_AUDIT.md
+    MAHDRL_WEBSITE_VERIFICATION.md
+    MASTER_TASK_QUEUE.md
+    MASTER_TASK_STATUS.csv
+    MORNING_SUMMARY.md
+    probe_machine.py
+    pyproject.toml
+    README.md
+    REGRESSION_TEST_RESULTS.md
+    requirements.lock.historical-cu124.txt
+    requirements.lock.txt
+    REVIEW_HANDOFF.md
+    TASK10_VALIDATION_REPORT.md
+    TASK_CHECKLIST_20261224.md
+    TASK_QUEUE.md
+    TRAINING_READINESS_REPORT.md
+    VERSION_1_VS_VERSION_2_COMPARISON.csv
+    VERSION_2_ARCHITECTURE.md
+    VERSION_2_FINAL_RESEARCH_HANDOVER.md
+    VERSION_2_IMPLEMENTATION_REPORT.md
+    VERSION_2_TRAINING_REPORT.md
+    VERSION_2_VALIDATION_REPORT.md
+    VERSION_3_ARCHITECTURE.md
+    VERSION_3_FINAL_NETWORK_AND_HARDWARE_REPORT.md
+    VERSION_3_FINAL_RESEARCH_HANDOVER.md
+    VERSION_3_IMPLEMENTATION_REPORT.md
+    VERSION_3_TRAINING_REPORT.md
+    VERSION_3_VALIDATION_REPORT.md
+    VERSION_4_ROOT_CAUSE_AUDIT.md

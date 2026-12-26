@@ -1,0 +1,6 @@
+PHYSICAL_HARDWARE_VERIFICATION/firmware/nrf52840_ble_sensor.c:17:27: warning: 'v3_chr_uuid' defined but not used [-Wunused-variable]
+   17 | static struct bt_uuid_128 v3_chr_uuid = BT_UUID_INIT_128(
+      |                           ^~~~~~~~~~~
+PHYSICAL_HARDWARE_VERIFICATION/firmware/nrf52840_ble_sensor.c:15:27: warning: 'v3_svc_uuid' defined but not used [-Wunused-variable]
+   15 | static struct bt_uuid_128 v3_svc_uuid = BT_UUID_INIT_128(
+      |                           ^~~~~~~~~~~

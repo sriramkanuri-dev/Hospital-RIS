@@ -1,0 +1,11 @@
+MAHDRL firmware and hardware-software verification (index only)
+
+Firmware source:     hardware/esp32c3_backup_radio, hardware/version3, PHYSICAL_HARDWARE_VERIFICATION/firmware,
+                     PHYSICAL_HARDWARE_VERIFICATION/zephyr_apps
+Builds:              PHYSICAL_HARDWARE_VERIFICATION/builds (BUILD_SHA256SUMS 10/10 OK)
+Emulation:           PHYSICAL_HARDWARE_VERIFICATION/emulation (Renode 1.17.1 logs), host_emu (C++17 host logic)
+Report:              PHYSICAL_HARDWARE_VERIFICATION/FINAL_HARDWARE_VERIFICATION_REPORT.md
+Toolchains:          PHYSICAL_HARDWARE_VERIFICATION/toolchains (external, excluded from packages)
+
+Status: firmware compiles and boots in emulation; no physical board, USB serial link or power measurement was available,
+so physical bench behaviour is NOT VERIFIED. No Bluetooth SIG qualification.

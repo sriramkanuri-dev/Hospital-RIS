@@ -1,0 +1,20 @@
+{
+ "algo": "mahdrl-ddm",
+ "env": "python",
+ "config": "/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/outputs/guided-experiments-10000/icu-110-candidate/final-optimization/candidates/dynamic-20261214/config/hospital_v2_dynamic_50j_rxfloor.json",
+ "reward_profile": "curriculum-joint",
+ "epsilon_decay_steps": 6000,
+ "n_agents": 11,
+ "obs_dim": 126,
+ "steps": 30000,
+ "updates": 29969,
+ "device": "cpu",
+ "wall_s": 720.8022059989999,
+ "note": "no performance claim without full training and matched evaluation",
+ "eval_mean_return": -13.445106603576955,
+ "eval_returns": [
+  -11.882280878010068,
+  -17.123452720630098,
+  -11.329586212090703
+ ]
+}

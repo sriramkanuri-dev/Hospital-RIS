@@ -1,0 +1,17 @@
+{
+  "tasks": [
+    {"id":"P0","depends":[],"prompt":"Verify local migration evidence, current branch/worktree and preserve all existing changes. Record findings and blockers."},
+    {"id":"C01","depends":["P0"],"prompt":"Prepare and verify the CachyOS Python 3.11 project environment; use documented locks and avoid unrelated system changes."},
+    {"id":"C02","depends":["C01"],"prompt":"Verify/build ns-3.44 and project integration; write outputs to the timestamped overnight directory."},
+    {"id":"C03","depends":["C01","C02"],"prompt":"Run current regression suites and report actual results. Fix only justified defects."},
+    {"id":"C04","depends":["C03"],"prompt":"Inspect and complete Task 10 dual-STA redundant ICU uplink, tests and packet-level evidence if feasible."},
+    {"id":"C05","depends":["C04"],"prompt":"Run matched packet experiments for seeds 97301-97303 and preserve raw traces; do not overwrite evidence."},
+    {"id":"C06","depends":["C05"],"prompt":"Investigate ICU peak AoI violations and test one justified correction at a time."},
+    {"id":"C07","depends":["C03"],"prompt":"Investigate patient 101 RF coverage under the documented 17 dBm limit."},
+    {"id":"C08","depends":["C04"],"prompt":"Investigate controller decision delay and transition safety; add focused regression tests if correcting."},
+    {"id":"C09","depends":["C06","C08"],"prompt":"Measure handover optimization against matched baseline, including connectivity and AoI."},
+    {"id":"C10","depends":["C03"],"prompt":"Run deterministic Python/ns-3 parity checks and document mismatches and intentional differences."},
+    {"id":"C11","depends":["C01"],"prompt":"Audit stable simulator/controller/training interfaces and actual DQN/DDPG/QMIX implementation."},
+    {"id":"C12","depends":["C11","C03"],"prompt":"Write Claude engineering handover with verified readiness and limitations."}
+  ]
+}

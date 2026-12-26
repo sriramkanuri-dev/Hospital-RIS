@@ -1,0 +1,27 @@
+[11:28:11.9091] [INFO] Loaded monitor commands from: /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/renode/scripts/monitor.py
+[0mRenode, version 1.17.1 (1.17.1+20261123gite91f8232b)
+
+[91m(monitor) [0minclude @/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HA RDWARE_VERIFICATION/emulation/nrf52840/run_nrf52840_test.resc
+[11:28:11.9461] [INFO] Including script(s): /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/emulation/nrf52840/run_nrf52840_test.resc
+[11:28:11.9597] [INFO] System bus created.
+[11:28:12.6204] [INFO] sysbus: Loading block of 1564 bytes length at 0x0.
+[11:28:12.6282] [INFO] sysbus: Loading block of 128 bytes length at 0x61C.
+[11:28:12.7549] [INFO] cpu: Guessing VectorTableOffset value to be 0x0.
+[11:28:12.7624] [INFO] cpu: Setting initial values: PC = 0x45, SP = 0x20040000.
+[11:28:12.7643] [INFO] mahdrl-nrf52840: Machine started.
+[11:28:12.7902] [NOISY] uart0: IRQ set to: False
+[11:28:12.7902] [NOISY] uart0: IRQ set to: False (5)
+[11:28:12.7949] [NOISY] uart0: IRQ set to: False
+[11:28:12.7949] [NOISY] uart0: IRQ set to: False (5)
+[11:28:12.7990] [NOISY] uart0: IRQ set to: False
+[11:28:12.7990] [NOISY] uart0: IRQ set to: False (11)
+[11:28:12.8010] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x3.
+[11:28:12.8046] [NOISY] uart0: IRQ set to: False
+[11:28:12.8046] [NOISY] uart0: IRQ set to: False (5)
+[11:28:12.8054] [NOISY] uart0: IRQ set to: False
+[11:28:12.8054] [NOISY] uart0: IRQ set to: False (5)
+[11:28:12.8055] [NOISY] uart0: IRQ set to: False
+[11:28:12.8055] [NOISY] uart0: IRQ set to: False (101)
+[11:28:13.7685] [INFO] mahdrl-nrf52840: Machine paused.
+[92mR[0m[92me[0m[92mn[0m[92mo[0m[92md[0m[92me[0m[92m [0m[92mi[0m[92ms[0m[92m [0m[92mq[0m[92mu[0m[92mi[0m[92mt[0m[92mt[0m[92mi[0m[92mn[0m[92mg[0m[92m[0m[92m
+[0m[92m[0m[0m[0m[11:28:13.8078] [INFO] mahdrl-nrf52840: Disposed.

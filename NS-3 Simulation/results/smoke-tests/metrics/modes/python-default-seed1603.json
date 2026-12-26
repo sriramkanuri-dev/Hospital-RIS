@@ -1,0 +1,32 @@
+{
+  "label": "python-default-seed1603",
+  "command": [
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/scripts/run.sh",
+    "--mode",
+    "python",
+    "--controller",
+    "fair",
+    "--seed",
+    "1603",
+    "--duration",
+    "8",
+    "--output",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/smoke-tests/runs/modes/python-default-seed1603.json"
+  ],
+  "exit_code": 0,
+  "wall_s": 2.202545075000671,
+  "cpu_user_s": 2.722978,
+  "cpu_system_s": 1.2368730000000001,
+  "cpu_total_s": 3.959851,
+  "mean_cpu_percent_one_core": 179.7852423065073,
+  "mean_cores_busy": 1.7978524230650732,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 50.953125,
+  "peak_sampled_tree_rss_mib": 50.703125,
+  "peak_sampled_cpu_percent_one_core": 770.0320291623209,
+  "max_processes": 1,
+  "sample_interval_s": 0.2,
+  "sample_count": 11,
+  "finished_at": "2026-12-12T07:30:14+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

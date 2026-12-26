@@ -1,0 +1,5 @@
+...........                                                              [100%]
+11 passed in 5.71s
+wrote 300-DPI PNG graphs from 3 result files to /tmp/claude-1000/s/423073581011/scratchpad/sandbox-after/NS-3 Simulation/graphs
+Wrote 3 PNG plots from 3 measured closed-loop runs
+[measure] test.sh: exit=0 wall=8.05s cpu=20.35s peakRSS=275.2MiB

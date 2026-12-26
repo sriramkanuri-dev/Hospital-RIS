@@ -1,0 +1,11 @@
+{
+  "files": [
+    "/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/NS-3 Simulation/graphs/pdr.png",
+    "/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/NS-3 Simulation/graphs/goodput.png",
+    "/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/NS-3 Simulation/graphs/net-energy.png"
+  ],
+  "inputs": [
+    "/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/NS-3 Simulation/results/ns3-reflected-seed1603.json"
+  ],
+  "dpi": 300
+}

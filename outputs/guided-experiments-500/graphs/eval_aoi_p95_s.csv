@@ -1,0 +1,13 @@
+arm,seed,value
+control,911,6.5
+control,912,14.5
+control,913,12.25
+guided,911,2.0
+guided,912,2.0
+guided,913,2.25
+freshness,911,2.0
+freshness,912,2.0
+freshness,913,2.25
+curriculum,911,2.0
+curriculum,912,2.0
+curriculum,913,2.25

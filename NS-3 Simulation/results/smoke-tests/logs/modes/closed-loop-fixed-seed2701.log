@@ -1,0 +1,5 @@
+{"epoch": 0, "pdr": 0.9670454545454545, "weighted_aoi_s": 0.16159484071188335, "mean_aoi_s": 0.15010362532585356, "energy_net_j": -0.38698499716404905, "sampling_interval_s": 0.25, "ris_code": -1, "association": "balanced"}
+{"epoch": 1, "pdr": 0.9767045454545454, "weighted_aoi_s": 0.16219046142238608, "mean_aoi_s": 0.15640556553262372, "energy_net_j": -0.38523499716404985, "sampling_interval_s": 0.25, "ris_code": -1, "association": "balanced"}
+{"epoch": 2, "pdr": 0.9821969696969697, "weighted_aoi_s": 0.16035613023618325, "mean_aoi_s": 0.15690111195205217, "energy_net_j": -0.38518999716404895, "sampling_interval_s": 0.25, "ris_code": -1, "association": "balanced"}
+closed-loop results written to /home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/smoke-tests/runs/modes/closed-loop/fixed-seed2701.json
+[measure] closed-loop-fixed-seed2701: exit=0 wall=6.63s cpu=11.08s peakRSS=91.2MiB

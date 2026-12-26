@@ -1,0 +1,5 @@
+{"epoch": 0, "pdr": 0.9818181818181818, "weighted_aoi_s": 0.12589489215420435, "mean_aoi_s": 0.1245945751154261, "energy_net_j": -0.3860649974794246, "sampling_interval_s": 0.3125, "ris_code": -1, "association": "sinr"}
+{"epoch": 1, "pdr": 0.9836477987421384, "weighted_aoi_s": 0.14324340213130837, "mean_aoi_s": 0.14320358707024572, "energy_net_j": -0.3136199974789571, "sampling_interval_s": 0.390625, "ris_code": -1, "association": "sinr"}
+{"epoch": 2, "pdr": 0.985621521335807, "weighted_aoi_s": 0.16312874021080545, "mean_aoi_s": 0.16276168615672082, "energy_net_j": -0.2500279974785604, "sampling_interval_s": 0.48828125, "ris_code": -1, "association": "sinr"}
+closed-loop results written to /home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/claude-final-smoke-tests/runs/modes/closed-loop/heuristic-seed2703.json
+[measure] closed-loop-heuristic-seed2703: exit=0 wall=14.14s cpu=16.92s peakRSS=92.1MiB

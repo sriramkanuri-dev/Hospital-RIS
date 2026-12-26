@@ -1,0 +1,32 @@
+{
+  "label": "python-geometry-seed2801",
+  "command": [
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/scripts/run.sh",
+    "--mode",
+    "python",
+    "--controller",
+    "geometry",
+    "--seed",
+    "2801",
+    "--duration",
+    "4",
+    "--output",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/smoke-tests/runs/modes/python-geometry-seed2801.json"
+  ],
+  "exit_code": 0,
+  "wall_s": 1.1624959129985655,
+  "cpu_user_s": 1.712927,
+  "cpu_system_s": 1.218258,
+  "cpu_total_s": 2.931185,
+  "mean_cpu_percent_one_core": 252.14583270570324,
+  "mean_cores_busy": 2.521458327057032,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 48.4375,
+  "peak_sampled_tree_rss_mib": 47.8828125,
+  "peak_sampled_cpu_percent_one_core": 702.231624656816,
+  "max_processes": 1,
+  "sample_interval_s": 0.2,
+  "sample_count": 6,
+  "finished_at": "2026-12-12T07:30:47+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

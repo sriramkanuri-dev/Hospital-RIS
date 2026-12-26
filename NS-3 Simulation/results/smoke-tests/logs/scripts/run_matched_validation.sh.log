@@ -1,0 +1,4 @@
+Built /tmp/claude-1000/s/423073581011/scratchpad/sandbox-after/NS-3 Simulation/build/hospital-ns3
+wrote 300-DPI PNG graphs from 3 result files to /tmp/claude-1000/s/423073581011/scratchpad/sandbox-after/NS-3 Simulation/graphs
+Matched study output: /tmp/claude-1000/s/423073581011/scratchpad/sandbox-after/NS-3 Simulation/results
+[measure] run_matched_validation.sh: exit=0 wall=12.62s cpu=20.21s peakRSS=595.6MiB

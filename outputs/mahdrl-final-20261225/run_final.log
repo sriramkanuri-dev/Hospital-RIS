@@ -1,0 +1,49 @@
+=== PHASE 1: Retraining 15 runs (10 parallel workers) ===
+[FINAL TRAIN DONE] dqn-s1 final10=-95.09 wall=226.19s
+[FINAL TRAIN DONE] dqn-s2 final10=-95.71 wall=229.74s
+[FINAL TRAIN DONE] dueling-per-dqn-s0 final10=-97.22 wall=235.38s
+[FINAL TRAIN DONE] dqn-s0 final10=-95.06 wall=236.77s
+[FINAL TRAIN DONE] qmix-s2 final10=-97.21 wall=238.74s
+[FINAL TRAIN DONE] ddpg-s0 final10=-92.10 wall=240.3s
+[FINAL TRAIN DONE] qmix-s1 final10=-94.91 wall=246.82s
+[FINAL TRAIN DONE] ddpg-s1 final10=-92.13 wall=249.18s
+[FINAL TRAIN DONE] qmix-s0 final10=-96.38 wall=254.42s
+[FINAL TRAIN DONE] ddpg-s2 final10=-92.40 wall=255.83s
+[FINAL TRAIN DONE] dueling-per-dqn-s2 final10=-96.62 wall=178.29s
+[FINAL TRAIN DONE] dueling-per-dqn-s1 final10=-97.50 wall=187.16s
+[FINAL TRAIN DONE] mahdrl-ddm-v4-s2 final10=-101.90 wall=210.39s
+[FINAL TRAIN DONE] mahdrl-ddm-v4-s0 final10=-105.13 wall=216.65s
+[FINAL TRAIN DONE] mahdrl-ddm-v4-s1 final10=-103.36 wall=216.37s
+=== PHASE 2: Independent 30-seed evaluation (99001-99030) ===
+[FINAL EVAL random          ] ret=-153.16 viol=20/300 ( 6.7%) pdr=0.9768 neut=38.1/110 ho=493.4
+[FINAL EVAL fixed           ] ret= -90.64 viol=12/300 ( 4.0%) pdr=0.9845 neut=77.6/110 ho=22.0
+[FINAL EVAL heuristic       ] ret= -89.44 viol= 2/300 ( 0.7%) pdr=0.9898 neut=62.9/110 ho=21.7
+[FINAL EVAL greedy          ] ret=-102.04 viol=12/300 ( 4.0%) pdr=0.9867 neut=77.7/110 ho=139.6
+[FINAL EVAL dqn             ] ret= -89.02 viol=15/900 ( 1.7%) pdr=0.9899 neut=77.7/110 ho=11.3 duty=0.900 tx=+0.00dBm
+[FINAL EVAL ddpg            ] ret= -93.42 viol=52/900 ( 5.8%) pdr=0.9820 neut=59.2/110 ho=22.0 duty=0.710 tx=-0.84dBm
+[FINAL EVAL qmix            ] ret= -92.11 viol=27/900 ( 3.0%) pdr=0.9880 neut=77.6/110 ho=18.4 duty=0.900 tx=+0.00dBm
+[FINAL EVAL dueling-per-dqn ] ret= -91.96 viol=14/900 ( 1.6%) pdr=0.9902 neut=77.7/110 ho=11.4 duty=0.900 tx=+0.00dBm
+[FINAL EVAL mahdrl-ddm-v4   ] ret= -97.32 viol=15/900 ( 1.7%) pdr=0.9912 neut=32.9/110 ho=27.4 duty=0.490 tx=-1.66dBm
+=== PHASE 3: Parallel 11-scenario robustness (99001-99030) ===
+[FINAL SCEN moving_staff          ] fixed= -82.61 heur= -85.64 ddm= -90.60 pdr=0.9998 neut=44.0
+[FINAL SCEN charger_obstruction   ] fixed= -84.64 heur= -87.79 ddm= -90.87 pdr=0.9999 neut=44.0
+[FINAL SCEN network_congestion    ] fixed= -82.59 heur= -85.64 ddm= -90.28 pdr=0.9999 neut=44.0
+[FINAL SCEN body_shadowing        ] fixed= -82.62 heur= -84.82 ddm= -90.77 pdr=0.9999 neut=44.0
+[FINAL SCEN power_fluctuation     ] fixed= -83.49 heur= -86.77 ddm= -90.46 pdr=0.9999 neut=44.0
+[FINAL SCEN wifi_ble_interference ] fixed= -83.00 heur= -85.52 ddm= -96.38 pdr=0.9988 neut=44.0
+[FINAL SCEN changing_positions    ] fixed= -82.69 heur= -86.44 ddm= -90.45 pdr=0.9999 neut=60.1
+[FINAL SCEN battery_depletion     ] fixed= -82.59 heur= -85.02 ddm= -86.64 pdr=0.9999 neut=62.0
+[FINAL SCEN gateway_failure       ] fixed= -85.75 heur= -85.06 ddm= -91.59 pdr=1.0000 neut=44.0
+[FINAL SCEN stationary            ] fixed= -82.59 heur= -85.76 ddm= -90.27 pdr=0.9999 neut=44.0
+[FINAL SCEN combined_worst_case   ] fixed= -90.64 heur= -89.44 ddm= -99.76 pdr=0.9943 neut=31.1
+=== PHASE 4: Parallel 9-configuration ablation (99001-99030) ===
+[FINAL ABL  single_ris                    ] ret= -99.77 viol=  6/300 pdr=0.9942 neut=31.1/110
+[FINAL ABL  dqn_without_ddpg              ] ret= -94.08 viol=  8/300 pdr=0.9897 neut=77.7/110
+[FINAL ABL  full_mahdrl_ddm_v4            ] ret= -99.76 viol=  6/300 pdr=0.9943 neut=31.1/110
+[FINAL ABL  fixed_charging                ] ret= -95.44 viol=  5/300 pdr=0.9943 neut=74.9/110
+[FINAL ABL  fixed_ris                     ] ret= -92.92 viol=  4/300 pdr=0.9946 neut=31.0/110
+[FINAL ABL  no_gateway_redundancy         ] ret=-596.94 viol=300/300 pdr=0.7850 neut=30.0/110
+[FINAL ABL  ddpg_without_adaptive_discrete] ret= -94.82 viol=  9/300 pdr=0.9877 neut=31.0/110
+[FINAL ABL  hybrid_without_qmix           ] ret= -99.76 viol=  6/300 pdr=0.9943 neut=31.1/110
+[FINAL ABL  without_energy_projection     ] ret=-100.44 viol=  4/300 pdr=0.9941 neut=0.0/110
+=== FINAL OPTIMIZED RUN DONE in 1326.7s ===

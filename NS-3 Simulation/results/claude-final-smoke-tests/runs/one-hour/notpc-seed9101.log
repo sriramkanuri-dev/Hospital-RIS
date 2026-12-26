@@ -1,0 +1,1 @@
+{"controller": "fixed", "seed": 9101, "pdr": 0.9999968434343435, "priority_weighted_aoi_s": 0.12546194532840774, "ticks": 360, "wall_s": 1357.0573429570068, "simulated_s_per_wall_s": 2.652798732996541, "battery_final_min_j": 25.466438545088543, "residual_j": 2.9763214115519077e-10}

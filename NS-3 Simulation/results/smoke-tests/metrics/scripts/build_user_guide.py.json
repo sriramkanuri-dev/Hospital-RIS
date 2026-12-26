@@ -1,0 +1,23 @@
+{
+  "label": "build_user_guide.py",
+  "command": [
+    ".venv/bin/python",
+    "NS-3 Simulation/scripts/build_user_guide.py"
+  ],
+  "exit_code": 0,
+  "wall_s": 0.22177812699374044,
+  "cpu_user_s": 0.182396,
+  "cpu_system_s": 0.039029,
+  "cpu_total_s": 0.221425,
+  "mean_cpu_percent_one_core": 99.84077465233963,
+  "mean_cores_busy": 0.9984077465233964,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 39.32421875,
+  "peak_sampled_tree_rss_mib": 14.703125,
+  "peak_sampled_cpu_percent_one_core": 0.0,
+  "max_processes": 1,
+  "sample_interval_s": 0.2,
+  "sample_count": 2,
+  "finished_at": "2026-12-12T05:04:11+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

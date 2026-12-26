@@ -1,0 +1,1092 @@
+--- "/tmp/claude-1000/s/423073581011/scratchpad/sandbox-after/NS-3 Simulation/src/cpp/hospital-ns3.cc"	2026-12-11 21:57:41.939208745 +0530
++++ src/cpp/hospital-ns3.cc	2026-12-12 06:19:30.245133583 +0530
+@@ -16,32 +16,43 @@
+ #include <sstream>
+ #include <limits>
+ #include <set>
++#include <regex>
++#include <sys/socket.h>
++#include <unistd.h>
+ 
+ using namespace ns3;
+ 
++struct Receiver;
+ struct Stream
+ {
+     uint32_t sent{0}, received{0};
+     uint32_t station{0};
+     double lastGeneration{1.}, lastEvent{1.}, integral{0.}, delaySum{0.};
++    // Duplicate suppression is deliberately bounded. A sliding recent window
++    // is sufficient for UDP reorder protection and avoids O(run length) state.
+     std::set<uint32_t> sequences;
+     std::ofstream* eventFile{nullptr};
++    Ptr<Socket> sender;
++    double interval{0.25};
++    double txPowerDbm{17.};
++    double generationStop{std::numeric_limits<double>::infinity()};
++    uint32_t ward{0};
++    EventId nextSend;
++    Receiver* owner{nullptr};
+ };
+ 
+ struct Receiver
+ {
+     std::map<uint32_t, Stream> streams;
++    std::map<Mac48Address, uint32_t> stationByMac;
++    std::vector<uint32_t> associatedAp;
++    std::vector<double> stationSinrSum;
++    std::vector<uint64_t> stationSinrSamples;
+     uint64_t failedAttempts{0}, finalFailures{0};
+     double sinrLinearSum{0.}; uint64_t sinrSamples{0};
++    std::vector<std::string> tickEvents;
+     void DataFailed(Mac48Address) { ++failedAttempts; }
+     void FinalFailure(Mac48Address) { ++finalFailures; }
+-    void MonitorRx(Ptr<const Packet>, uint16_t, WifiTxVector, MpduInfo,
+-                   SignalNoiseDbm signalNoise, uint16_t)
+-    {
+-        const double ratio = std::pow(10., (signalNoise.signal - signalNoise.noise) / 10.);
+-        if (std::isfinite(ratio) && ratio >= 0.) { sinrLinearSum += ratio; ++sinrSamples; }
+-    }
+-
+     void Receive(Ptr<Socket> socket)
+     {
+         Address from;
+@@ -55,6 +66,7 @@
+             {
+                 continue;
+             }
++            if (stream.sequences.size() > 2048) stream.sequences.erase(stream.sequences.begin());
+             const double now = Simulator::Now().GetSeconds();
+             const double elapsed = now - stream.lastEvent;
+             const double generation = header.GetTs().GetSeconds();
+@@ -62,7 +74,15 @@
+             {
+                 *stream.eventFile << "received," << stream.station << ',' << header.GetSeq() << ','
+                                   << std::setprecision(12) << generation << ',' << now << ','
+-                                  << (now - generation) << '\n';
++                                  << (now - generation) << ',' << stream.txPowerDbm << '\n';
++            }
++            if (stream.owner && stream.owner->tickEvents.size()<10000)
++            {
++                std::ostringstream event; event<<std::setprecision(12)
++                    <<"{\"event\":\"received\",\"station\":"<<stream.station
++                    <<",\"sequence\":"<<header.GetSeq()<<",\"generation_s\":"<<generation
++                    <<",\"server_receive_s\":"<<now<<",\"delivered\":true}";
++                stream.owner->tickEvents.push_back(event.str());
+             }
+             stream.integral += elapsed * (stream.lastEvent - stream.lastGeneration + elapsed / 2);
+             stream.lastEvent = now;
+@@ -73,19 +93,193 @@
+     }
+ };
+ 
++void MonitorRxForAp(Receiver* receiver, uint32_t ap, Ptr<const Packet> packet, uint16_t,
++                    WifiTxVector, MpduInfo, SignalNoiseDbm signalNoise, uint16_t)
++{
++    // MonitorSnifferRx observes overheard management/control frames too.
++    // Count only decodable sensor uplink data frames at their associated AP.
++    WifiMacHeader header;
++    if (!packet->PeekHeader(header) || !header.IsData()) return;
++    auto source = receiver->stationByMac.find(header.GetAddr2());
++    if (source == receiver->stationByMac.end() || source->second >= receiver->associatedAp.size()
++        || receiver->associatedAp[source->second] != ap) return;
++    const double ratio = std::pow(10., (signalNoise.signal - signalNoise.noise) / 10.);
++    if (std::isfinite(ratio) && ratio >= 0.)
++    {
++        receiver->sinrLinearSum += ratio; ++receiver->sinrSamples;
++        receiver->stationSinrSum[source->second] += ratio;
++        ++receiver->stationSinrSamples[source->second];
++    }
++}
++
++using LinkKey = std::pair<uint32_t,uint32_t>;
++struct ControlTick
++{
++    Receiver* receiver{};
++    std::vector<Stream*> streams;
++    std::vector<Ptr<WifiPhy>> phys;
++    std::vector<Ptr<Node>> nodes;
++    std::vector<uint32_t> sensorWards;
++    std::map<LinkKey,std::map<int,double>> linkLosses;
++    std::map<LinkKey,uint32_t> linkWards;
++    Ptr<MatrixPropagationLossModel> propagation;
++    int fd{-1};
++    double period{1.};
++    double interval{0.25};
++    double powerDbm{17.};
++    double staggerFraction{0.9};
++    uint32_t bytes{128};
++    uint64_t priorSent{0}, priorReceived{0};
++    std::map<uint32_t,double> wardIntervals;
++    std::map<uint32_t,int> wardCodes;
++};
++
++void ApplyRis(ControlTick* control, uint32_t ward, int code)
++{
++    for (const auto& [key, alternatives]:control->linkLosses)
++    {
++        const auto edgeWard=control->linkWards.find(key);
++        if (edgeWard==control->linkWards.end() || edgeWard->second!=ward) continue;
++        auto selected=alternatives.find(code);
++        if (selected==alternatives.end()) continue;
++        control->propagation->SetLoss(
++            control->nodes.at(key.first)->GetObject<MobilityModel>(),
++            control->nodes.at(key.second)->GetObject<MobilityModel>(),selected->second);
++    }
++}
++
++void ParseWardMap(const std::string& json, const std::string& field,
++                  std::map<uint32_t,double>& output)
++{
++    const auto start=json.find("\""+field+"\""); if(start==std::string::npos)return;
++    const auto open=json.find('{',start), close=json.find('}',open); if(open==std::string::npos||close==std::string::npos)return;
++    const std::string object=json.substr(open,close-open+1);
++    const std::regex pair("\"([0-9]+)\"\\s*:\\s*([-+]?[0-9]+(?:\\.[0-9]+)?)");
++    for(std::sregex_iterator i(object.begin(),object.end(),pair),end;i!=end;++i)
++        output[static_cast<uint32_t>(std::stoul((*i)[1]))]=std::stod((*i)[2]);
++}
++
++void ParseWardCodes(const std::string& json, const std::string& field,
++                    std::map<uint32_t,int>& output)
++{
++    const auto start=json.find("\""+field+"\""); if(start==std::string::npos)return;
++    const auto open=json.find('{',start), close=json.find('}',open); if(open==std::string::npos||close==std::string::npos)return;
++    const std::string object=json.substr(open,close-open+1);
++    const std::regex pair("\"([0-9]+)\"\\s*:\\s*([0-9]+)");
++    for(std::sregex_iterator i(object.begin(),object.end(),pair),end;i!=end;++i)
++        output[static_cast<uint32_t>(std::stoul((*i)[1]))]=std::stoi((*i)[2]);
++}
++
+ void Send(Ptr<Socket> socket, Stream* stream, uint32_t bytes)
+ {
++    if (Simulator::Now().GetSeconds() >= stream->generationStop) return;
+     SeqTsHeader header;
+     header.SetSeq(stream->sent++);
+     if (stream->eventFile)
+     {
+         const double now = Simulator::Now().GetSeconds();
+         *stream->eventFile << "generated," << stream->station << ',' << header.GetSeq() << ','
+-                           << std::setprecision(12) << now << ",,\n";
++                           << std::setprecision(12) << now << ",,," << stream->txPowerDbm << '\n';
++    }
++    if (stream->owner && stream->owner->tickEvents.size()<10000)
++    {
++        std::ostringstream event; event<<std::setprecision(12)
++            <<"{\"event\":\"generated\",\"station\":"<<stream->station
++            <<",\"sequence\":"<<(stream->sent-1)<<",\"generation_s\":"
++            <<Simulator::Now().GetSeconds()<<",\"tx_power_dbm\":"<<stream->txPowerDbm<<"}";
++        stream->owner->tickEvents.push_back(event.str());
+     }
+     auto packet = Create<Packet>(bytes);
+     packet->AddHeader(header);
+     socket->Send(packet);
++    stream->nextSend = Simulator::Schedule(Seconds(stream->interval), &Send, socket, stream, bytes);
++}
++
++void ControllerTick(ControlTick* control)
++{
++    if (control->fd < 0) return;
++    uint64_t sent=0, received=0; double ageSum=0., peakAge=0.;
++    const double now=Simulator::Now().GetSeconds();
++    for (const auto* stream: control->streams)
++    {
++        sent += stream->sent; received += stream->received;
++        const double age=std::max(0.,now-stream->lastGeneration);
++        ageSum+=age; peakAge=std::max(peakAge,age);
++    }
++    std::ostringstream state;
++    state << std::setprecision(12) << "{\"time_s\":" << now
++          << ",\"generated_delta\":" << sent-control->priorSent
++          << ",\"received_delta\":" << received-control->priorReceived
++          << ",\"generated_total\":" << sent << ",\"received_total\":" << received
++          << ",\"pdr\":" << static_cast<double>(received)/std::max<uint64_t>(sent,1)
++          << ",\"mean_age_s\":" << ageSum/std::max<size_t>(control->streams.size(),1)
++          << ",\"maximum_age_s\":" << peakAge
++          << ",\"mean_rx_sinr_linear\":"
++          << (control->receiver->sinrSamples ? control->receiver->sinrLinearSum/control->receiver->sinrSamples : 0.)
++          << ",\"per_station\":[";
++    for(size_t i=0;i<control->streams.size();++i)
++    {
++        const auto* stream=control->streams[i]; if(i)state<<',';
++        state<<"{\"station\":"<<stream->station<<",\"ward\":"<<stream->ward
++             <<",\"generated\":"<<stream->sent<<",\"received\":"<<stream->received
++             <<",\"age_s\":"<<std::max(0.,now-stream->lastGeneration)
++             <<",\"sinr_samples\":"<<control->receiver->stationSinrSamples[stream->station]
++             <<",\"sinr_mean_linear\":";
++        const auto count=control->receiver->stationSinrSamples[stream->station];
++        state<<(count?control->receiver->stationSinrSum[stream->station]/count:0.)<<'}';
++    }
++    state<<"],\"events\":[";
++    for(size_t i=0;i<control->receiver->tickEvents.size();++i)
++    { if(i)state<<','; state<<control->receiver->tickEvents[i]; }
++    state<<"]}\n";
++    control->receiver->tickEvents.clear();
++    const auto text=state.str();
++    size_t sentBytes=0;
++    while(sentBytes<text.size())
++    {
++        const auto n=send(control->fd,text.data()+sentBytes,text.size()-sentBytes,MSG_NOSIGNAL);
++        if(n<=0){control->fd=-1;return;}
++        sentBytes+=static_cast<size_t>(n);
++    }
++    control->priorSent=sent; control->priorReceived=received;
++    std::string line; char ch=0;
++    while (true)
++    {
++        const auto n=recv(control->fd,&ch,1,0);
++        if (n<=0) { control->fd=-1; return; }
++        if (ch=='\n') break;
++        if (line.size()<4096) line.push_back(ch);
++    }
++    std::smatch match;
++    if (std::regex_search(line,match,std::regex("\\\"interval_s\\\"\\s*:\\s*([0-9]+(?:\\.[0-9]+)?)")))
++        control->interval=std::clamp(std::stod(match[1]),0.05,2.0);
++    if (std::regex_search(line,match,std::regex("\\\"tx_power_dbm\\\"\\s*:\\s*([-+]?[0-9]+(?:\\.[0-9]+)?)")))
++        control->powerDbm=std::clamp(std::stod(match[1]),0.0,20.0);
++    ParseWardMap(line,"sampling_intervals_s",control->wardIntervals);
++    ParseWardCodes(line,"ris_codes",control->wardCodes);
++    for (auto* stream: control->streams)
++    {
++        const double nextInterval=control->wardIntervals.count(stream->ward)?
++            std::clamp(control->wardIntervals[stream->ward],.05,2.):control->interval;
++        const bool cadenceChanged=std::abs(stream->interval-nextInterval)>1e-9;
++        stream->interval=nextInterval;
++        stream->txPowerDbm=control->powerDbm;
++        if (cadenceChanged)
++        {
++            stream->nextSend.Cancel();
++            const double phase=control->staggerFraction*stream->interval*
++                stream->station/std::max<size_t>(control->streams.size(),1);
++            stream->nextSend=Simulator::Schedule(Seconds(stream->interval+phase),&Send,
++                                                  stream->sender,stream,control->bytes);
++        }
++    }
++    for (auto phy: control->phys)
++    {
++        phy->SetAttribute("TxPowerStart",DoubleValue(control->powerDbm));
++        phy->SetAttribute("TxPowerEnd",DoubleValue(control->powerDbm));
++    }
++    for(const auto& [ward,code]:control->wardCodes) ApplyRis(control,ward,code);
++    Simulator::Schedule(Seconds(control->period),&ControllerTick,control);
+ }
+ 
+ int main(int argc, char** argv)
+@@ -93,6 +287,8 @@
+     std::string input, profile = "pi4", mode = "offline", eventPath;
+     double duration = 8., interval = .05, powerDbm = 17., staggerFraction = .9;
+     uint32_t seed = 1, bytes = 128;
++    int controlFd = -1;
++    double controlInterval = 1.;
+     CommandLine cli;
+     cli.AddValue("input", "Geometry and path loss input", input);
+     cli.AddValue("profile", "pi4 (2.4 GHz HT) or wifi6 (2.4 GHz HE)", profile);
+@@ -104,10 +300,12 @@
+     cli.AddValue("powerDbm", "Transmit power in dBm", powerDbm);
+     cli.AddValue("eventFile", "Optional CSV with packet generation and server receive timestamps", eventPath);
+     cli.AddValue("staggerFraction", "First-packet phase spread as a fraction of interval", staggerFraction);
++    cli.AddValue("controlFd", "Optional inherited local stream socket for persistent controller ticks", controlFd);
++    cli.AddValue("controlInterval", "Controller feedback interval in seconds", controlInterval);
+     cli.Parse(argc, argv);
+     if ((profile != "pi4" && profile != "wifi6") || (mode != "offline" && mode != "realtime")
+         || duration <= 0 || interval <= 0 || bytes == 0 || seed == 0
+-        || staggerFraction < 0 || staggerFraction > 1)
++        || staggerFraction < 0 || staggerFraction > 1 || controlInterval <= 0)
+     {
+         std::cerr << "Invalid validation parameters\n";
+         return 2;
+@@ -133,7 +331,8 @@
+     MobilityHelper mobility;
+     mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+     mobility.Install(nodes);
+-    std::vector<uint32_t> associated(stations), sensorEnabled(stations, 1);
++    std::vector<uint32_t> associated(stations), sensorEnabled(stations, 1), sensorWard(stations,0);
++    std::vector<uint32_t> nodeWard(nodes.GetN(),0);
+     std::vector<double> sensorIntervals(stations, interval);
+     geometry.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+     for (uint32_t id = 0; id < nodes.GetN(); ++id)
+@@ -141,24 +340,36 @@
+         std::string line;
+         if (!std::getline(geometry, line)) { std::cerr << "Missing node geometry\n"; return 2; }
+         std::istringstream row(line);
+-        Vector position; uint32_t ap = 0; uint32_t enabled = 1; double sampleInterval = interval;
++        Vector position; uint32_t ap = 0; uint32_t enabled = 1; double sampleInterval = interval; uint32_t ward=0;
+         if (!(row >> position.x >> position.y >> position.z >> ap) || ap >= apCount)
+         { std::cerr << "Invalid node geometry\n"; return 2; }
+         row >> enabled; // Optional fifth field gates sensors whose modeled battery is depleted.
+         row >> sampleInterval; // Optional sixth field applies ward-specific adaptive sampling.
++        row >> ward; // Optional ward identifier enables a single shared ward RIS action.
+         nodes.Get(id)->GetObject<MobilityModel>()->SetPosition(position);
++        nodeWard[id]=ward;
+         if (id < stations)
+-        { associated[id] = ap; sensorEnabled[id] = enabled ? 1 : 0;
+-          if (sampleInterval > 0.) sensorIntervals[id] = sampleInterval; }
++        {
++            associated[id] = ap; sensorEnabled[id] = enabled ? 1 : 0;
++            if (sampleInterval > 0.) sensorIntervals[id] = sampleInterval;
++            sensorWard[id]=ward;
++        }
+     }
+     auto loss = CreateObject<MatrixPropagationLossModel>();
+     loss->SetDefaultLoss(200.);
+-    uint32_t source, target;
+-    double db;
+-    while (geometry >> source >> target >> db)
+-    {
+-        loss->SetLoss(nodes.Get(source)->GetObject<MobilityModel>(),
+-                      nodes.Get(target)->GetObject<MobilityModel>(), db);
++    std::map<LinkKey,std::map<int,double>> linkLosses;
++    std::map<LinkKey,uint32_t> linkWards;
++    std::string edgeLine; std::getline(geometry,edgeLine);
++    while (std::getline(geometry,edgeLine))
++    {
++        std::istringstream row(edgeLine); uint32_t source,target; double third,db; int code=-1;
++        if (!(row>>source>>target>>third) || source>=nodes.GetN() || target>=nodes.GetN()) continue;
++        if(row>>db) code=static_cast<int>(third); else db=third;
++        const LinkKey key{source,target}; linkLosses[key][code]=db;
++        if(source<stations && target>=stations && nodeWard[source]>0 && nodeWard[source]==nodeWard[target])
++            linkWards[key]=nodeWard[source];
++        if(code==-1) loss->SetLoss(nodes.Get(source)->GetObject<MobilityModel>(),
++                                   nodes.Get(target)->GetObject<MobilityModel>(),db);
+     }
+     auto channel = CreateObject<YansWifiChannel>();
+     channel->SetPropagationLossModel(loss);
+@@ -190,6 +401,9 @@
+     auto wiredAddresses = addressing.Assign(wiredDevices);
+     auto serverIp = wiredAddresses.GetAddress(apCount);
+     Receiver receiver;
++    receiver.associatedAp = associated;
++    receiver.stationSinrSum.assign(stations, 0.);
++    receiver.stationSinrSamples.assign(stations, 0);
+     std::ofstream eventFile;
+     if (!eventPath.empty())
+     {
+@@ -199,9 +413,10 @@
+             std::cerr << "Cannot create packet event file\n";
+             return 2;
+         }
+-        eventFile << "event,station,sequence,generation_s,server_receive_s,age_s\n";
++        eventFile << "event,station,sequence,generation_s,server_receive_s,age_s,tx_power_dbm\n";
+     }
+     std::vector<Ipv4Address> stationIp(stations);
++    std::vector<Ptr<WifiPhy>> radioPhys;
+     Ipv4StaticRoutingHelper staticRoutes;
+     auto serverRoute = staticRoutes.GetStaticRouting(server.Get(0)->GetObject<Ipv4>());
+     auto serverDevice = server.Get(0)->GetObject<Ipv4>()->GetInterfaceForDevice(wiredDevices.Get(apCount));
+@@ -214,8 +429,9 @@
+         auto apDevice = DynamicCast<WifiNetDevice>(devices.Get(0));
+         if (apDevice && apDevice->GetPhy())
+         {
++            radioPhys.push_back(apDevice->GetPhy());
+             apDevice->GetPhy()->TraceConnectWithoutContext("MonitorSnifferRx",
+-                MakeCallback(&Receiver::MonitorRx, &receiver));
++                MakeBoundCallback(&MonitorRxForAp, &receiver, ap));
+         }
+         mac.SetType("ns3::StaWifiMac", "Ssid", SsidValue(ssid), "ActiveProbing", BooleanValue(false));
+         std::vector<uint32_t> group;
+@@ -225,6 +441,9 @@
+             {
+                 group.push_back(id);
+                 const auto device = wifi.Install(phy, mac, NodeContainer(sensors.Get(id)));
++                auto sensorDevice = DynamicCast<WifiNetDevice>(device.Get(0));
++                receiver.stationByMac[Mac48Address::ConvertFrom(sensorDevice->GetAddress())] = id;
++                radioPhys.push_back(sensorDevice->GetPhy());
+                 auto manager = DynamicCast<WifiNetDevice>(device.Get(0))->GetRemoteStationManager();
+                 manager->TraceConnectWithoutContext("MacTxDataFailed", MakeCallback(&Receiver::DataFailed, &receiver));
+                 manager->TraceConnectWithoutContext("MacTxFinalDataFailed", MakeCallback(&Receiver::FinalFailure, &receiver));
+@@ -255,16 +474,30 @@
+         sender->Connect(InetSocketAddress(serverIp, 9000));
+         auto& stream = receiver.streams[stationIp[id].Get()];
+         stream.station = id;
++        stream.ward = sensorWard[id];
++        stream.owner = controlFd >= 0 ? &receiver : nullptr;
+         stream.eventFile = eventPath.empty() ? nullptr : &eventFile;
++        stream.sender = sender;
++        stream.interval = sensorIntervals[id];
++        stream.txPowerDbm = powerDbm;
++        stream.generationStop = 1. + duration;
+         if (sensorEnabled[id])
+         {
+             const double stationInterval = sensorIntervals[id];
+-            for (double time = staggerFraction * stationInterval * id / stations; time < duration; time += stationInterval)
+-            {
+-                Simulator::Schedule(Seconds(1. + time), &Send, sender, &stream, bytes);
+-            }
++            stream.nextSend = Simulator::Schedule(Seconds(1. + staggerFraction * stationInterval * id / stations),
++                                                   &Send, sender, &stream, bytes);
+         }
+     }
++    ControlTick control;
++    control.receiver=&receiver; control.phys=radioPhys; control.fd=controlFd;
++    control.period=controlInterval; control.interval=interval; control.powerDbm=powerDbm;
++    control.staggerFraction=staggerFraction; control.bytes=bytes;
++    control.linkLosses=linkLosses; control.linkWards=linkWards; control.propagation=loss;
++    for(uint32_t id=0;id<nodes.GetN();++id)control.nodes.push_back(nodes.Get(id));
++    control.sensorWards=sensorWard;
++    for (auto& [address, stream]: receiver.streams) control.streams.push_back(&stream);
++    if (controlFd >= 0)
++        Simulator::Schedule(Seconds(1. + controlInterval),&ControllerTick,&control);
+     const double stop = 1. + duration + .25;
+     Simulator::Stop(Seconds(stop));
+     Simulator::Run();
+@@ -293,6 +526,19 @@
+               << ",\"mean_rx_sinr_linear\":";
+     if (receiver.sinrSamples) std::cout << receiver.sinrLinearSum / receiver.sinrSamples;
+     else std::cout << "null";
+-    std::cout << ",\"rx_sinr_samples\":" << receiver.sinrSamples << "}\n";
++    std::cout << ",\"rx_sinr_samples\":" << receiver.sinrSamples
++              << ",\"per_station_sinr\":[";
++    for (uint32_t id = 0; id < stations; ++id)
++    {
++        if (id) std::cout << ',';
++        std::cout << "{\"station\":" << id << ",\"samples\":"
++                  << receiver.stationSinrSamples[id] << ",\"mean_linear\":";
++        if (receiver.stationSinrSamples[id])
++            std::cout << receiver.stationSinrSum[id] / receiver.stationSinrSamples[id];
++        else
++            std::cout << "null";
++        std::cout << '}';
++    }
++    std::cout << "]}\n";
+     Simulator::Destroy();
+ }
+--- "/tmp/claude-1000/s/423073581011/scratchpad/sandbox-after/NS-3 Simulation/src/hospital_ns3/closed_loop.py"	2026-12-12 04:56:50.144979715 +0530
++++ src/hospital_ns3/closed_loop.py	2026-12-12 06:47:58.102501716 +0530
+@@ -16,7 +16,7 @@
+ from wardrl.hospital.radio import WardRadio
+ from wardrl.hospital.sim import PRIORITIES
+ from .ns3_adapter import run_channel_plan
+-from .replay import summarize
++from .replay import StreamingAoI
+ from .runner import atomic_json
+ 
+ 
+@@ -74,7 +74,7 @@
+              min(max(offered-got,0),settings.network.queue_limit)/settings.network.queue_limit,
+              batteries.get(patient_id,settings.network.initial_battery_j)/settings.network.battery_capacity_j,
+              math.log1p(rf_w*1e8)/10,math.log1p(stored_step_j*1e8)/10,
+-             math.log1p(max(0.,float(metrics.get('mean_rx_sinr_linear') or 0.)))/20,
++             math.log1p(max(0.,float(stat.get('mean_rx_sinr_linear') or 0.)))/20,
+              math.log1p(gain*1e12)/20,1-got/max(1,offered),
+              float(stat.get('goodput_bps',0))/max(settings.network.ap_rate_bps,1),ap_feature]
+         rows_by_ward[wid].append((patient_id,row))
+@@ -117,8 +117,21 @@
+     """One-count ledger: actual packet events drive variable costs, RF lookup drives harvest."""
+     from collections import Counter
+     net=settings.network;dt=summary['epoch_duration_s']
+-    generated=Counter(int(e['station']) for e in events if e['event']=='generated')
+-    received=Counter(int(e['station']) for e in events if e['event']=='received')
++    baseline_dbm=10*math.log10(max(settings.radio.sensor_power_w,1e-30)/1e-3)
++    if isinstance(events,dict):
++        # Continuous runner passes streaming per-patient counters, avoiding a
++        # second in-memory copy of every packet in long simulations.
++        generated=Counter({int(k):int(v) for k,v in events['generated_packets'].items()})
++        received=Counter({int(k):int(v) for k,v in events['received_packets'].items()})
++        tx_energy=Counter({int(k):float(v) for k,v in events['tx_energy_j'].items()})
++    else:
++        generated=Counter(int(e['station']) for e in events if e['event']=='generated')
++        received=Counter(int(e['station']) for e in events if e['event']=='received')
++        tx_energy=Counter()
++        for event in events:
++            if event['event']!='generated': continue
++            power=float(event.get('tx_power_dbm') if event.get('tx_power_dbm') not in (None,'') else baseline_dbm)
++            tx_energy[int(event['station'])] += net.transmit_j*10**((power-baseline_dbm)/10.)
+     attempts=int(summary.get('mac_failed_data_attempts',0));total=max(1,sum(generated.values()))
+     failure_share={pid:attempts*generated.get(pid,0)/total for pid in battery}
+     rows=[];total_spent=total_stored=0.
+@@ -132,7 +145,8 @@
+             # are allocated proportionally because ns-3 currently exports only
+             # an aggregate per-epoch retry count, not per-station attempt IDs.
+             spend=(net.sleep_w*dt + count*(net.sample_j+net.processing_j+
+-                   net.active_w*net.sample_active_s+net.transmit_j+net.active_w*net.tx_active_extra_s)+
++                   net.active_w*net.sample_active_s+net.active_w*net.tx_active_extra_s)+
++                   tx_energy.get(pid,0.)+
+                    rx*net.reception_j+failure_share.get(pid,0.)*net.retransmission_j+net.leakage_w*dt)
+             rf_w=(settings.radio.max_charging_w*10**(settings.radio.charger_gain_db/10)*radio.energy_gain[code,idx]
+                   if code < radio.energy_gain.shape[0] else 0.)
+@@ -145,6 +159,7 @@
+             battery[pid]=after;total_spent+=spend;total_stored+=stored
+             rows.append({'patient_id':pid,'generated_packets':count,'received_packets':rx,
+                          'energy_spent_j':spend,'rf_received_w':rf_w,'dc_power_w':dc_w,
++                         'radio_tx_energy_j':tx_energy.get(pid,0.),
+                          'energy_stored_j':stored,'battery_before_j':before,'battery_after_j':after,
+                          'capacity_clipped_j':clipped,'energy_unserved_j':unmet})
+     return {'duration_s':dt,'sensor_energy_spent_j':total_spent,'battery_energy_stored_j':total_stored,
+@@ -160,7 +175,8 @@
+     sampling_by_ward={};charging_by_ward={}
+     model=load_checkpoint(args.checkpoint) if args.controller=='mahdrl' else None
+     battery={pid:settings.network.initial_battery_j for pid in settings.simulation(args.seed).patients}
+-    cumulative=[];epoch_rows=[];previous_ap={};elapsed=0.;summary={};codes={}
++    epoch_rows=[];previous_ap={};elapsed=0.;summary={};codes={}
++    stream_metrics=StreamingAoI(battery)
+     live_path=args.live_telemetry
+     args.output.parent.mkdir(parents=True,exist_ok=True)
+     previous_patient_ids=set(battery);previous_mode=None
+@@ -203,15 +219,29 @@
+                     seq=int(row['sequence'])+epoch*100000
+                     epoch_events.append({'event':row['event'],'station':pid,'sequence':seq,'generation_s':gen,
+                          'server_receive_s':rx_t,'ward':int(row['ward']),'patient_id':pid})
+-        cumulative.extend(epoch_events);elapsed+=args.epoch_s
++                    if row.get('tx_power_dbm') not in (None,''):
++                        epoch_events[-1]['tx_power_dbm']=float(row['tx_power_dbm'])
++        epoch_events.sort(key=lambda e:(float(e['server_receive_s']) if e['event']=='received' else float(e['generation_s']),
++                                         int(e['station']),int(e['sequence'])))
++        # Each ns-3 epoch includes its configured 250 ms receive drain. Include
++        # that real simulated interval in the AoI clock so late valid arrivals
++        # are counted and epochs cannot overlap in event time.
++        elapsed+=args.epoch_s+.25
+         priority_map={pid:PRIORITIES[p.priority] for pid,p in sim.patients.items()}
+         priority_values={'normal':1.,'moderate':5.,'critical':10.}
+-        age=summarize(cumulative,elapsed,priorities=priority_map,weights=priority_values,expected_stations=active_ids)
+-        age['epoch_duration_s']=args.epoch_s
++        stream_metrics.weights=priority_values
++        age=stream_metrics.update(epoch_events,elapsed,priorities=priority_map)
++        age['epoch_duration_s']=args.epoch_s+.25
+         # aggregate actual radio counters from ns-3 channel subruns
+         age['mac_failed_data_attempts']=payload['mac_failed_data_attempts']
+         age['mean_rx_sinr_linear']=payload.get('mean_rx_sinr_linear')
+         age['rx_sinr_samples']=payload.get('rx_sinr_samples',0)
++        sinr_by_patient={int(x['patient_id']):x for channel in payload.get('per_channel',[])
++                         for x in channel.get('per_patient_sinr',[])}
++        for patient in age['per_station']:
++            sinr=sinr_by_patient.get(int(patient['station']),{})
++            patient['mean_rx_sinr_linear']=sinr.get('mean_linear')
++            patient['rx_sinr_samples']=sinr.get('samples',0)
+         energy=energy_epoch(settings,sim,epoch_events,age,codes,charging_by_ward or charging,battery)
+         row={'epoch':epoch,'simulation_time_s':elapsed,'seed':args.seed+epoch,'controller':args.controller,
+              'config':str(Path(config_path).resolve()),'topology_beds':len(current_patient_ids),
+--- "/tmp/claude-1000/s/423073581011/scratchpad/sandbox-after/NS-3 Simulation/src/hospital_ns3/ns3_adapter.py"	2026-12-12 04:45:47.150793313 +0530
++++ src/hospital_ns3/ns3_adapter.py	2026-12-12 06:50:40.708091618 +0530
+@@ -4,6 +4,7 @@
+ import json
+ from pathlib import Path
+ import subprocess
++import socket
+ import tempfile
+ 
+ import numpy as np
+@@ -86,7 +87,8 @@
+ 
+ def run_channel_plan(name, channels, mode, code, profile, seed, duration, interval,
+                      realtime, binary, settings=None, objective=None, packet_event_dir=None,
+-                     stagger_fraction=0.9, association_mode="balanced", previous_association=None, inactive_patients=None, sampling_intervals=None):
++                     stagger_fraction=0.9, association_mode="balanced", previous_association=None, inactive_patients=None, sampling_intervals=None,
++                     control_callback=None, control_interval=1.0, tx_power_dbm=None):
+     """Run the ns-3 packet scenario with one radio channel per ward group.
+ 
+     The original validator puts every station on one channel, which is the
+@@ -111,6 +113,7 @@
+     sensors = []   # (ward_id, bed_position, position)
+     aps = []       # (ward_id, ap_id, position)
+     gains = {}
++    gains_by_code = {}
+     association = {}
+     selected_codes = {}
+     for ward in topology.wards:
+@@ -141,6 +144,8 @@
+             usage[local] += 1
+             association[(ward.id, bed_position)] = ap_ids[local]
+         gains[ward.id] = local_gains
++        gains_by_code[ward.id] = [np.abs(channel.communication(c, mode)) ** 2
++                                  for c in range(len(channel.codebook))]
+         for ap_id, position in ward.access_points.items():
+             aps.append((ward.id, ap_id, position))
+ 
+@@ -168,9 +173,9 @@
+                     ap_id = association[(ward_id, bed_position)]
+                     enabled = int(bed_ids[(ward_id, bed_position)] not in (inactive_patients or set()))
+                     sample_interval = (sampling_intervals or {}).get(ward_id, interval)
+-                    print(*position, local_ap[(ward_id, ap_id)], enabled, sample_interval, file=file)
+-                for _, _, position in group_aps:
+-                    print(*position, 0, file=file)
++                    print(*position, local_ap[(ward_id, ap_id)], enabled, sample_interval, ward_id, file=file)
++                for ward_id, _, position in group_aps:
++                    print(*position, 0, 1, interval, ward_id, file=file)
+                 nodes = [(ward_id, position) for ward_id, _, position in group_sensors]
+                 nodes += [(ward_id, position) for ward_id, _, position in group_aps]
+                 for source, (source_ward, point) in enumerate(nodes):
+@@ -182,24 +187,81 @@
+                             ward_id, bed_position, _ = group_sensors[source]
+                             ap_index = target - len(group_sensors)
+                             ap_id = group_aps[ap_index][1]
+-                            gain = float(gains[ward_id][bed_position][ap_id - 1])
++                            selected_gain = float(gains[ward_id][bed_position][ap_id - 1])
++                            loss_db = -10 * np.log10(max(selected_gain, 1e-20))
++                            print(source, target, -1, loss_db, file=file)
++                            for ris_code, code_gains in enumerate(gains_by_code[ward_id]):
++                                code_loss = -10*np.log10(max(float(code_gains[bed_position][ap_id-1]),1e-20))
++                                print(source,target,ris_code,code_loss,file=file)
++                            continue
+                         else:
+                             gain = abs(_path(
+                                 point, endpoint, LIGHT_SPEED / radio.communication_hz)) ** 2
+                             if source_ward != target_ward:
+                                 gain *= 10 ** (-radio.interward_wall_db / 10)
+                         loss_db = -10 * np.log10(max(gain, 1e-20))
+-                        print(source, target, loss_db, file=file)
+-            result = subprocess.run([str(binary.resolve()), f"--input={geometry}",
++                        print(source, target, -1, loss_db, file=file)
++            configured_power_dbm=(10*np.log10(radio.sensor_power_w/1e-3) if tx_power_dbm is None else float(tx_power_dbm))
++            command = [str(binary.resolve()), f"--input={geometry}",
+                                      f"--profile={profile}", f"--seed={seed}",
+                                      f"--duration={duration}", f"--interval={interval}",
+                                      f"--bytes={simulation_config.packet_bits // 8}",
+-                                     f"--powerDbm={10 * np.log10(radio.sensor_power_w / 1e-3)}",
++                                     f"--powerDbm={configured_power_dbm}",
+                                      f"--mode={'realtime' if realtime else 'offline'}",
+                                      f"--staggerFraction={stagger_fraction}",
+-                                     *([f"--eventFile={event_path}"] if packet_event_dir is not None else [])],
+-                                    text=True, capture_output=True,
+-                                    timeout=max(60, duration * 3))
++                                     *([f"--eventFile={event_path}"] if packet_event_dir is not None else [])]
++            if control_callback is not None:
++                # Keep one ns-3 process alive for the entire channel run. The
++                # inherited local socket pauses simulated time only at scheduled
++                # controller barriers; Wi-Fi MAC/association/queue objects persist.
++                parent, child = socket.socketpair()
++                controller_tick_count = 0
++                command.extend([f"--controlFd={child.fileno()}",
++                                f"--controlInterval={control_interval}"])
++                try:
++                    process = subprocess.Popen(command, text=True, stdout=subprocess.PIPE,
++                        stderr=subprocess.PIPE, pass_fds=(child.fileno(),))
++                    child.close()
++                    assert process.stdout is not None
++                    while process.poll() is None:
++                        # The ns-3 child uses this same full-duplex descriptor;
++                        # recv a complete state line without polling experiment logs.
++                        message = bytearray()
++                        while not message.endswith(b"\n"):
++                            raw = parent.recv(65536)
++                            if not raw: break
++                            message.extend(raw)
++                        if message[-1:] != b"\n": break
++                        state = json.loads(message.decode("utf-8"))
++                        state["per_patient"] = [
++                            {**item,
++                             "patient_id": bed_ids[(group_sensors[int(item["station"])][0],
++                                                     group_sensors[int(item["station"])][1])],
++                             "ward": group_sensors[int(item["station"])][0]}
++                            for item in state.get("per_station", [])
++                        ]
++                        state["ward_ids"] = sorted({ward for ward,_,_ in group_sensors})
++                        for event in state.get("events", []):
++                            station=int(event["station"])
++                            ward_id,bed_position,_=group_sensors[station]
++                            event.update(ward=ward_id,bed_position=bed_position,
++                                patient_id=bed_ids[(ward_id,bed_position)],kind="packet",
++                                evidence="live ns-3 packet event")
++                        action = control_callback(state, channel_id) or {}
++                        # Do not retain full per-patient snapshots here. The
++                        # controller callback consumes them synchronously; raw
++                        # packet CSVs and compact JSONL actions are the durable
++                        # evidence. This keeps RAM independent of tick count.
++                        controller_tick_count += 1
++                        parent.sendall((json.dumps(action, separators=(",", ":"))+"\n").encode())
++                    stdout, stderr = process.communicate(timeout=max(60, duration * 3))
++                    result = subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
++                finally:
++                    parent.close()
++                    if child.fileno() >= 0: child.close()
++            else:
++                result = subprocess.run(command, text=True, capture_output=True,
++                                        timeout=max(60, duration * 3))
+             if result.returncode:
+                 raise RuntimeError(result.stderr.strip() or result.stdout.strip())
+             payload = json.loads(result.stdout)
+@@ -209,7 +271,7 @@
+                 with event_path.open(newline="") as source, destination.open("w", newline="") as target:
+                     reader = csv.DictReader(source)
+                     fields = ["event", "station", "sequence", "ward", "bed_position", "patient_id",
+-                              "generation_s", "server_receive_s", "age_s"]
++                              "generation_s", "server_receive_s", "age_s", "tx_power_dbm"]
+                     writer = csv.DictWriter(target, fieldnames=fields)
+                     writer.writeheader()
+                     for row in reader:
+@@ -220,7 +282,20 @@
+                         writer.writerow({key: row.get(key, "") for key in fields})
+                 payload["packet_events_csv"] = str(destination)
+             payload["channel"] = channel_id
++            if control_callback is not None:
++                payload["controller_ticks"] = controller_tick_count
+             payload["wards"] = sorted({ward_id for ward_id, _, _ in group_sensors})
++            # Map ns-3 MonitorSnifferRx data-frame samples back to stable
++            # hospital patient identifiers. The C++ trace filters to uplink
++            # data frames received by each station's associated AP.
++            payload["per_patient_sinr"] = [
++                {"patient_id": bed_ids[(group_sensors[int(item["station"])][0],
++                                         group_sensors[int(item["station"])][1])],
++                 "ward": group_sensors[int(item["station"])][0],
++                 "samples": int(item["samples"]),
++                 "mean_linear": item["mean_linear"]}
++                for item in payload.get("per_station_sinr", [])
++            ]
+             results.append(payload)
+ 
+     generated = sum(item["generated"] for item in results)
+--- "/tmp/claude-1000/s/423073581011/scratchpad/sandbox-after/NS-3 Simulation/src/hospital_ns3/replay.py"	2026-12-11 21:54:37.537466526 +0530
++++ src/hospital_ns3/replay.py	2026-12-12 06:06:04.703788177 +0530
+@@ -1,7 +1,7 @@
+ """Metrics computed from actual generated/received packet event CSV rows."""
+ from __future__ import annotations
+ import csv
+-from collections import defaultdict
++from collections import defaultdict, deque
+ from pathlib import Path
+ 
+ 
+@@ -65,3 +65,78 @@
+         'priority_weighted_mean_aoi_s':weighted_integral/max(sum_weights,1e-30),
+         'maximum_instantaneous_aoi_s':aggregate_peak,'mean_delay_s':sum(delays)/len(delays) if delays else None,
+         'goodput_bps':total_rx*1024/duration_s,'per_station':per}
++
++
++class StreamingAoI:
++    """Bounded-memory server AoI/PDR accumulator for continuous ns-3 runs.
++
++    It stores counters and one AoI state per patient, plus a bounded duplicate
++    window. Unlike replay ``summarize``, memory does not scale with packet count.
++    """
++    def __init__(self, stations=(), weights=None, duplicate_window=4096):
++        self.weights = weights or {'normal': 1., 'moderate': 5., 'critical': 10.}
++        self.duplicate_window = max(32, int(duplicate_window))
++        self.state = {}
++        self.last_time = 0.
++        self.delay_sum = 0.
++        self.delay_count = 0
++        for station in stations: self._patient(int(station))
++
++    def _patient(self, station):
++        if station not in self.state:
++            self.state[station] = {'generated': 0, 'received': 0, 'latest': 0.,
++                'last': 0., 'integral': 0., 'weighted_integral': 0., 'peak': 0.,
++                'rx_seen': set(), 'rx_order': deque(), 'priority': 'normal'}
++        return self.state[station]
++
++    def update(self, events, end_time, priorities=None):
++        priorities = priorities or {}
++        for station, cls in priorities.items(): self._patient(int(station))['priority'] = cls
++        for event in events:
++            station = int(event.get('patient_id', event['station']))
++            s = self._patient(station)
++            if event['event'] == 'generated':
++                s['generated'] += 1
++                continue
++            seq = int(event['sequence'])
++            if seq in s['rx_seen']: continue
++            s['rx_seen'].add(seq); s['rx_order'].append(seq)
++            if len(s['rx_order']) > self.duplicate_window:
++                s['rx_seen'].discard(s['rx_order'].popleft())
++            rx = float(event['server_receive_s'])
++            gen = float(event['generation_s'])
++            if rx < s['last'] or rx > end_time: continue
++            dt = rx - s['last']; age = max(0., s['last'] - s['latest'])
++            s['integral'] += age*dt + .5*dt*dt
++            s['weighted_integral'] += (age*dt + .5*dt*dt) * float(self.weights.get(s['priority'], 1.))
++            s['peak'] = max(s['peak'], age + dt)
++            if gen > s['latest']: s['latest'] = gen
++            s['last'] = rx; s['received'] += 1
++            self.delay_sum += max(0., rx-gen); self.delay_count += 1
++        end_time = float(end_time)
++        for s in self.state.values():
++            dt = max(0., end_time - s['last']); age = max(0., s['last'] - s['latest'])
++            area = age*dt + .5*dt*dt
++            s['integral'] += area
++            s['weighted_integral'] += area * float(self.weights.get(s['priority'], 1.))
++            s['peak'] = max(s['peak'], age+dt)
++            s['last'] = end_time
++        self.last_time = max(self.last_time, end_time)
++        n = max(1, len(self.state)); total_gen = sum(s['generated'] for s in self.state.values())
++        total_rx = sum(s['received'] for s in self.state.values())
++        total_area = sum(s['integral'] for s in self.state.values())
++        weighted = sum(s['weighted_integral'] for s in self.state.values())
++        total_weight = sum(float(self.weights.get(s['priority'], 1.)) for s in self.state.values())
++        per = [{'station': pid, 'priority': s['priority'], 'generated': s['generated'],
++                'received': s['received'], 'pdr': s['received']/max(1,s['generated']),
++                'mean_aoi_s': s['integral']/max(self.last_time,1e-30), 'peak_aoi_s': s['peak'],
++                'goodput_bps': s['received']*1024/max(self.last_time,1e-30)}
++               for pid,s in sorted(self.state.items())]
++        return {'evidence':'streaming server-side AoI from ns-3 packet events',
++            'duration_s':self.last_time,'stations':len(self.state),'generated':total_gen,
++            'received':total_rx,'pdr':total_rx/max(1,total_gen),
++            'mean_server_aoi_s':total_area/(n*max(self.last_time,1e-30)),
++            'priority_weighted_mean_aoi_s':weighted/(max(self.last_time,1e-30)*max(total_weight,1e-30)),
++            'maximum_instantaneous_aoi_s':max((s['peak'] for s in self.state.values()),default=0.),
++            'mean_delay_s':self.delay_sum/self.delay_count if self.delay_count else None,
++            'goodput_bps':total_rx*1024/max(self.last_time,1e-30),'per_station':per}
+--- "/tmp/claude-1000/s/423073581011/scratchpad/sandbox-after/NS-3 Simulation/src/hospital_ns3/website_replay.py"	2026-12-12 04:46:34.164165735 +0530
++++ src/hospital_ns3/website_replay.py	2026-12-12 06:19:19.947216992 +0530
+@@ -122,6 +122,7 @@
+                 except (OSError,json.JSONDecodeError): live={}
+                 tele=payload.setdefault('telemetry',{});m=tele.setdefault('metrics',{})
+                 tele['time_s']=live.get('time_s',tele.get('time_s',0.));tele['packet_source']='live ns-3 packet events'
++                tele['packet_telemetry_scope']=live.get('telemetry_scope','full selected run')
+                 tele['rf_energy_source']=live.get('energy_source','separate Python energy ledger')
+                 if live.get('mean_rx_sinr_linear') is not None: tele['ns3_mean_rx_sinr_linear']=live['mean_rx_sinr_linear']
+                 for dst,src in [('mean_aoi_s','mean_aoi_s'),('max_aoi_s','maximum_aoi_s'),
+@@ -133,21 +134,30 @@
+                 for patient in patients:
+                     pid=int(patient['id']);r=pm.get(pid);e=em.get(pid)
+                     if r:
+-                        if live.get('mean_rx_sinr_linear') is not None: patient['sinr']=live['mean_rx_sinr_linear']
+-                        patient.update({k:r[k] for k in ('mean_aoi_s','peak_aoi_s','offered','received','goodput_bps') if k in r})
+-                        patient['aoi_s']=r.get('mean_aoi_s',patient.get('aoi_s'))
++                        patient.update({k:r[k] for k in ('mean_aoi_s','peak_aoi_s','offered','received','goodput_bps','current_age_s') if k in r})
++                        if r.get('sinr_mean_linear') is not None: patient['sinr']=r['sinr_mean_linear']
++                        elif live.get('mean_rx_sinr_linear') is not None: patient['sinr']=live['mean_rx_sinr_linear']
++                        patient['aoi_s']=r.get('current_age_s',r.get('mean_aoi_s',patient.get('aoi_s')))
+                     if e:
+                         patient['battery_j']=e.get('battery_after_j',patient.get('battery_j'))
+                         patient['battery_net_j']=e.get('battery_after_j',0.)-e.get('battery_before_j',0.)
+                         patient['rf_w']=e.get('rf_received_w',patient.get('rf_w'))
+-                if view=='animation': payload['events']=live.get('events',[])
++                if view=='animation' and 'events' in live: payload['events']=live.get('events',[])
+                 payload['packet_replay']={'source':'live ns-3 epoch events','clock_s':live.get('time_s',0.),
+                     'generated':live.get('generated',0),'received':live.get('received',0),'pdr':live.get('pdr',0.),
+                     'goodput_bps':live.get('goodput_bps',0.),'controller':live.get('controller'),
+                     'epoch':live.get('epoch'),'mean_rx_sinr_linear':live.get('mean_rx_sinr_linear'),'rx_sinr_samples':live.get('rx_sinr_samples'),
+                     'mac_failed_data_attempts':live.get('mac_failed_data_attempts'),
+                     'mac_final_data_failures':live.get('mac_final_data_failures')}
+-                payload['controller']=f"Live ns-3 epoch closed loop ({live.get('controller','controller')})"
++                if live.get('channel_group') is not None:
++                    payload['packet_replay']['channel_group']=live['channel_group']
++                    payload['packet_replay']['channel_groups']=live.get('channel_groups')
++                    payload['packet_replay']['telemetry_scope']=live.get('telemetry_scope')
++                if live.get('mode')=='persistent-ns3-controller-in-loop':
++                    payload['packet_replay']['source']='live persistent ns-3 packet events'
++                    payload['controller']=f"Live persistent ns-3 controller ({live.get('controller','controller')})"
++                else:
++                    payload['controller']=f"Live ns-3 epoch closed loop ({live.get('controller','controller')})"
+             return payload
+         service.payload=decorated
+         original_context=app.router.lifespan_context
+--- "/tmp/claude-1000/s/423073581011/scratchpad/sandbox-after/NS-3 Simulation/tests/test_integrated.py"	2026-12-12 04:57:05.657376050 +0530
++++ tests/test_integrated.py	2026-12-12 06:51:36.394298968 +0530
+@@ -1,8 +1,9 @@
+ from __future__ import annotations
+-import sys
++import sys, csv
+ from pathlib import Path
+ import pytest
+ ROOT=Path(__file__).resolve().parents[1];PROJECT=ROOT.parent
++BINARY=ROOT/'build/hospital-ns3'
+ sys.path.insert(0,str(PROJECT));sys.path.insert(0,str(ROOT/'src'))
+ from hospital_ns3.replay import summarize
+ from hospital_ns3.runner import python_run
+@@ -88,8 +89,64 @@
+     assert abs(result['conservation_residual_j'])<1e-9
+ 
+ 
++def test_streaming_aoi_matches_batch_and_has_bounded_duplicate_state():
++    from hospital_ns3.replay import StreamingAoI, summarize
++    events=[
++      {'event':'generated','station':1,'sequence':0,'generation_s':.1},
++      {'event':'received','station':1,'sequence':0,'generation_s':.1,'server_receive_s':.12},
++      {'event':'generated','station':2,'sequence':0,'generation_s':.2},
++      {'event':'received','station':2,'sequence':0,'generation_s':.2,'server_receive_s':.24},
++      {'event':'generated','station':1,'sequence':1,'generation_s':.3},
++      {'event':'received','station':1,'sequence':1,'generation_s':.3,'server_receive_s':.34},
++    ]
++    priorities={1:'critical',2:'normal'}; weights={'normal':1.,'moderate':5.,'critical':10.}
++    batch=summarize(events,.5,priorities=priorities,weights=weights,expected_stations={1,2})
++    stream=StreamingAoI({1,2},weights=weights)
++    first=stream.update(events[:2],.2,priorities)
++    result=stream.update(events[2:],.5,priorities)
++    assert result['generated']==batch['generated'] and result['received']==batch['received']
++    assert result['mean_server_aoi_s']==pytest.approx(batch['mean_server_aoi_s'])
++    assert result['priority_weighted_mean_aoi_s']==pytest.approx(batch['priority_weighted_mean_aoi_s'])
++    assert result['maximum_instantaneous_aoi_s']==pytest.approx(batch['maximum_instantaneous_aoi_s'])
++    assert len(stream.state[1]['rx_seen'])<=stream.duplicate_window
++
++
++@pytest.mark.skipif(not BINARY.is_file(),reason='ns-3 executable not built')
++def test_persistent_ns3_controller_keeps_run_alive_and_exports_patient_sinr(tmp_path):
++    from hospital_ns3.ns3_adapter import run_channel_plan
++    cfg=ROOT/'config/dynamic-test/one-ward-two-beds.json'
++    settings=HospitalSettings.load(cfg); ticks=[]
++    def control(state,channel):
++        ticks.append((state,channel))
++        return {'interval_s':.25,'tx_power_dbm':17.}
++    result=run_channel_plan('persistent-test',1,'reflected',-1,'pi4',8123,1.5,.25,False,
++        BINARY,settings,packet_event_dir=tmp_path/'events',control_callback=control,
++        control_interval=.5)
++    assert ticks and result['generated']>0
++    assert isinstance(result['per_channel'][0]['controller_ticks'],int)
++    patients=result['per_channel'][0]['per_patient_sinr']
++    assert len(patients)==2 and all(x['samples']>0 for x in patients)
++    csv_path=Path(result['per_channel'][0]['packet_events_csv'])
++    with csv_path.open(newline='') as f: rows=list(csv.DictReader(f))
++    assert rows and all(row.get('tx_power_dbm') not in ('',None) for row in rows)
++
++
++@pytest.mark.skipif(not BINARY.is_file(),reason='ns-3 executable not built')
++def test_persistent_shared_ris_action_changes_reflected_link_gain(tmp_path):
++    from hospital_ns3.ns3_adapter import run_channel_plan
++    settings=HospitalSettings.load(ROOT/'config/dynamic-test/one-ward-two-beds.json')
++    means=[]
++    for code in (0,7):
++        result=run_channel_plan('ris-action',1,'reflected',-1,'pi4',8134,2.5,.25,False,
++            BINARY,settings,packet_event_dir=tmp_path/f'code-{code}',
++            control_callback=lambda state,channel,c=code:{'interval_s':.25,'tx_power_dbm':17.,'ris_codes':{'1':c}},
++            control_interval=.5)
++        assert result['per_channel'][0]['controller_ticks']
++        means.append(result['mean_rx_sinr_linear'])
++    assert means[0] != pytest.approx(means[1],rel=1e-3)
++
++
+ # Regression tests for defects found by the 2026-12-12 smoke and regression audit.
+-BINARY=ROOT/'build/hospital-ns3'
+ 
+ 
+ def test_cli_traces_follow_output_and_spare_recorded_evidence(tmp_path):
+@@ -147,6 +204,28 @@
+     assert all(item[6] is None for item in observation(settings,sim,{'per_station':[]},{},{},'balanced'))
+ 
+ 
++def test_energy_ledger_streaming_counters_match_packet_rows():
++    from hospital_ns3.closed_loop import energy_epoch
++    settings=HospitalSettings.load(ROOT/'config/dynamic-test/one-ward-two-beds.json')
++    sim=settings.simulation(8142); pids=sorted(sim.patients)
++    events=[{'event':'generated','station':pids[0],'tx_power_dbm':17.},
++            {'event':'received','station':pids[0]},
++            {'event':'generated','station':pids[1],'tx_power_dbm':16.}]
++    codes={str(w.id):0 for w in sim.topology.wards}
++    initial={pid:settings.network.initial_battery_j for pid in sim.patients}
++    rows=energy_epoch(settings,sim,events,{'epoch_duration_s':1.,'mac_failed_data_attempts':1},codes,.6,initial)
++    baseline=10*__import__('math').log10(settings.radio.sensor_power_w/1e-3)
++    tx={pids[0]:settings.network.transmit_j*10**((17.-baseline)/10.),
++        pids[1]:settings.network.transmit_j*10**((16.-baseline)/10.)}
++    counters={'generated_packets':{pids[0]:1,pids[1]:1},'received_packets':{pids[0]:1},'tx_energy_j':tx}
++    initial={pid:settings.network.initial_battery_j for pid in sim.patients}
++    streamed=energy_epoch(settings,sim,counters,{'epoch_duration_s':1.,'mac_failed_data_attempts':1},codes,.6,initial)
++    assert streamed['sensor_energy_spent_j']==pytest.approx(rows['sensor_energy_spent_j'])
++    assert streamed['battery_energy_stored_j']==pytest.approx(rows['battery_energy_stored_j'])
++    assert streamed['net_energy_j']==pytest.approx(rows['net_energy_j'])
++    assert abs(streamed['conservation_residual_j'])<1e-9
++
++
+ @pytest.mark.skipif(not BINARY.is_file(),reason='ns-3 executable not built')
+ def test_closed_loop_runs_sharing_a_folder_keep_their_own_event_files(tmp_path):
+     import argparse,json
+--- "/tmp/claude-1000/s/423073581011/scratchpad/sandbox-after/NS-3 Simulation/scripts/build_user_guide.py"	2026-12-11 22:15:36.408606767 +0530
++++ scripts/build_user_guide.py	2026-12-12 07:06:16.614220421 +0530
+@@ -71,16 +71,18 @@
+  '1. Purpose and evidence boundaries', '2. Hospital architecture', '3. Mathematical models and parameters',
+  '4. Installation by operating system', '5. Build, run, stop and test', '6. Websites and telemetry',
+  '7. Experimental results and graph interpretation', '8. Testing and reproducibility', '9. Troubleshooting',
+- '10. Known limitations and future work', 'Appendix A. Abbreviation glossary', 'Appendix B. Artifact layout']:
++ '10. Known limitations and future work', 'Appendix A. Abbreviation glossary', 'Appendix B. Artifact layout',
++ '11. Persistent ns-3 controller-in-the-loop validation']:
+  doc.add_paragraph(item)
+ page()
+ 
+ doc.add_heading('1. Purpose and evidence boundaries',0)
+-doc.add_paragraph('This folder joins the existing hospital mathematical model with an ns-3 packet validator, recorded packet-event analysis, optional website replay, and separate Python energy accounting. It preserves the original project and selected hospital configuration. It includes an epoch-synchronous controller loop, but not persistent per-packet feedback: ns-3 is recreated at each control barrier.')
++doc.add_paragraph('This folder joins the existing hospital mathematical model with ns-3 packet validation, recorded event analysis, persistent controller-in-the-loop experiments, website telemetry and separate RF/circuit energy accounting. It preserves the selected hospital configuration and the historical epoch-synchronous mode. The new persistent mode keeps one ns-3 process alive within each reused-channel group and receives controller actions at scheduled simulation-time barriers.')
+ doc.add_paragraph('Three evidence types must remain distinct: (a) mathematical simulation in Python, (b) packet-level Wi-Fi simulation in ns-3, and (c) circuit simulation/calibration in ngspice. There are no physical radio, RIS, rectenna or battery measurements in this package.')
+ table(['Mode','What runs','What it measures'],[
+ ('Python','Existing shared hospital simulator; optional heuristic/MAHDRL policy','Modeled AoI, packet delivery abstractions, SINR, goodput approximation, RF/battery ledger'),
+ ('Integrated ns-3','C++ ns-3.44 Wi-Fi topology and actual packet generation/reception callbacks','Packet counts, PDR, delay, payload goodput, MAC retries/final losses; replayable event timestamps'),
++('Persistent ns-3 feedback','One long-lived ns-3 process per channel group with local controller socket barriers','Packet events, per-patient associated-AP data-frame SINR, dynamic sampling/TX/RIS controls; MAC state is not rebuilt inside a process'),
+ ('Recorded replay','CSV receive/generation events from ns-3','Server-side time-average AoI and playback events; no new network simulation')])
+ doc.add_heading('2. Hospital architecture',0)
+ doc.add_paragraph('The selected topology contains ten general wards plus a dedicated intensive care unit (ICU) ward. There are 110 beds and patient sensor nodes, 23 data access points (APs), one shared passive reconfigurable intelligent surface (RIS) per ward, and one dedicated radio-frequency (RF) charging antenna per ward. Every patient bed has one sensor, rectenna and rechargeable battery. The central hospital server is the telemetry destination.')
+@@ -101,8 +103,8 @@
+  'Heuristic, fixed or existing MAHDRL actor selects per-ward RIS code, AP association mode, sensor sampling interval and RF charger duty'),
+ ('Actual packet counts are combined with configured sensor energy costs; RF propagation and ngspice rectenna lookup compute modeled harvested DC energy',
+  'Battery state keyed by patient ID is retained; depleted sensors are disabled at later epochs; dynamic config may add/remove wards/beds')])
+-doc.add_paragraph('Synchronization boundary: actions apply only after a complete epoch. Each epoch starts a fresh ns-3 Wi-Fi network, so MAC queues, backoff timers and association state reset. This is epoch-synchronous co-simulation, not continuous per-packet feedback. Website telemetry reads an atomically updated JSON file. Website controls still operate the independent shared Python service and do not command the ns-3 loop.')
+-doc.add_paragraph('The ns-3 MonitorSnifferRx trace produces aggregate received PHY SINR from signal/noise dBm measurements at AP radios. It is an average over monitor receive frames, not a patient-specific data-only value. Per-station queue depth and per-packet retry attribution are not exported; MAHDRL queue features use an explicitly approximate offered-minus-received backlog and retry energy is allocated proportionally.')
++doc.add_paragraph('Historical epoch-synchronous mode remains available and starts a fresh ns-3 Wi-Fi network each epoch; that mode resets MAC queues, backoff timers and associations and is retained for reproduction. Persistent mode (Section 11) keeps one process and network state alive within each channel-group run. Websites can read persistent runs from the atomically updated live JSON file. Website controls still operate the shared Python service and do not directly mutate the running ns-3 topology.')
++doc.add_paragraph('In persistent mode, MonitorSnifferRx samples include only data frames from a known patient sensor received at its associated AP, producing patient-specific SINR; ACKs and beacons are excluded. MAC failure counters remain aggregate per channel group. Queue depth and exact retry energy per patient are not exported, so that part of the energy ledger remains approximate.')
+ 
+ doc.add_heading('3. Mathematical models and parameters',0)
+ doc.add_heading('3.1 Effective channel and passive RIS',1)
+@@ -187,7 +189,7 @@
+ 
+ 
+ doc.add_heading('8. Testing and reproducibility',0)
+-doc.add_paragraph('The folder test script runs the three integration tests and regenerates PNG figures from the included matched JSON records. The test cases verify selected topology counts, replay PDR/AoI and stale out-of-order packet behavior, energy causality, and a short Python integration run. Website smoke scripts verify both pages and controls using an isolated simulation service; event overlay smoke checks the packet trace integration.')
++doc.add_paragraph('The folder test script runs 15 focused integration tests and regenerates PNG figures from measured JSON records. The tests cover selected topology counts, replay PDR/AoI and stale/out-of-order packet handling, energy causality, persistent socket control, per-patient data-frame SINR, transmit-power accounting, shared RIS action influence, streaming energy counters and short Python integration. The persistent website smoke also tests both sites and controls against an isolated backend.')
+ code('"NS-3 Simulation/scripts/test.sh"\n"NS-3 Simulation/scripts/website_smoke.sh"\n# Set NS3_EVENT_DIR to the packet-events folder before website start for replay check')
+ doc.add_paragraph('For full project regression testing, run the repository-level `scripts/run-tests.sh`. That broader suite is independent of the focused tests in this folder. Record test logs and software versions with each new experiment. Seeds, selected configuration, arguments, source copy hashes and results are preserved in this folder.')
+ doc.add_heading('9. Troubleshooting',0)
+@@ -203,15 +205,16 @@
+ ('Python/ns-3 metrics differ','Models include different channel, contention, timing and retry assumptions; matched config alone does not imply identical internal semantics.')])
+ doc.add_heading('10. Known limitations and future work',0)
+ bullets([
+-'Controller feedback is synchronized at epoch barriers only. ns-3 MAC queues/backoff state reset between epochs; this is not per-packet real-time control.',
+-'The three controller seeds each contain only 6 seconds of traffic, too short for robust PDR/AoI conclusions or target claims.',
++'Persistent feedback is synchronized at control barriers. MAC queues, backoff state and associations persist within one channel-group process, but each independently executed channel group starts a separate process. Cross-channel-group interference is not modeled.',
++'The persistent controller comparison uses three seeds and eight seconds per seed; this is a useful integration experiment, but too short for robust long-horizon reliability claims.',
+ 'The previous curriculum checkpoint was trained for 100 beds and a 64-element RIS; 110-bed/512-element inference is a domain-shift smoke, not superiority evidence.',
+-'Aggregate PHY SINR is based on AP MonitorSnifferRx events and is shared across patient observations; patient-specific SINR and actual MAC queue size are not exported.',
+-'AP association changes at a rebuild barrier; a persistent Wi-Fi handover and reflected-path direct fallback are not implemented in this epoch mode.',
++'Persistent PHY SINR is patient-specific for sensor data frames captured at the associated AP; queue depth and patient-specific MAC retry attribution remain unavailable.',
++'AP association and RF charger power are not dynamically changed inside persistent ns-3. The website failover controls act on the Python service, not the active ns-3 topology.',
+ 'RF/DC harvesting remains a separate calibrated Python model driven by geometry, RIS action and packet-derived sensor load; retry energy is apportioned because ns-3 retry trace IDs are aggregate.',
+ 'Per-ward sampling adapts at epoch boundaries; priority-specific packet QoS/admission and per-patient sampling schedules are not implemented in ns-3.',
+ 'Configured 512-element 1.20 m aperture, 5.8 GHz charging, rectenna lookup, passive efficiency, exposure and indoor propagation require hardware/standards validation before deployment.',
+-'No physical hardware measurements, six-hour closed-loop battery validation, clinical evaluation or certification are included.',
++'Six-hour backup is a stationary-rate mathematical roll-forward from short packet runs, not a continuous six-hour ns-3 or hardware execution. RF energy neutrality remains unmet.',
++'No physical hardware measurements, clinical evaluation or certification are included.',
+ 'Windows WSL2, Ubuntu/Debian and macOS setup is documented but untested for this delivery.'
+ ])
+ doc.add_heading('Appendix A. Abbreviation glossary',0)
+@@ -221,4 +224,57 @@
+ table(['Path relative to this folder','Contents'],[
+ ('config/hospital_v2_selected.json','Selected 110-bed hospital configuration copy'),('src/cpp/hospital-ns3.cc','Local ns-3.44 validator copy'),('src/hospital_ns3/','Python runner, event replay, website replay adapter'),('results/','JSON summaries, CSV packet events, logs and smoke evidence'),('graphs/','PNG-only measured plots at 300 DPI and plot manifest'),('scripts/','Build, run, install, website and test commands'),('tests/','Focused integration tests'),('web/','Local site frontend copies with telemetry-source labels'),('docs/','Architecture, equations, install and result boundaries')])
+ 
++doc.add_heading('11. Persistent ns-3 controller-in-the-loop validation',0)
++doc.add_paragraph('This section records a new continuous packet-simulation path. One ns-3 process serves an entire traffic run in each channel group. At a controller tick, the Python side receives actual packet counters, current per-patient age, data-frame SINR samples and a bounded packet-event batch, computes a control action, and replies over a local full-duplex socket. Simulated time waits during this exchange, but Wi-Fi MAC queues, backoff timers and associations remain allocated. The old epoch mode is retained for historical reproducibility.')
++table(['Control/action','Applied in persistent mode','Boundary'],[
++('Patient sampling interval','Yes; per ward','Rescheduling preserves the ns-3 process; cadence changes can alter workload and are reported separately.'),
++('Sensor transmit power','Yes; global PHY TxPowerStart/End','Packet event traces contain the actual applied dBm; sensor energy scales per packet using that value.'),
++('RIS phase code','Yes; one common code per ward','The same phase is applied to all sensor/AP reflected links in that ward. It is not an independent per-patient beam.'),
++('Patient-to-AP association / live handover','No','Static association is held through a continuous run; no roaming result is claimed.'),
++('RF charger power / ngspice rectifier','Energy ledger only','The rectenna LUT is a calibrated circuit-simulation model, not an RF circuit inside ns-3 or physical hardware.'),
++('Channel groups','Sequentially executed','Three independent groups are not concurrent and cross-channel interference is not represented.')])
++
++data_dir=ROOT/'results/continuous-improvements/validated-v2'
++comparison=data_dir/'persistent-controller-comparison.json'
++if comparison.exists():
++    report=json.loads(comparison.read_text())
++    selected=[x for x in report['summary'] if x['controller_or_config'] in {
++        'Fixed 17 dBm, 250 ms','Fixed 17 dBm, 310 ms','Adaptive heuristic',
++        'Fixed 16 dBm, 250 ms'}]
++    table(['Configuration','Independent seeds','Generated / received','Pooled PDR (Wilson 95% interval)','Weighted AoI mean (ms)','Worst-patient mean AoI (ms)','ICU mean AoI / PDR','Net sensor energy (J/run)'],[
++        (x['controller_or_config'],str(x['independent_seeds']),
++         f"{x['generated_packets']} / {x['received_packets']}",
++         f"{100*x['pooled_pdr']:.4f}% [{100*x['pdr_wilson_95_low']:.4f}, {100*x['pdr_wilson_95_high']:.4f}]",
++         f"{x['weighted_aoi_ms_mean']:.2f}",f"{x['worst_patient_average_aoi_ms_mean']:.2f}",
++         f"{x['icu_mean_aoi_ms_mean']:.2f} ms / {100*x['icu_pdr_min']:.3f}%",
++         f"{x['net_energy_j_mean']:.3f}") for x in selected])
++    doc.add_paragraph('The 250 ms configuration is the fixed-cadence reference. The 310 ms run is a separate fixed-cadence energy-sizing scenario, not a learned adaptive workload. Across three held-out seeds it kept pooled PDR above 99.8% and weighted AoI near 157 ms. The 16 dBm power sensitivity reduced energy but dropped overall PDR below 99% on the low seed; it is a failed candidate, retained as evidence. Pooled Wilson intervals treat packet outcomes as Bernoulli trials and may be optimistic because packets within a seed are correlated; the seed minimum/maximum is therefore reported separately.')
++    figure(ROOT/'graphs/continuous-improvements/persistent-controller-comparison.png',
++           'Figure 12. Per-seed priority-weighted AoI for fixed and heuristic persistent runs. Bar labels show measured PDR.')
++    figure(ROOT/'graphs/continuous-improvements/icu-general-cohort-comparison.png',
++           'Figure 13. ICU AoI and PDR by held-out seed for the 250 ms reference and 310 ms alternative cadence.')
++    figure(ROOT/'graphs/continuous-improvements/patient-sinr-distribution.png',
++           'Figure 14. Per-patient ns-3 uplink SINR samples, filtered to data frames decoded by each sensor’s associated AP.')
++    pdr_code=ROOT/'results/continuous-improvements/ris-action-diagnostic.json'
++    if pdr_code.exists():
++        dd=json.loads(pdr_code.read_text()); a,b=dd['runs']
++        doc.add_paragraph(f"A short shared-RIS action diagnostic used one ward, two beds and one AP. For the same seed and reflected-only path, a forced code 0 measured mean associated-AP data-frame SINR {a['mean_associated_ap_data_sinr_linear']:.1f} (linear) and PDR {100*a['pdr']:.1f}%; code 7 measured {b['mean_associated_ap_data_sinr_linear']:.1f} and {100*b['pdr']:.1f}%. The small packet count makes PDR descriptive only, but it verifies that the live shared RIS action changes the configured reflected channel.")
++    energy_path=data_dir/'six-hour-battery-validation.json'
++    if energy_path.exists():
++        energy=json.loads(energy_path.read_text())
++        table(['Six-hour battery quantity','Measured-model result','Interpretation'],[
++            ('Battery capacity','32 J per sensor','Existing configuration; no battery size increase was assumed.'),
++            ('Minimum projected backup',f"{energy['global_minimum_backup_h']:.3f} h across 110 patients and seeds",'Exceeds the 6 h nominal target under this workload roll-forward.'),
++            ('Remaining energy after 6 h',f"min {energy['global_remaining_energy_j_min']:.3f} J; mean {energy['global_remaining_energy_j_mean']:.3f} J; max {energy['global_remaining_energy_j_max']:.3f} J",'Calculated from measured 8.25 s per-patient packet/energy records extrapolated at constant rates.'),
++            ('RF energy neutrality','Not achieved','Net battery balance remains negative; stored energy is supplied by the 32 J starting battery.'),
++            ('Evidence type','Model roll-forward','Not a 6 h ns-3 packet execution or a physical battery test.')])
++        figure(ROOT/'graphs/continuous-improvements/six-hour-battery-rollforward.png',
++               'Figure 15. Projected 32 J battery energy for every patient over a 6-hour outage, using the 310 ms measured workload rate.')
++    doc.add_paragraph('The 310 ms battery result assumes the 8.25 s measured sensor energy rate continues for 21,600 seconds. The projected minimum remaining nominal energy is read from the measured-rate roll-forward table; cell-to-cell variation, battery aging, temperature, voltage cutoff, PMU quiescent loss and model uncertainty are not included. Treat this as a nominal design check, not a guaranteed six-hour service life.')
++    doc.add_heading('11.1 Memory, 50 ms cadence and performance',1)
++    doc.add_paragraph('The persistent runner reduces raw packet CSVs in bounded chunks of 256 records. A streaming server-side AoI accumulator keeps state per patient and a bounded 4,096-sequence duplicate window. The ns-3 callback event batch is capped at 10,000 records and cleared at each tick; duplicate suppression retains at most 2,048 sequence IDs per sensor. Full patient snapshots are consumed synchronously and not retained in RAM; a compact JSON-lines controller trace is streamed to disk and final patient metrics are kept once. The same-seed check matched PDR, AoI and energy to precision while reducing aggregate JSON from 6,830,255 bytes to 117,848 bytes (98.3%). The 50 ms performance measurement is in `results/continuous-improvements/validated-v2/`; that overload run was slower than real time and had 96.45% PDR, so throughput was not improved by hiding radio or packet work.')
++    doc.add_heading('11.2 Reproduction commands',1)
++    code('"NS-3 Simulation/scripts/build_ns3.sh"\nPYTHONPATH="NS-3 Simulation/src:$PWD" .venv/bin/python -m hospital_ns3.continuous_runner --controller fixed --tx-power-dbm 17 --seed 8811 --duration 8 --interval .25 --control-interval 1 --channels 3 --output "NS-3 Simulation/results/continuous-improvements/reproduction.json"\n.venv/bin/python "NS-3 Simulation/scripts/analyze_continuous_results.py"\n"NS-3 Simulation/scripts/test.sh"\nscripts/run-tests.sh')
++    doc.add_paragraph('The persistent socket uses POSIX file-descriptor passing and is tested on Omarchy/Arch Linux. Windows uses WSL2; native Windows is unsupported. macOS is documented but untested. No browser engine was installed during this validation, so website checks use isolated HTTP/API/control tests and do not claim browser-rendering coverage.')
++
+ out=ROOT/'NS3_Simulation_Complete_User_Guide.docx';doc.save(out);print(out)

@@ -1,0 +1,21 @@
+kind,name,x_m,y_m,z_m
+bed,P101,1.8,1.5,0.9
+bed,P102,3.9,1.5,0.9
+bed,P103,6.0,1.5,0.9
+bed,P104,8.1,1.5,0.9
+bed,P105,10.2,1.5,0.9
+bed,P106,1.8,4.5,0.9
+bed,P107,3.9,4.5,0.9
+bed,P108,6.0,4.5,0.9
+bed,P109,8.1,4.5,0.9
+bed,P110,10.2,4.5,0.9
+gateway,Primary GW,1.0,3.0,2.8
+gateway,Backup GW,11.0,3.0,2.8
+gateway,ICU auxiliary GW,3.9,3.0,2.8
+charger,C1,1.8,3.0,1.75
+charger,C2,3.9,3.0,1.75
+charger,C3,6.0,3.0,1.75
+charger,C4,8.1,3.0,1.75
+charger,C5,10.2,3.0,1.75
+ris_center,RIS1,6.0,0.1,2.1
+ris_center,RIS2,6.0,5.9,2.1

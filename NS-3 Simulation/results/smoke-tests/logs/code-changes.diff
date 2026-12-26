@@ -1,0 +1,462 @@
+--- a/NS-3 Simulation/scripts/run_matched_validation.sh
++++ b/NS-3 Simulation/scripts/run_matched_validation.sh
+@@ -8,9 +8,10 @@
+ "$SCRIPT_DIR/run.sh" --mode python --duration 8 --interval .25 --seed 1603 --controller fair \
+   --output "$ROOT/results/python-matched-seed1603.json" > "$ROOT/results/python-matched-run.log"
+ "$SCRIPT_DIR/run.sh" --mode ns3 --duration 8 --interval .25 --seed 1603 --propagation reflected \
+-  --channels 3 --ris-objective minimax --output "$ROOT/results/ns3-reflected-seed1603.json" \
++  --channels 3 --ris-objective minimax --event-dir "$ROOT/results/packet-events" \
++  --output "$ROOT/results/ns3-reflected-seed1603.json" \
+   > "$ROOT/results/ns3-run.log"
+-"$SCRIPT_DIR/run.sh" --mode replay --duration 8 --drain-s .25 --events "$ROOT"/results/packet-events/*seed1603-channel*.csv \
++"$SCRIPT_DIR/run.sh" --mode replay --seed 1603 --duration 8 --drain-s .25 --events "$ROOT"/results/packet-events/*seed1603-channel*.csv \
+   --event-time-offset-s 1 --output "$ROOT/results/ns3-event-replay-summary.json" \
+   > "$ROOT/results/replay-run.log"
+ "$PYTHON" "$SCRIPT_DIR/plot_results.py" "$ROOT/results/python-matched-seed1603.json" \
+--- a/NS-3 Simulation/scripts/test.sh
++++ b/NS-3 Simulation/scripts/test.sh
+@@ -5,7 +5,8 @@
+ PROJECT="$(cd -- "$ROOT/.." && pwd)"
+ PYTHON="${HOSPITAL_PYTHON:-$PROJECT/.venv/bin/python}"
+ export PYTHONPATH="$ROOT/src:$PROJECT${PYTHONPATH:+:$PYTHONPATH}"
+-"$PYTHON" -m pytest -q "$ROOT/tests" | tee "$ROOT/results/integration-tests.log"
++# INTEGRATION_LOG lets a smoke run keep the recorded integration-tests.log intact.
++"$PYTHON" -m pytest -q "$ROOT/tests" | tee "${INTEGRATION_LOG:-$ROOT/results/integration-tests.log}"
+ "$PYTHON" "$ROOT/scripts/plot_results.py" "$ROOT/results/python-matched-seed1603.json" \
+   "$ROOT/results/ns3-reflected-seed1603.json" "$ROOT/results/ns3-event-replay-summary.json"
+ if compgen -G "$ROOT/results/closed-loop-v4/heuristic-seed*.json" >/dev/null; then
+--- a/NS-3 Simulation/scripts/website_smoke.sh
++++ b/NS-3 Simulation/scripts/website_smoke.sh
+@@ -4,13 +4,16 @@
+ ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
+ PROJECT="$(cd -- "$ROOT/.." && pwd)"
+ PYTHON="${HOSPITAL_PYTHON:-$PROJECT/.venv/bin/python}"
+-if command -v ss >/dev/null && ss -ltn | rg -q ':8501|:8502'; then echo 'Refusing to disturb an existing service on 8501/8502.' >&2; exit 2; fi
++if command -v ss >/dev/null && ss -ltn | grep -Eq ':(8501|8502)\b'; then echo 'Refusing to disturb an existing service on 8501/8502.' >&2; exit 2; fi
+ export PYTHONPATH="$ROOT/src:$PROJECT${PYTHONPATH:+:$PYTHONPATH}"
+-DB="$ROOT/results/website-smoke.sqlite3"
+-LOG="$ROOT/results/website-smoke.log"
++# SMOKE_DIR keeps new smoke evidence apart from the recorded results/ files.
++SMOKE_DIR="${SMOKE_DIR:-$ROOT/results}"
++mkdir -p "$SMOKE_DIR"
++DB="$SMOKE_DIR/website-smoke.sqlite3"
++LOG="$SMOKE_DIR/website-smoke.log"
+ "$PYTHON" -m hospital_ns3.website_replay --config "$ROOT/config/hospital_v2_selected.json" --database "$DB" >"$LOG" 2>&1 &
+ PID=$!
+ cleanup(){ kill -TERM "$PID" 2>/dev/null || true; wait "$PID" 2>/dev/null || true; }
+ trap cleanup EXIT INT TERM
+ for _ in {1..60}; do if curl -fsS http://127.0.0.1:8501/ >/dev/null && curl -fsS http://127.0.0.1:8502/ >/dev/null; then break; fi; sleep .2; done
+-SMOKE_OUT="$ROOT/results" "$PYTHON" "$PROJECT/scripts/verify_live_websites.py" > "$ROOT/results/website-controls-smoke.json"
++SMOKE_OUT="$SMOKE_DIR" "$PYTHON" "$PROJECT/scripts/verify_live_websites.py" > "$SMOKE_DIR/website-controls-smoke.json"
+--- a/NS-3 Simulation/src/hospital_ns3/closed_loop.py
++++ b/NS-3 Simulation/src/hospital_ns3/closed_loop.py
+@@ -28,15 +28,29 @@
+     config=state.get('config',{})
+     model=HierarchicalPolicy(config.get('packet_options',0),config.get('joint_control',False))
+     model.load_state_dict(state['model']);model.eval()
++    # Same rule as training, benchmark.py, final_evaluation.py and runner.py:
++    # these experiments were trained and evaluated with the geometry code prior.
++    model.geometry_prior_enabled=config.get('experiment') in {'guided','freshness','curriculum'}
+     return model
+ 
+ 
+-def observation(settings, sim, metrics, batteries, code_by_ward, association_mode, patient_ap=None, charging_fraction=None):
+-    """Encode actual ns-3 age/PDR/goodput with modeled RF/channel features."""
++def observation(settings, sim, metrics, batteries, code_by_ward, association_mode, patient_ap=None, charging_fraction=None,
++                energy_rows=None, geometry=False):
++    """Encode actual ns-3 age/PDR/goodput with modeled RF/channel features.
++
++    Feature order and scaling follow ``wardrl.hospital.learning.observe``. RF power
++    and stored energy come from this epoch's modeled ledger (``energy_rows``);
++    stored energy is rescaled from the epoch to one simulator step so its scale
++    matches training. The access-point feature uses the AP identifier, as in
++    training. When ``geometry`` is true the training geometry prior is attached.
++    """
+     import torch
+     from wardrl.hospital.learning import MAX_CODES
+     rows_by_ward={w.id:[] for w in sim.topology.wards}
+     per={int(x['station']):x for x in metrics.get('per_station',[])}
++    ledger={int(x['patient_id']):x for x in (energy_rows or [])}
++    epoch_s=float(metrics.get('epoch_duration_s') or 0.)
++    step_scale=settings.network.interval_s/epoch_s if epoch_s>0 else 0.
+     patient_map=sim.patients
+     ward_for={bed.id:ward for ward in sim.topology.wards for bed in ward.beds}
+     for patient_id,p in patient_map.items():
+@@ -51,15 +65,23 @@
+         age=float(stat.get('mean_aoi_s',0.))
+         offered=int(stat.get('generated',0));got=int(stat.get('received',0))
+         ap_ids=list(ward.access_points);attached=(patient_ap or {}).get(patient_id)
+-        ap_feature=(ap_ids.index(attached)/max(1,len(ap_ids))) if attached in ap_ids else 0.
++        # Training uses (AP identifier or 0) / AP count; AP identifiers start at 1.
++        ap_feature=(attached/max(1,len(ap_ids))) if attached in ap_ids else 0.
++        energy=ledger.get(patient_id,{})
++        rf_w=float(energy.get('rf_received_w',0.));stored_step_j=float(energy.get('energy_stored_j',0.))*step_scale
+         row=[priority/2,min(age/max(settings.network.deadlines_s[priority],1e-6),5)/5,
+              settings.network.deadlines_s[priority]/max(settings.network.deadlines_s),
+              min(max(offered-got,0),settings.network.queue_limit)/settings.network.queue_limit,
+              batteries.get(patient_id,settings.network.initial_battery_j)/settings.network.battery_capacity_j,
+-             0.,0.,math.log1p(max(0.,float(metrics.get('mean_rx_sinr_linear',0.))))/20,
++             math.log1p(rf_w*1e8)/10,math.log1p(stored_step_j*1e8)/10,
++             math.log1p(max(0.,float(metrics.get('mean_rx_sinr_linear') or 0.)))/20,
+              math.log1p(gain*1e12)/20,1-got/max(1,offered),
+              float(stat.get('goodput_bps',0))/max(settings.network.ap_rate_bps,1),ap_feature]
+         rows_by_ward[wid].append((patient_id,row))
++    priors={}
++    if geometry:
++        from wardrl.hospital.learning import observe as training_observe
++        priors={item[0]:item[6] for item in training_observe(sim,sim.snapshot(),True)}
+     result=[]
+     for ward in sim.topology.wards:
+         rows=rows_by_ward[ward.id];n=len(ward.beds);a=len(ward.access_points)
+@@ -67,7 +89,7 @@
+         charge=(charging_fraction.get(ward.id,.6) if isinstance(charging_fraction,dict) else (charging_fraction or .6))
+         wf=torch.tensor([math.log1p(n)/5,math.log1p(a)/5,math.log1p(len(sim.topology.wards))/5,
+                          1.,code_by_ward.get(ward.id,0)/max(1,MAX_CODES-1),charge],dtype=torch.float32)
+-        result.append((ward.id,tuple(pid for pid,_ in rows),features,wf,len(sim.radios[ward.id].codebook),a,None))
++        result.append((ward.id,tuple(pid for pid,_ in rows),features,wf,len(sim.radios[ward.id].codebook),a,priors.get(ward.id)))
+     return result
+ 
+ 
+@@ -152,7 +174,11 @@
+         if epoch and (current_mode=='static' or previous_mode=='static') and current_patient_ids!=previous_patient_ids:
+             raise ValueError('static infrastructure rejects patient topology changes between epochs')
+         active_ids=set(sim.patients);battery={p:min(settings.network.battery_capacity_j,battery.get(p,settings.network.initial_battery_j)) for p in active_ids}
+-        event_dir=args.output.parent/'closed-loop-events'/f'{args.controller}-seed{args.seed}'/f'epoch-{epoch:04d}';event_dir.mkdir(parents=True,exist_ok=True)
++        # Key the trace folder by the output file, not controller+seed: two runs with the
++        # same controller and seed in one folder (e.g. different epoch lengths) otherwise
++        # overwrote each other's CSV files, leaving the first JSON pointing at foreign
++        # evidence. For heuristic-seed2701.json this is the historical folder name.
++        event_dir=args.output.parent/'closed-loop-events'/args.output.stem/f'epoch-{epoch:04d}';event_dir.mkdir(parents=True,exist_ok=True)
+         payload=run_channel_plan('closed-loop',args.channels,args.propagation,code,args.profile,
+              args.seed+epoch,args.epoch_s,current_interval,False,args.binary,settings,
+              objective=objective,packet_event_dir=event_dir,
+@@ -162,7 +188,11 @@
+         codes={int(k):int(v) for k,v in payload['selected_codes'].items()}
+         # Convert epoch-local ns-3 timestamps to one monotonic experiment clock.
+         epoch_events=[]
+-        paths=sorted(event_dir.glob('*.csv'))
++        # Read only the CSV files this epoch's ns-3 runs wrote. A directory glob also
++        # picked up files left by an earlier run with another RIS code or channel
++        # count in the same output folder, merging stale receptions into PDR/AoI and
++        # charging their packet energy twice.
++        paths=[Path(item['packet_events_csv']) for item in payload['per_channel'] if item.get('packet_events_csv')]
+         for path in paths:
+             with path.open(newline='',encoding='utf-8') as stream:
+                 for row in csv.DictReader(stream):
+@@ -192,7 +222,8 @@
+         if model is not None:
+             import torch
+             from wardrl.hospital.radio import MAX_CODES
+-            obs=observation(settings,sim,age,battery,codes,association,previous_ap,charging_by_ward or charging)
++            obs=observation(settings,sim,age,battery,codes,association,previous_ap,charging_by_ward or charging,
++                            energy_rows=energy['per_patient'],geometry=getattr(model,'geometry_prior_enabled',False))
+             with torch.no_grad():actions=model.decision(obs,greedy=True)[0]
+             next_sampling={int(wid):float(np.clip(base_interval*action.sampling_scale,.05,base_interval*1.6)) for wid,action in actions.items()}
+             next_codes={int(wid):int(action.code) for wid,action in actions.items()}
+@@ -200,7 +231,9 @@
+             next_charging={int(wid):float(action.charging_fraction) for wid,action in actions.items()}
+             next_action={'sampling_intervals_s':next_sampling,'ris_codes':next_codes,
+                          'association_modes':next_association,'charging_fractions':next_charging,
+-                         'controller_source':'MAHDRL greedy action from mapped actual ns-3 telemetry'}
++                         'controller_source':'MAHDRL greedy action from mapped actual ns-3 telemetry',
++                         'geometry_prior':bool(getattr(model,'geometry_prior_enabled',False)),
++                         'observation_mapping':'training-aligned: AP identifier, modeled RF power and per-step stored energy from the epoch ledger'}
+         elif args.controller=='heuristic':
+             next_action=heuristic_action(age,summary,base_interval,current_interval,code,association)
+         else:
+@@ -266,6 +299,12 @@
+     args=ap.parse_args()
+     if args.controller=='mahdrl' and not args.checkpoint:ap.error('--checkpoint required for mahdrl controller')
+     if args.epoch_s<=0 or args.epochs<1 or args.interval<=0:ap.error('duration, epochs and interval must be positive')
++    if args.checkpoint is not None and not args.checkpoint.is_file():ap.error(f'checkpoint not found: {args.checkpoint}')
+     if not args.binary.is_file():ap.error('Build ns-3 first with scripts/build_ns3.sh')
+-    result=run(args);print(f'closed-loop results written to {result}')
++    try:result=run(args)
++    except ValueError as error:ap.exit(1,f'{ap.prog}: error: {error}\n')
++    except KeyboardInterrupt:
++        # Results are rewritten atomically after every epoch, so the file holds the completed epochs.
++        ap.exit(130,f'{ap.prog}: interrupted; completed epochs remain in {args.output}\n')
++    print(f'closed-loop results written to {result}')
+ if __name__=='__main__':main()
+--- a/NS-3 Simulation/src/hospital_ns3/ns3_adapter.py
++++ b/NS-3 Simulation/src/hospital_ns3/ns3_adapter.py
+@@ -72,6 +72,18 @@
+             **json.loads(result.stdout)}
+ 
+ 
++def _code_label(code):
++    """File-name-safe RIS code label.
++
++    A single code keeps the historical form (``-1``, ``3``). A per-ward mapping
++    used to be written as a Python dict repr (spaces, braces and colons), which
++    is not portable to Windows/WSL drives; it becomes ``ward1-7_ward2-7_...``.
++    """
++    if isinstance(code, dict):
++        return "_".join(f"ward{int(ward)}-{int(value)}" for ward, value in sorted(code.items()))
++    return str(code)
++
++
+ def run_channel_plan(name, channels, mode, code, profile, seed, duration, interval,
+                      realtime, binary, settings=None, objective=None, packet_event_dir=None,
+                      stagger_fraction=0.9, association_mode="balanced", previous_association=None, inactive_patients=None, sampling_intervals=None):
+@@ -193,7 +205,7 @@
+             payload = json.loads(result.stdout)
+             if packet_event_dir is not None:
+                 destination = packet_event_dir / (
+-                    f"{name}-{mode}-code{code}-seed{seed}-channel{channel_id}.csv")
++                    f"{name}-{mode}-code{_code_label(code)}-seed{seed}-channel{channel_id}.csv")
+                 with event_path.open(newline="") as source, destination.open("w", newline="") as target:
+                     reader = csv.DictReader(source)
+                     fields = ["event", "station", "sequence", "ward", "bed_position", "patient_id",
+--- a/NS-3 Simulation/src/hospital_ns3/runner.py
++++ b/NS-3 Simulation/src/hospital_ns3/runner.py
+@@ -16,7 +16,7 @@
+     tmp.write_text(json.dumps(data,indent=2,allow_nan=False)+'\n',encoding='utf-8');tmp.replace(path)
+ 
+ 
+-def python_run(config,seed,duration,controller,checkpoint=None,settings_override=None,interval_override=None):
++def python_run(config,seed,duration,controller,checkpoint=None,settings_override=None,interval_override=None,events_path=None):
+     settings=settings_override or HospitalSettings.load(config)
+     if interval_override is not None and settings_override is None:
+         from dataclasses import replace
+@@ -61,7 +61,11 @@
+     def mean(k):
+         xs=[float(x[k]) for x in flat if x.get(k) is not None]
+         return sum(xs)/len(xs) if xs else None
+-    events_path=ROOT/'results'/f'python-events-seed{seed}.jsonl'
++    # Write the trace where the caller asks. The historical default location is kept
++    # for library callers, but the CLI always derives a run-specific path from --output
++    # so a new run cannot overwrite recorded evidence such as python-events-seed1603.jsonl.
++    events_path=Path(events_path) if events_path is not None else ROOT/'results'/f'python-events-seed{seed}.jsonl'
++    events_path.parent.mkdir(parents=True,exist_ok=True)
+     with events_path.open('w',encoding='utf-8') as f:
+         for item in events: f.write(json.dumps(item,allow_nan=False)+'\n')
+     return {'evidence':('matched fixed-cadence Python event-timing model' if interval_override is not None else 'Python mathematical/event-timing model'),'mode':'python','controller':controller,'seed':seed,
+@@ -78,8 +82,9 @@
+         'packet_events_jsonl':str(events_path.resolve()),'evidence_boundary':'modeled RF and energy; not packet-level ns-3 or hardware'}
+ 
+ 
+-def ns3_run(config,seed,duration,interval,propagation,channels,code,objective,profile,binary):
+-    settings=HospitalSettings.load(config);event_dir=ROOT/'results'/'packet-events';event_dir.mkdir(parents=True,exist_ok=True)
++def ns3_run(config,seed,duration,interval,propagation,channels,code,objective,profile,binary,event_dir=None):
++    settings=HospitalSettings.load(config)
++    event_dir=Path(event_dir) if event_dir is not None else ROOT/'results'/'packet-events';event_dir.mkdir(parents=True,exist_ok=True)
+     payload=run_channel_plan('selected-config',channels,propagation,code,profile,seed,duration,interval,False,binary,settings,
+         objective=objective,packet_event_dir=event_dir)
+     atomic_json(event_dir/f'ns3-summary-seed{seed}.json',payload)
+@@ -102,13 +107,29 @@
+     parser.add_argument('--channels',type=int,default=3);parser.add_argument('--ris-code',type=int,default=-1)
+     parser.add_argument('--ris-objective',default='minimax');parser.add_argument('--profile',choices=('pi4','wifi6'),default='pi4')
+     parser.add_argument('--binary',type=Path,default=ROOT/'build/hospital-ns3')
++    parser.add_argument('--event-dir',type=Path,default=None,
++        help='ns3 mode: folder for packet-event CSV files and the run summary. Default: <output stem>-packet-events beside --output')
+     parser.add_argument('--events',type=Path,nargs='*');parser.add_argument('--event-time-offset-s',type=float,default=1.0)
+     args=parser.parse_args();ROOT.joinpath('results').mkdir(parents=True,exist_ok=True)
+-    if args.mode=='python': result=python_run(args.config,args.seed,args.duration,args.controller,args.checkpoint,interval_override=args.interval)
++    if args.controller.startswith('mahdrl') and args.mode=='python':
++        if args.checkpoint is None: parser.error('--checkpoint is required for MAHDRL controllers')
++        if not args.checkpoint.is_file(): parser.error(f'checkpoint not found: {args.checkpoint}')
++    missing=[str(x) for x in (args.events or []) if not Path(x).is_file()]
++    if args.mode=='replay' and missing: parser.error('event file(s) not found: '+', '.join(missing))
++    try: run_mode(parser,args)
++    except ValueError as error: parser.exit(1,f'{parser.prog}: error: {error}\n')
++    except KeyboardInterrupt: parser.exit(130,f'{parser.prog}: interrupted; no result written to {args.output}\n')
++
++
++def run_mode(parser,args):
++    output=args.output.resolve()
++    if args.mode=='python': result=python_run(args.config,args.seed,args.duration,args.controller,args.checkpoint,interval_override=args.interval,
++        events_path=output.with_name(output.stem+'-events.jsonl'))
+     elif args.mode=='ns3':
+         if not args.binary.is_file(): parser.error(f'ns-3 binary missing; run scripts/build_ns3.sh first: {args.binary}')
+         interval=args.interval if args.interval is not None else .25
+-        result=ns3_run(args.config,args.seed,args.duration,interval,args.propagation,args.channels,args.ris_code,args.ris_objective,args.profile,args.binary)
++        event_dir=args.event_dir if args.event_dir is not None else output.with_name(output.stem+'-packet-events')
++        result=ns3_run(args.config,args.seed,args.duration,interval,args.propagation,args.channels,args.ris_code,args.ris_objective,args.profile,args.binary,event_dir)
+         # Paired energy ledger is explicit, separately computed Python evidence.
+         from dataclasses import replace
+         base=HospitalSettings.load(args.config)
+@@ -118,8 +139,9 @@
+             initial_battery_j=base.network.battery_capacity_j)
+         radio=replace(base.radio,direct=(args.propagation=='combined'))
+         paired=replace(base,network=net,radio=radio)
+-        energy=python_run(args.config,args.seed,args.duration,'fair',settings_override=paired)
+-        result['paired_python_energy_ledger']={k:energy[k] for k in ('mean_rf_received_w','mean_dc_harvested_w','net_battery_energy_j','battery_survivors')}
++        energy=python_run(args.config,args.seed,args.duration,'fair',settings_override=paired,
++            events_path=output.with_name(output.stem+'-paired-python-events.jsonl'))
++        result['paired_python_energy_ledger']={k:energy[k] for k in ('mean_rf_received_w','mean_dc_harvested_w','net_battery_energy_j','battery_survivors','packet_events_jsonl')}
+     else:
+         if not args.events: parser.error('--events must name one or more recorded CSV files')
+         events=load_events(args.events)
+--- a/NS-3 Simulation/src/hospital_ns3/verify_live_website.py
++++ b/NS-3 Simulation/src/hospital_ns3/verify_live_website.py
+@@ -1,8 +1,10 @@
+ """Assert website API is exposing the current ns-3 closed-loop telemetry file."""
+-import json,time
++import json,os,time
+ from urllib.request import urlopen
+ from pathlib import Path
+ ROOT=Path(__file__).resolve().parents[2]
++# SMOKE_OUT selects the evidence folder; default keeps the historical results/ location.
++OUT=Path(os.environ.get('SMOKE_OUT') or ROOT/'results')
+ def get(url):
+  with urlopen(url,timeout=5) as r:return r.read()
+ checks={}
+@@ -16,6 +18,6 @@
+ checks['actual_packet_counts']=state.get('packet_replay',{}).get('generated',0)>=state.get('packet_replay',{}).get('received',0)>0
+ checks['live_controller_label']='Live ns-3 epoch closed loop' in state.get('controller','')
+ checks['separate_energy_label']='ns-3 packet counts drive variable sensor costs' in state.get('telemetry',{}).get('rf_energy_source','')
+-(ROOT/'results/website-live-smoke.json').write_text(json.dumps({'checks':checks,'packet_replay':state.get('packet_replay')},indent=2)+'\n')
++(OUT/'website-live-smoke.json').write_text(json.dumps({'checks':checks,'packet_replay':state.get('packet_replay')},indent=2)+'\n')
+ print(json.dumps(checks,indent=2))
+ if not all(checks.values()):raise SystemExit('live telemetry website integration failed')
+--- a/NS-3 Simulation/src/hospital_ns3/verify_replay_website.py
++++ b/NS-3 Simulation/src/hospital_ns3/verify_replay_website.py
+@@ -1,8 +1,10 @@
+ """Read-only API check for actual recorded ns-3 packet telemetry in both sites."""
+-import json,time
++import json,os,time
+ from urllib.request import urlopen
+ from pathlib import Path
+ ROOT=Path(__file__).resolve().parents[2]
++# SMOKE_OUT selects the evidence folder; default keeps the historical results/ location.
++OUT=Path(os.environ.get('SMOKE_OUT') or ROOT/'results')
+ def get(url):
+  with urlopen(url,timeout=5) as r:return r.read()
+ checks={}
+@@ -21,6 +23,6 @@
+ checks['dashboard_labels_packet_source']='state.packet_replay.source' in js and 'Python modeled SINR' in js
+ anim=get('http://127.0.0.1:8501/assets/animation.js').decode()
+ checks['animation_labels_replay']='ns-3 packet telemetry' in anim
+-out=ROOT/'results/website-replay-smoke.json';out.write_text(json.dumps({'checks':checks,'observed_packet_replay':state.get('packet_replay')},indent=2)+'\n')
++out=OUT/'website-replay-smoke.json';out.write_text(json.dumps({'checks':checks,'observed_packet_replay':state.get('packet_replay')},indent=2)+'\n')
+ print(json.dumps(checks,indent=2))
+ if not all(checks.values()):raise SystemExit('recorded packet website integration failed')
+--- a/NS-3 Simulation/src/hospital_ns3/website_replay.py
++++ b/NS-3 Simulation/src/hospital_ns3/website_replay.py
+@@ -154,14 +154,21 @@
+         @asynccontextmanager
+         async def lifespan(application):
+             async with original_context(application):
+-                service.running=True;service.controller='Recorded ns-3 packet replay + Python energy model'
++                service.running=True
++                service.controller=('Recorded ns-3 packet replay + Python energy model' if tape else
++                                    'Live ns-3 epoch telemetry overlay + shared Python simulator')
+                 async def finish():
+                     replay_end=args.duration+args.drain_s
+                     while service.simulation.time_s<replay_end and service.running:await asyncio.sleep(.1)
+                     if service.simulation.time_s>=replay_end:service.running=False;service.revision+=1
+-                task=asyncio.create_task(finish())
++                # The recorded tape has a fixed end, so replay stops the shared simulator
++                # there. Live closed-loop telemetry has no such end: stopping the shared
++                # Python simulator after the replay length (about 25 s of wall time)
++                # froze the website controls documented to keep driving it.
++                task=asyncio.create_task(finish()) if tape else None
+                 try:yield
+-                finally:task.cancel();await asyncio.gather(task,return_exceptions=True)
++                finally:
++                    if task is not None:task.cancel();await asyncio.gather(task,return_exceptions=True)
+         app.router.lifespan_context=lifespan
+     listeners=[]
+     try:
+--- a/NS-3 Simulation/tests/test_integrated.py
++++ b/NS-3 Simulation/tests/test_integrated.py
+@@ -33,7 +33,7 @@
+     assert result['per_station'][0]['peak_aoi_s']<=.5
+ 
+ 
+-def test_python_integrated_run_and_energy_causality():
++def test_python_integrated_run_and_energy_causality(tmp_path):
+     config=ROOT/'config/hospital_v2_selected.json'
+     settings=HospitalSettings.load(config);sim=settings.simulation(441)
+     before={pid:p.battery_j for pid,p in sim.patients.items()}
+@@ -44,7 +44,9 @@
+         assert row['battery_j']==pytest.approx(expected,abs=1e-9)
+         assert 0.<=row['battery_j']<=settings.network.battery_capacity_j
+         assert row['stored_j']<=row['dc_w']*settings.network.interval_s*settings.network.pmu_efficiency*settings.network.charge_efficiency+1e-15
+-    output=python_run(config,441,.5,'fair')
++    events=tmp_path/'python-events.jsonl'
++    output=python_run(config,441,.5,'fair',events_path=events)
++    assert Path(output['packet_events_jsonl'])==events.resolve() and events.stat().st_size>0
+     assert output['beds']==110 and output['received']<=output['generated']
+     assert 0<=output['pdr']<=1 and output['battery_survivors']==110
+     assert output['mean_rf_received_w']>=0 and output['mean_dc_harvested_w']>=0
+@@ -84,3 +86,78 @@
+              net.active_w*net.sample_active_s+net.transmit_j+net.active_w*net.tx_active_extra_s+net.reception_j)
+     assert result['sensor_energy_spent_j']==pytest.approx(expected,abs=1e-12)
+     assert abs(result['conservation_residual_j'])<1e-9
++
++
++# Regression tests for defects found by the 2026-12-12 smoke and regression audit.
++BINARY=ROOT/'build/hospital-ns3'
++
++
++def test_cli_traces_follow_output_and_spare_recorded_evidence(tmp_path):
++    import json,os,subprocess
++    recorded=ROOT/'results/python-events-seed1603.jsonl'
++    before=recorded.stat().st_mtime_ns if recorded.exists() else None
++    output=tmp_path/'variant.json'
++    env={**os.environ,'PYTHONPATH':f"{ROOT/'src'}:{PROJECT}"}
++    subprocess.run([sys.executable,'-m','hospital_ns3.runner','--mode','python','--seed','1603','--duration','.2',
++                    '--output',str(output)],check=True,capture_output=True,env=env,cwd=tmp_path)
++    result=json.loads(output.read_text())
++    assert Path(result['packet_events_jsonl'])==tmp_path/'variant-events.jsonl'
++    assert (recorded.stat().st_mtime_ns if recorded.exists() else None)==before
++
++
++def test_per_ward_code_file_label_is_portable():
++    from hospital_ns3.ns3_adapter import _code_label
++    assert _code_label(-1)=='-1' and _code_label(3)=='3'
++    label=_code_label({2:7,1:5})
++    assert label=='ward1-5_ward2-7' and not set(label)&set(' {}:,\\/')
++
++
++@pytest.mark.skipif(not BINARY.is_file(),reason='ns-3 executable not built')
++def test_closed_loop_ignores_stale_event_files_from_earlier_runs(tmp_path):
++    import argparse,json
++    from hospital_ns3.closed_loop import run
++    output=tmp_path/'run.json'
++    epoch=tmp_path/'closed-loop-events'/output.stem/'epoch-0000';epoch.mkdir(parents=True)
++    stale=epoch/'closed-loop-reflected-code9-seed3401-channel0.csv'
++    rows=['event,station,sequence,ward,bed_position,patient_id,generation_s,server_receive_s,age_s']
++    rows+=[f'received,0,{n},1,0,1,1.1,1.2,0.1' for n in range(500)]
++    stale.write_text('\n'.join(rows)+'\n')
++    args=argparse.Namespace(config=ROOT/'config/hospital_v2_selected.json',config_sequence=None,output=output,
++        live_telemetry=tmp_path/'live.json',binary=BINARY,controller='fixed',checkpoint=None,seed=3401,epochs=1,
++        epoch_s=.5,interval=.25,channels=3,propagation='reflected',ris_code=-1,ris_objective='minimax',profile='pi4')
++    run(args)
++    epoch_row=json.loads(output.read_text())['epochs'][0]
++    assert epoch_row['aoi']['received']==epoch_row['ns3']['received']
++    assert epoch_row['aoi']['generated']==epoch_row['ns3']['generated']
++    assert abs(epoch_row['energy']['conservation_residual_j'])<1e-9
++    assert stale.exists()  # earlier evidence is left untouched
++
++
++def test_mahdrl_observation_matches_training_feature_definitions():
++    from hospital_ns3.closed_loop import observation
++    settings=HospitalSettings.load(ROOT/'config/hospital_v2_selected.json');sim=settings.simulation(2801)
++    ward=sim.topology.wards[0];bed=ward.beds[0];ap_ids=list(ward.access_points)
++    energy=[{'patient_id':bed.id,'rf_received_w':1e-6,'energy_stored_j':2e-7}]
++    obs=observation(settings,sim,{'per_station':[],'epoch_duration_s':2.},{},{},'balanced',
++                    {bed.id:ap_ids[0]},.6,energy_rows=energy,geometry=True)
++    features=obs[0][2][0]
++    assert float(features[11])==pytest.approx(ap_ids[0]/len(ap_ids))  # identifier, as in observe()
++    assert float(features[5])>0 and float(features[6])>0  # modeled RF and stored energy are not zeroed
++    assert all(item[6] is not None for item in obs)  # geometry prior attached, as in training/evaluation
++    assert all(item[6] is None for item in observation(settings,sim,{'per_station':[]},{},{},'balanced'))
++
++
++@pytest.mark.skipif(not BINARY.is_file(),reason='ns-3 executable not built')
++def test_closed_loop_runs_sharing_a_folder_keep_their_own_event_files(tmp_path):
++    import argparse,json
++    from hospital_ns3.closed_loop import run
++    def go(name,epoch_s):
++        args=argparse.Namespace(config=ROOT/'config/hospital_v2_selected.json',config_sequence=None,
++            output=tmp_path/f'{name}.json',live_telemetry=tmp_path/f'{name}-live.json',binary=BINARY,
++            controller='fixed',checkpoint=None,seed=3402,epochs=1,epoch_s=epoch_s,interval=.25,channels=3,
++            propagation='reflected',ris_code=-1,ris_objective='minimax',profile='pi4')
++        run(args);return json.loads(args.output.read_text())['epochs'][0]
++    first=go('long',1.);go('short',.5)
++    paths=[Path(c['packet_events_csv']) for c in first['ns3']['per_channel']]
++    generated=sum(sum(1 for line in p.read_text().splitlines() if line.startswith('generated,')) for p in paths)
++    assert generated==first['ns3']['generated']  # first run's evidence was not overwritten

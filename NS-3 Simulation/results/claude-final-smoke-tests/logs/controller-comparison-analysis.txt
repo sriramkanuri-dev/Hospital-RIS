@@ -1,0 +1,13 @@
+fixed     PDR 99.8283% (min 99.0720)  wAoI 325.67 ms (sd 489.88)  peak 20685 ms  gen 52800  E/pkt 207.3 uJ  minB 31.838 J
+heuristic PDR 99.8319% (min 99.0943)  wAoI 322.76 ms (sd 480.37)  peak 20737 ms  gen 56508  E/pkt 207.0 uJ  minB 31.825 J
+mahdrl    PDR 99.8283% (min 99.0720)  wAoI 325.67 ms (sd 489.88)  peak 20685 ms  gen 52800  E/pkt 207.3 uJ  minB 31.838 J
+MAHDRL - fixed     pdr                      diff +0  95% CI [+0, +0]  Wilcoxon p=1.000  better on 0/6 seeds
+MAHDRL - heuristic pdr                      diff -3.63484e-05  95% CI [-0.00013245, +5.97531e-05]  Wilcoxon p=0.528  better on 3/6 seeds
+MAHDRL - fixed     priority_weighted_aoi_s  diff +0  95% CI [+0, +0]  Wilcoxon p=1.000  better on 0/6 seeds
+MAHDRL - heuristic priority_weighted_aoi_s  diff +0.00291099  95% CI [-0.00710591, +0.0129279]  Wilcoxon p=0.528  better on 3/6 seeds
+MAHDRL - fixed     energy_per_rx_uj         diff +0  95% CI [+0, +0]  Wilcoxon p=1.000  better on 0/6 seeds
+MAHDRL - heuristic energy_per_rx_uj         diff +0.280541  95% CI [-0.557527, +1.11861]  Wilcoxon p=0.528  better on 3/6 seeds
+MAHDRL - fixed     generated                diff +0  95% CI [+0, +0]  Wilcoxon p=1.000  better on 0/6 seeds
+MAHDRL - heuristic generated                diff -3708  95% CI [-13711.4, +6295.36]  Wilcoxon p=0.524  better on 1/6 seeds
+MAHDRL final intervals per seed: {9201: [0.25], 9202: [0.25], 9203: [0.25], 9204: [0.25], 9205: [0.25], 9206: [0.25]}
+heuristic final intervals per seed: {9201: [0.25], 9202: [0.25], 9203: [0.16], 9204: [0.25], 9205: [0.25], 9206: [0.25]}

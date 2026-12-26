@@ -1,0 +1,28 @@
+{
+  "eval_seeds_30s": "100201-100230 (strictly unseen, all 3 training seeds)",
+  "eval_seeds_300s": "100201-100205 (5-min long-duration, seed 0)",
+  "cwc_30s": {
+    "avg_neutral": 107.57,
+    "min_neutral": 104,
+    "icu_violations": 0,
+    "icu_pairs": 900,
+    "mean_icu_pdr": 0.99983,
+    "max_ledger_residual_j": 3.197442310920451e-13,
+    "rf_exposure_max_wm2": 0.1904
+  },
+  "cwc_300s": {
+    "neutral_per_ep": [
+      110,
+      110,
+      110,
+      110,
+      110
+    ],
+    "avg_neutral": 110.0,
+    "min_neutral": 110,
+    "icu_violations": 0,
+    "mean_icu_pdr": 0.999947,
+    "max_ledger_residual_j": 2.7640112421067897e-12
+  },
+  "elapsed_s": 29.2
+}

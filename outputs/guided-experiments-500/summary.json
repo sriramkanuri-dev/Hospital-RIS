@@ -1,0 +1,65 @@
+[
+  {
+    "arm": "baselines",
+    "policy": "aoi",
+    "weighted_time_average_aoi_s": 10.156364103457923,
+    "final_cohort_pdr": 0.038553877473391535,
+    "mean_net_battery_j": -0.0005145050347214846,
+    "mean_stored_j": 9.714023642808197e-16,
+    "deadline_violation_fraction": 0.7140972222222222
+  },
+  {
+    "arm": "baselines",
+    "policy": "geometry",
+    "weighted_time_average_aoi_s": 2.1991913010901385,
+    "final_cohort_pdr": 0.7028674802326682,
+    "mean_net_battery_j": -0.0005920095486104135,
+    "mean_stored_j": 8.88791897916124e-16,
+    "deadline_violation_fraction": 0.12420138888888889
+  },
+  {
+    "arm": "baselines",
+    "policy": "round_robin",
+    "weighted_time_average_aoi_s": 8.995834682887907,
+    "final_cohort_pdr": 0.06298866534720492,
+    "mean_net_battery_j": -0.0003510368055548501,
+    "mean_stored_j": 9.714023642808197e-16,
+    "deadline_violation_fraction": 0.6521527777777778
+  },
+  {
+    "arm": "control",
+    "policy": "mahdrl",
+    "weighted_time_average_aoi_s": 2.0649604932866743,
+    "final_cohort_pdr": 0.7088929386920078,
+    "mean_net_battery_j": -0.0005690585069378134,
+    "mean_stored_j": 6.82173486757578e-15,
+    "deadline_violation_fraction": 0.10996527777777777
+  },
+  {
+    "arm": "guided",
+    "policy": "mahdrl",
+    "weighted_time_average_aoi_s": 0.6898003614388425,
+    "final_cohort_pdr": 0.8874307592032228,
+    "mean_net_battery_j": -0.0003252178819437122,
+    "mean_stored_j": 8.88791897916124e-16,
+    "deadline_violation_fraction": 0.004895833333333334
+  },
+  {
+    "arm": "freshness",
+    "policy": "mahdrl",
+    "weighted_time_average_aoi_s": 0.7016252381780184,
+    "final_cohort_pdr": 0.8909834726878997,
+    "mean_net_battery_j": -0.0003257029513881474,
+    "mean_stored_j": 8.88791897916124e-16,
+    "deadline_violation_fraction": 0.005347222222222222
+  },
+  {
+    "arm": "curriculum",
+    "policy": "mahdrl",
+    "weighted_time_average_aoi_s": 0.6798558797685883,
+    "final_cohort_pdr": 0.8931673221011284,
+    "mean_net_battery_j": -0.00032207812499926696,
+    "mean_stored_j": 8.88791897916124e-16,
+    "deadline_violation_fraction": 0.004131944444444444
+  }
+]

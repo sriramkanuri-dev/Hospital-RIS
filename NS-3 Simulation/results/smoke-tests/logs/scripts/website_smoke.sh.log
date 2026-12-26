@@ -1,0 +1,4 @@
+curl: (7) Failed to connect to 127.0.0.1:8501 after 0 ms: Could not connect to server
+curl: (7) Failed to connect to 127.0.0.1:8501 after 0 ms: Could not connect to server
+curl: (7) Failed to connect to 127.0.0.1:8501 after 0 ms: Could not connect to server
+[measure] website_smoke.sh: exit=0 wall=3.81s cpu=3.74s peakRSS=109.1MiB

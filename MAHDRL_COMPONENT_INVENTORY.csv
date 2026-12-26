@@ -1,0 +1,14 @@
+component_name,identifier,expected_count,configured_count,instantiated_count,position_dimensions,ward,patients,connections,source_path,evidence,status
+Hospital_Wards,W01-W11,11,11,11,12x6x3 m each,All,P001-P110,"BLE GWs, RF chargers",configs/version4/hospital_v4_5charger.json,MAHDRL_WARD_VERIFICATION.csv,PASS
+Patients_ICU,P101-P110,10,10,10,W11 (2x5 grid),W11,P101-P110,"BLE GW_PRI/BAK, RIS0/1, CHG0-4",wardrl/version4/channel_v4.py,MAHDRL_PATIENT_VERIFICATION.csv,PASS
+Patients_Normal,P001-P100,100,100,100,W01-W10 (2x5 grid),W01-W10,P001-P100,"BLE GW_PRI/BAK, CHG0-4",wardrl/version4/channel_v4.py,MAHDRL_PATIENT_VERIFICATION.csv,PASS
+BLE_Gateway_Primary,GW_PRI,11,11,11,"[1.0, 3.0, 2.8] m",W01-W11,10/ward,BLE 5.3 AFH,wardrl/version4/channel_v4.py,MAHDRL_GATEWAY_VERIFICATION.md,PASS
+BLE_Gateway_Backup,GW_BAK,11,11,11,"[11.0, 3.0, 2.8] m",W01-W11,10/ward,BLE 5.3 AFH warm-standby,wardrl/version4/env_v4.py,tests/test_event_consistent_failover.py,PASS
+RIS_Panel_0,RIS_0,1,1,1,"[6.0, 0.1, 2.1] m (16x32, 512 elem)",W11,P101-P110,2.44 GHz passive 2-bit,wardrl/version4/channel_v4.py,MAHDRL_RIS_VERIFICATION.md,PASS
+RIS_Panel_1,RIS_1,1,1,1,"[6.0, 5.9, 2.1] m (16x32, 512 elem)",W11,P101-P110,2.44 GHz passive 2-bit,wardrl/version4/channel_v4.py,MAHDRL_RIS_VERIFICATION.md,PASS
+RF_Chargers,CHG0-CHG4,5,5,5,"x=[1.8..10.2],y=3.0,z=1.9 m/ward",W01-W11,10/ward,2.40 GHz <=4W EIRP,configs/version4/hospital_v4_5charger.json,MAHDRL_RF_CHARGER_VERIFICATION.md,PASS
+Hybrid_MAHDRL_DDM,mahdrl-ddm-v4,1,1,1,DQN+DDPG+QMIX+Lagrangian,All 11,P001-P110,All 11 ward agents,wardrl/version4/mahdrl_ddm_v4.py,tests/test_constrained_hybrid.py,PASS
+Energy_Ledger,ledger_v4,1,1,1,Double-entry J,All,P001-P110,Harvest/Battery/Demand,wardrl/version4/energy_ledger_v4.py,tests/test_mahdrl_fixes.py,PASS
+BLE_Link_Layer,ble_v4,1,1,1,"37 ch AFH, 50 ms conn, 500 ms TO",All,P001-P110,Custom datasheet sim,wardrl/version4/ble_link_v4.py,MAHDRL_BLE_VERIFICATION.md,PASS
+Physical_Hardware_Bench,nRF52840/PPK2,1,0,0,N/A (NO_USB_SERIAL),Bench,N/A,Hardware measurement,PHYSICAL_HARDWARE_VERIFICATION/,NO_USB_SERIAL,NOT VERIFIED
+Bluetooth_SIG_Cert,SIG_QUAL,1,0,0,N/A,Protocol,N/A,Formal certification,N/A,Not performed,NOT VERIFIED

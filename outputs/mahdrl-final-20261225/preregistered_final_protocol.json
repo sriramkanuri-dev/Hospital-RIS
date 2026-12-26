@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-25",
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "episodes_per_seed": 150,
+  "final_eval_seeds": "99001-99030 (n=30, strictly independent)",
+  "fixes_applied": [
+    "Instantaneous ON-time RF power for Schottky rectenna efficiency (energy_ledger_v4.py)",
+    "Energy-aware minimum feasible charging duty projection (mahdrl_ddm_v4.py)",
+    "Huber critic loss + 0.1 reward scaling + pre/post-clip grad norm logging (mahdrl_ddm_v4.py)",
+    "Deadline-aware ICU stale-packet replacement + AFH retry frequency diversity (ble_link_v4.py)"
+  ]
+}

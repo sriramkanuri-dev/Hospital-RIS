@@ -1,0 +1,3 @@
+patient_id,generated,received,application_submitted,packet_cap_drops,data_mpdu_tx,data_mpdu_retries,mac_final_failed
+1,21,9,9,12,10,0,0
+2,21,9,9,12,10,0,0

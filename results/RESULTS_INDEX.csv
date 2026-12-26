@@ -1,0 +1,110 @@
+path,category,description,size_bytes,in_this_distribution
+outputs/ai-baselines-smoke-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,955477,no (research archive only)
+outputs/corrective-engineering-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,42953672,no (research archive only)
+outputs/dqn-ddm-correction-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,492975042,yes
+outputs/dqn-fix-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,23926549,no (research archive only)
+outputs/dqn-lr1e-4-150ep-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,283815258,no (research archive only)
+outputs/environment-restoration,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,1131382577,no (research archive only)
+outputs/failure-diagnosis-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,148345133,no (research archive only)
+outputs/final-research,historical,Earlier research output,592822328,yes
+outputs/guided-experiments-10000,historical-checkpoints,"Original hierarchical PPO runs (10,000 / 500 updates) and their checkpoints",1599808076,yes
+outputs/guided-experiments-500,historical-checkpoints,"Original hierarchical PPO runs (10,000 / 500 updates) and their checkpoints",9027918,yes
+outputs/issue02-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,176511834,no (research archive only)
+outputs/issue02-delivery-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,113914852,no (research archive only)
+outputs/issue03-failover-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,950085492,no (research archive only)
+outputs/issue04-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,811337039,no (research archive only)
+outputs/issue04-tpc-fix-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,257940972,no (research archive only)
+outputs/issue05-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,129081979,no (research archive only)
+outputs/issue05-retry-evidence-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,4791,no (research archive only)
+outputs/issue06-assoc-to-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128619708,no (research archive only)
+outputs/issue06-diag-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,10437110,no (research archive only)
+outputs/issue06-mbb-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128906426,no (research archive only)
+outputs/issue06-patient101-coverage-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,3642,no (research archive only)
+outputs/issue06-retry250-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128602903,no (research archive only)
+outputs/issue06-ris-stab-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128602498,no (research archive only)
+outputs/issue06-unassoc-500ms-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128642932,no (research archive only)
+outputs/issue06-unassoc-retry-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128627935,no (research archive only)
+outputs/issue07-patient101-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,8328,no (research archive only)
+outputs/issue08-decision-delay-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,4995,no (research archive only)
+outputs/issue09-allward-hyst-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128274979,no (research archive only)
+outputs/issue09-channel-isolation-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128427054,no (research archive only)
+outputs/issue09-closeout-regression-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,42971102,no (research archive only)
+outputs/issue09-final-attempt-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,127849428,no (research archive only)
+outputs/issue09-final-pass-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,127829726,no (research archive only)
+outputs/issue09-hyst15-parity-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128286060,no (research archive only)
+outputs/issue09-icu-assoc-diag-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,85399318,no (research archive only)
+outputs/issue09-icu-assoc-hold-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,127960637,no (research archive only)
+outputs/issue09-icu-mask-off-control-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,42728106,no (research archive only)
+outputs/issue09-icu-measured-hold-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,127962629,no (research archive only)
+outputs/issue09-icu-ris-hold-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,127987767,no (research archive only)
+outputs/issue09-icu-stay-phase-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,127966463,no (research archive only)
+outputs/issue09-matched-guard-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128349953,no (research archive only)
+outputs/issue09-measured-escape-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128278742,no (research archive only)
+outputs/issue09-measured-guard-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128340304,no (research archive only)
+outputs/issue09-normal-guard-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128355135,no (research archive only)
+outputs/issue09-ris-cooldown-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128542318,no (research archive only)
+outputs/issue09-ris-transition-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128413226,no (research archive only)
+outputs/issue09-safe-hyst15-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128315963,no (research archive only)
+outputs/issue09-tpc-age-s-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128284800,no (research archive only)
+outputs/issue09-tpc-boost-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128300769,no (research archive only)
+outputs/issue10-socket-replay-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,13516189,no (research archive only)
+outputs/issue11-backup-savings-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128579944,no (research archive only)
+outputs/issue11-backup-sleep-wake-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,4876,no (research archive only)
+outputs/issue11-energy-audit-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,2975,no (research archive only)
+outputs/issue11-phy-state-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,257459688,no (research archive only)
+outputs/issue11-rf-neutrality-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,133015,no (research archive only)
+outputs/issue12-final-validation-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128747222,no (research archive only)
+outputs/issue12-icu-stall-escape-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128719269,no (research archive only)
+outputs/issue12-independent-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,128760298,no (research archive only)
+outputs/issue12-resumed-final-regression-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,42953510,no (research archive only)
+outputs/issue12-stay-phase-fresh-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,386365124,no (research archive only)
+outputs/mahdrl-5hz-final-20261225,training+ablation,"Final 5 Hz training of the 15 checkpoints (5 algorithms x seeds 0-2, 150 episodes) and inference-time ablations (seeds 99801-99830)",46853054,yes
+outputs/mahdrl-consolidation-20261225,verification,"Consolidation inventory, pre/post checksums, numerical equivalence (1,560 episodes, 2,880 steps)",12839834,yes
+outputs/mahdrl-constrained-final-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,47020138,yes
+outputs/mahdrl-energy-300s-final-20261225,historical-energy,Intermediate energy-neutrality stage before the final protocol,32612,yes
+outputs/mahdrl-energy-neutrality-final-20261225,historical-energy,Intermediate energy-neutrality stage before the final protocol,30252,yes
+outputs/mahdrl-final-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,46163546,yes
+outputs/mahdrl-final-5hz-optimization-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,653297,yes
+outputs/mahdrl-final-corr-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,29323,yes
+outputs/mahdrl-final-figures-20261226,final-figures-data,Per-episode re-run of the frozen protocol (aggregates equal to the frozen JSON) and per-step traces used for the final figures,3981306,yes
+outputs/mahdrl-final-gap0093-20261225,final-validated,"Canonical final validation: 9 controllers, 300 s run, 11 scenarios, paired statistics (seeds 100801-100830)",740502,yes
+outputs/mahdrl-final-gate-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,28789,yes
+outputs/mahdrl-final-precision-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,738524,yes
+outputs/mahdrl-icu-aoi-final-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,21366,yes
+outputs/mahdrl-icu-aoi-gateway-correction-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,20854,yes
+outputs/mahdrl-issue03-approved-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,25617,yes
+outputs/mahdrl-issue04-final-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,686758,yes
+outputs/mahdrl-precision-final-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,737418,yes
+outputs/mahdrl-round1-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,23901935,yes
+outputs/mahdrl-round2-20261225,historical-final-stage,Intermediate MAHDRL stage superseded by mahdrl-final-gap0093-20261225,47722089,yes
+outputs/mahdrl-system-audit-20261225,verification,"System audit: topology, RF budget, gateway verification",299739,yes
+outputs/ns3-executable-repair-20261223,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,3976801,no (research archive only)
+outputs/ns3-gym-integration-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,42949912,no (research archive only)
+outputs/preliminary-training-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,8113414473,no (research archive only)
+outputs/professor-progress-doc-20261225,historical-document,Earlier progress document build (superseded by docs/MAHDRL_Complete_Project_Report.docx),9399030,no (research archive only)
+outputs/retraining-fixed-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,3005434593,no (research archive only)
+outputs/task0-single-ris-codebook-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,378057869,no (research archive only)
+outputs/task1-ba-debug-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,288841087,no (research archive only)
+outputs/task2-ddm-freshness-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,566872330,no (research archive only)
+outputs/task2b-ddm-micro-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,736084299,no (research archive only)
+outputs/task2c-ddm-rf-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,226570375,no (research archive only)
+outputs/task3-dqn-stability-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,298505393,no (research archive only)
+outputs/task4-final-validation-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,271723144,no (research archive only)
+outputs/training-diagnosis-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,9595,no (research archive only)
+outputs/training-readiness-20261224,historical-stage-A,Stage A (Wi-Fi/ns-3 era) engineering or training experiment,90442773,no (research archive only)
+outputs/v2-adaptive-20261225,historical-stage-B,Stage B (dual-RIS Wi-Fi) experiments,374127446,no (research archive only)
+outputs/v2-corrective-20261225,historical-stage-B,Stage B (dual-RIS Wi-Fi) experiments,2351050638,no (research archive only)
+outputs/v2-energy-redesign-20261225,historical-stage-B,Stage B (dual-RIS Wi-Fi) experiments,34509,no (research archive only)
+outputs/v2-energy-train-20261224,historical-stage-B,Stage B (dual-RIS Wi-Fi) experiments,1254515642,no (research archive only)
+outputs/v2-final-20261224,historical-stage-B,Stage B (dual-RIS Wi-Fi) experiments,458085057,no (research archive only)
+outputs/v2-final30-20261225,historical-stage-B,Stage B (dual-RIS Wi-Fi) experiments,10195510496,no (research archive only)
+outputs/v2-multiseed-20261224,historical-stage-B,Stage B (dual-RIS Wi-Fi) experiments,4375574369,no (research archive only)
+outputs/v2-publication-figures-20261224,historical-stage-B,Stage B (dual-RIS Wi-Fi) experiments,6457540,no (research archive only)
+outputs/v2-residual-20261225,historical-stage-B,Stage B (dual-RIS Wi-Fi) experiments,2694888812,no (research archive only)
+outputs/v3-reference-policies-20261225,historical-stage-C-D,Stage C/D BLE experiments preceding the final system,56872,no (research archive only)
+outputs/version2-20261224,historical-stage-B,Stage B (dual-RIS Wi-Fi) experiments,603529853,no (research archive only)
+outputs/version3-20261225,independent-simulation,Stage C BLE model incl. three-way ns-3 / C++17 / Python cross-check (seeds 97421-97450),30178311,no (research archive only)
+outputs/version4-20261225,historical-stage-C-D,Stage C/D BLE experiments preceding the final system,49507556,yes
+NS-3 Simulation/results,independent-simulation,ns-3.44 packet-level results (stage A Wi-Fi model),38513963,yes
+PHYSICAL_HARDWARE_VERIFICATION,hardware-software-verification,"Firmware builds, Renode emulation, host C++ emulation; no physical bench measurements",8589662000,yes
+hardware,hardware-software-verification,"Firmware source (ESP32-C3 backup radio, stage C firmware)",36237357,yes

@@ -1,0 +1,26 @@
+{
+  "version": "4.0",
+  "preregistered_date": "2026-12-25",
+  "training_scenario": "combined_worst_case",
+  "training_seeds": [0, 1, 2],
+  "episodes_per_seed": 150,
+  "episode_duration_s": 30.0,
+  "checkpoint_every_episodes": 10,
+  "eval_seeds": "98001-98030",
+  "eval_seed_count": 30,
+  "disjoint_from_historical": "Disjoint from V1/V2/V3 seeds (901-913, 97301-97450)",
+  "statistical_tests": {
+    "paired_test": "Wilcoxon signed-rank (two-sided)",
+    "effect_size": "paired Cohen's d",
+    "ci": "95% percentile bootstrap (2000 resamples)",
+    "multiple_comparison": "Holm-Bonferroni"
+  },
+  "acceptance_thresholds": {
+    "icu_peak_aoi_s": 0.5,
+    "icu_pdr_min": 0.999,
+    "tx_power_cap_dbm": 17.0,
+    "ledger_residual_j_max": 1e-9,
+    "rf_exposure_wm2_max": 10.0,
+    "all_patients_neutral_target": 110
+  }
+}

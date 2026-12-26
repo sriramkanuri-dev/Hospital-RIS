@@ -1,0 +1,18 @@
+date: 2026-12-12T04:39:01+05:30
+Linux ideapad-lenovo-ideapadslim 7.3.6-17-omarchy #1 SMP PREEMPT_DYNAMIC Wed, 09 Dec 2026 04:34:39 +0000 x86_64 GNU/Linux
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 7735HS with Radeon Graphics
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+CPU(s) scaling MHz:                      73%
+CPU max MHz:                             4830.6001
+CPU min MHz:                             407.4000
+               total        used        free      shared  buff/cache   available
+Mem:     15177854976  7315238912   352182272   862085120  9270059008  7862616064
+Swap:     7588540416           0  7588540416
+Python 3.11.18
+torch 2.7.1+cpu cuda False
+numpy 1.26.4
+ns3 3.44.post0
+g++ (GCC) 16.2.1 20260810
+9d55b6b9093138ba1290b902117817d773718539

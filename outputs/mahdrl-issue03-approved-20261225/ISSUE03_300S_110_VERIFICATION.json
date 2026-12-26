@@ -1,0 +1,17 @@
+{
+  "fix": "Energy-deficit-aware ICU TX cap <= 0 dBm when sinr_min >= 14 dB + immediate duty=0.90 when infeasible",
+  "eval_seeds": "100401-100430 (300s, all 3 MAHDRL seeds, 9,900 patient-seeds)",
+  "mahdrl_ddm_v4": {
+    "n_episodes": 90,
+    "mean_return": -787.9852,
+    "avg_neutral": 109.98,
+    "min_neutral": 109,
+    "neg_obs": 2,
+    "icu_violations": 0,
+    "mean_icu_pdr": 0.999087,
+    "total_unserved_j": 0.0,
+    "max_ledger_residual_j": 2.0179413695586845e-12,
+    "rf_exposure_max_wm2": 0.2018
+  },
+  "elapsed_s": 142.45
+}

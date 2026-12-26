@@ -1,0 +1,10 @@
+channel 0: 2560 rows; first 9 columns identical to recorded historical CSV: True; extra column: ['tx_power_dbm']
+channel 1: 2561 rows; first 9 columns identical to recorded historical CSV: True; extra column: ['tx_power_dbm']
+channel 2: 1920 rows; first 9 columns identical to recorded historical CSV: True; extra column: ['tx_power_dbm']
+generated: recorded 3520 now 3520
+received: recorded 3518 now 3518
+pdr: recorded 0.9994318181818181 now 0.9994318181818181
+mean_aoi_s: recorded 0.1284856049 now 0.1284856049
+mac_failed_data_attempts: recorded 519 now 519
+mac_final_data_failures: recorded 24 now 24
+mean_rx_sinr_linear: recorded None (not exported then); now 2870.532802987321 (data frames at the associated AP only)

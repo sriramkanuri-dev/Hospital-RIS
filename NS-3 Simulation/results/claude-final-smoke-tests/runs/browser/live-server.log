@@ -1,0 +1,36 @@
+INFO:     Started server process [201620]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:56540 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53444 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56554 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56554 - "GET /assets/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56564 - "GET /assets/animation.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56568 - "GET /api/events?view=animation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56580 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56580 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56580 - "POST /api/control/start HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56580 - "POST /api/power/mains HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34926 - "POST /api/power/mains HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34926 - "POST /api/failure HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34926 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34926 - "POST /api/failure HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41850 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41850 - "GET /assets/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41856 - "GET /assets/command.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41850 - "GET /api/events?view=command HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41856 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60654 - "GET /api/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60654 - "GET /api/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60654 - "GET /api/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60654 - "POST /api/control/stop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60654 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60654 - "POST /api/control/start HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60654 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60654 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60654 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60654 - "GET /api/state HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [201620]

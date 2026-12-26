@@ -1,0 +1,45 @@
+{
+ "benchmark": "Nemotron fixed 17 dBm, 250 ms, seeds 8811-8813, 8 s, control interval 0.5 s",
+ "rows": [
+  {
+   "seed": 8811,
+   "recorded_generated": 3520,
+   "recorded_received": 3517,
+   "recorded_weighted_aoi_s": 0.12814913040404147,
+   "reproduced_generated": 3520,
+   "reproduced_received": 3519,
+   "reproduced_weighted_aoi_s": 0.12805217246128317
+  },
+  {
+   "seed": 8812,
+   "recorded_generated": 3520,
+   "recorded_received": 3512,
+   "recorded_weighted_aoi_s": 0.12833387739628507,
+   "reproduced_generated": 3520,
+   "reproduced_received": 3518,
+   "reproduced_weighted_aoi_s": 0.12813271783046326
+  },
+  {
+   "seed": 8813,
+   "recorded_generated": 3520,
+   "recorded_received": 3515,
+   "recorded_weighted_aoi_s": 0.12823889006367228,
+   "reproduced_generated": 3520,
+   "reproduced_received": 3514,
+   "reproduced_weighted_aoi_s": 0.12826014938120497
+  }
+ ],
+ "recorded_pooled": {
+  "generated": 10560,
+  "received": 10544,
+  "pdr": 0.9984848484848485,
+  "weighted_aoi_s_mean": 0.12824063262133292
+ },
+ "reproduced_pooled": {
+  "generated": 10560,
+  "received": 10551,
+  "pdr": 0.9991477272727273,
+  "weighted_aoi_s_mean": 0.12814834655765048
+ },
+ "note": "Differences come from two corrections: D11 (the recorded runs lacked the sensor-0/sensor-1 path loss in each channel group) and D13 (the recorded runs also retuned every access point to the 17 dBm action; APs now keep the configured 16.99 dBm). The two effects were not separated."
+}

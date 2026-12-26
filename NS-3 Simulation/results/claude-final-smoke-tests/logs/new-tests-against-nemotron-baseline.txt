@@ -1,0 +1,17 @@
+E       assert (8 > 0 and 0 == 8)
+E           TypeError: StreamingAoI.update() got an unexpected keyword argument 'expected_stations'
+E       assert [1.25, 2.5] == [1.0, 2.0]
+E         
+E         At index 0 diff: 1.25 != 1.0
+E         Use -v to get more diff
+E       KeyError: 'ap_tx_power_dbm'
+FAILED NS-3 Simulation/tests/test_integrated.py::test_first_geometry_edge_line_is_applied
+FAILED NS-3 Simulation/tests/test_integrated.py::test_streaming_aoi_defers_late_receptions_exactly_like_summarize
+FAILED NS-3 Simulation/tests/test_integrated.py::test_closed_loop_default_clock_reproduces_historical_epoch_horizon
+FAILED NS-3 Simulation/tests/test_integrated.py::test_sensor_power_action_leaves_access_points_at_configured_power
+4 failed, 18 deselected in 0.88s
+Nemotron StreamingAoI vs summarize, reception at 2.1 s after the 2.0 s horizon:
+  received  stream=2 summarize=3
+  mean AoI  stream=0.831000 summarize=0.831000
+E           KeyError: 'ward'
+1 failed, 23 deselected in 1.08s

@@ -1,0 +1,13 @@
+geometry_prior_enabled True packet_options 0 joint_control False
+training observe() at t=0        [(7, 1.0, 1.0, None)]
+all patients 100 % loss          [(7, 1.0, 1.0, None)]
+all ages at 5x deadline          [(7, 1.0, 1.0, None)]
+all batteries near empty         [(7, 1.0, 1.0, None)]
+queues full, zero SINR           [(7, 1.0, 1.0, None)]
+current code 0 in every ward     [(7, 1.0, 1.0, None)]
+no prior | training observe() at t=0 [(7, 1.0, 1.0, None)]
+no prior | all patients 100 % loss [(7, 1.0, 1.0, None)]
+no prior | all ages at 5x deadline [(7, 1.0, 1.0, None)]
+no prior | all batteries near empty [(7, 1.0, 1.0, None)]
+no prior | queues full, zero SINR  [(7, 1.0, 1.0, None)]
+no prior | current code 0 in every ward [(7, 1.0, 1.0, None)]

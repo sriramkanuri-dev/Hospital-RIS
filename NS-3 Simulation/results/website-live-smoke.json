@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "8501_page": true,
+    "8502_page": true,
+    "live_ns3_source": true,
+    "actual_packet_counts": true,
+    "live_controller_label": true,
+    "separate_energy_label": true
+  },
+  "packet_replay": {
+    "source": "live ns-3 epoch events",
+    "clock_s": 6.0,
+    "generated": 2640,
+    "received": 2618,
+    "pdr": 0.9916666666666667,
+    "goodput_bps": 446805.3333333333,
+    "controller": "heuristic",
+    "epoch": 2,
+    "mean_rx_sinr_linear": 7562.749154248487,
+    "rx_sinr_samples": 14705,
+    "mac_failed_data_attempts": 567,
+    "mac_final_data_failures": 33
+  }
+}

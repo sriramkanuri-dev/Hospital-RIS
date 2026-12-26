@@ -1,0 +1,301 @@
+[
+  {
+    "file": "NS-3 Simulation/build/canonical-task10/SHA256SUMS",
+    "entries": 17,
+    "ok_before": 17,
+    "ok_after": 17,
+    "newly_broken": [],
+    "broken_before_and_after": []
+  },
+  {
+    "file": "PHYSICAL_HARDWARE_VERIFICATION/BUILD_SHA256SUMS",
+    "entries": 10,
+    "ok_before": 10,
+    "ok_after": 10,
+    "newly_broken": [],
+    "broken_before_and_after": []
+  },
+  {
+    "file": "PHYSICAL_HARDWARE_VERIFICATION/SHA256SUMS",
+    "entries": 7,
+    "ok_before": 7,
+    "ok_after": 7,
+    "newly_broken": [],
+    "broken_before_and_after": []
+  },
+  {
+    "file": "archive/pre-consolidation-20261225/SHA256SUMS",
+    "entries": 6,
+    "ok_before": 0,
+    "ok_after": 6,
+    "newly_broken": [],
+    "broken_before_and_after": []
+  },
+  {
+    "file": "outputs/final-research/remaining-issues-resolution/task9-icu-mbb-20261220T233936Z/SHA256SUMS-task9.txt",
+    "entries": 8,
+    "ok_before": 6,
+    "ok_after": 6,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "NS-3 Simulation/src/hospital_ns3/persistent_hospital.py",
+      "NS-3 Simulation/tests/test_task9_association_options.py"
+    ]
+  },
+  {
+    "file": "outputs/final-research/remaining-issues-resolution/task9-icu-mbb-20261220T233936Z/baseline-snapshot/SHA256SUMS",
+    "entries": 4,
+    "ok_before": 2,
+    "ok_after": 2,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "outputs/final-research/remaining-issues-resolution/task9-icu-mbb-20261220T233936Z/baseline-snapshot/hospital-ns3",
+      "outputs/final-research/remaining-issues-resolution/task9-icu-mbb-20261220T233936Z/baseline-snapshot/hospital-ns3.cc"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-5hz-final-20261225/SHA256SUMS",
+    "entries": 10,
+    "ok_before": 5,
+    "ok_after": 5,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "wardrl/version4/env_v4.py",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_FINAL_STATUS.csv",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md",
+      "MAHDRL_Project_Work_Done_and_Results.docx"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-constrained-final-20261225/SHA256SUMS",
+    "entries": 11,
+    "ok_before": 5,
+    "ok_after": 5,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "wardrl/version4/mahdrl_ddm_v4.py",
+      "wardrl/version4/env_v4.py",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_FINAL_STATUS.csv",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md",
+      "MAHDRL_Project_Work_Done_and_Results.docx"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-energy-300s-final-20261225/SHA256SUMS",
+    "entries": 10,
+    "ok_before": 7,
+    "ok_after": 7,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_FINAL_STATUS.csv",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-energy-neutrality-final-20261225/SHA256SUMS",
+    "entries": 9,
+    "ok_before": 5,
+    "ok_after": 5,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "outputs/mahdrl-energy-neutrality-final-20261225/LONG_DURATION_ENERGY_VALIDATION.md",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_FINAL_STATUS.csv",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-final-5hz-optimization-20261225/SHA256SUMS",
+    "entries": 10,
+    "ok_before": 3,
+    "ok_after": 3,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "wardrl/version4/mahdrl_ddm_v4.py",
+      "wardrl/version4/env_v4.py",
+      "tests/test_icu_tx_seed_consistency.py",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_FINAL_STATUS.csv",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md",
+      "MAHDRL_Project_Work_Done_and_Results.docx"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-final-corr-20261225/SHA256SUMS",
+    "entries": 6,
+    "ok_before": 3,
+    "ok_after": 3,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "wardrl/version4/mahdrl_ddm_v4.py",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-final-gap0093-20261225/SHA256SUMS",
+    "entries": 16,
+    "ok_before": 16,
+    "ok_after": 16,
+    "newly_broken": [],
+    "broken_before_and_after": []
+  },
+  {
+    "file": "outputs/mahdrl-final-gate-20261225/SHA256SUMS",
+    "entries": 8,
+    "ok_before": 4,
+    "ok_after": 4,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "wardrl/version4/env_v4.py",
+      "wardrl/version4/mahdrl_ddm_v4.py",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-final-precision-20261225/SHA256SUMS",
+    "entries": 16,
+    "ok_before": 11,
+    "ok_after": 11,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "wardrl/version4/mahdrl_ddm_v4.py",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_FINAL_STATUS.csv",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md",
+      "MAHDRL_Project_Work_Done_and_Results.docx"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-icu-aoi-final-20261225/SHA256SUMS",
+    "entries": 9,
+    "ok_before": 6,
+    "ok_after": 6,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "wardrl/version4/env_v4.py",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-icu-aoi-gateway-correction-20261225/SHA256SUMS",
+    "entries": 12,
+    "ok_before": 8,
+    "ok_after": 8,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "wardrl/version4/channel_v4.py",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_FINAL_STATUS.csv",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-issue03-approved-20261225/SHA256SUMS",
+    "entries": 12,
+    "ok_before": 8,
+    "ok_after": 8,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "wardrl/version4/mahdrl_ddm_v4.py",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_FINAL_STATUS.csv",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-issue04-final-20261225/SHA256SUMS",
+    "entries": 13,
+    "ok_before": 8,
+    "ok_after": 8,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "wardrl/version4/mahdrl_ddm_v4.py",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_FINAL_STATUS.csv",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md",
+      "MAHDRL_Project_Work_Done_and_Results.docx"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-precision-final-20261225/SHA256SUMS",
+    "entries": 10,
+    "ok_before": 4,
+    "ok_after": 4,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "wardrl/version4/mahdrl_ddm_v4.py",
+      "wardrl/version4/env_v4.py",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md",
+      "MAHDRL_FINAL_STATUS.csv",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md",
+      "MAHDRL_Project_Work_Done_and_Results.docx"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-round1-20261225/SHA256SUMS",
+    "entries": 7,
+    "ok_before": 5,
+    "ok_after": 5,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "MAHDRL_Project_Work_Done_and_Results.docx",
+      "MAHDRL_FINAL_ACCEPTANCE_AUDIT.md"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-round2-20261225/SHA256SUMS",
+    "entries": 7,
+    "ok_before": 5,
+    "ok_after": 5,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "configs/version4/hospital_v4_5charger.json",
+      "MAHDRL_Project_Work_Done_and_Results.docx"
+    ]
+  },
+  {
+    "file": "outputs/mahdrl-system-audit-20261225/SHA256SUMS",
+    "entries": 13,
+    "ok_before": 11,
+    "ok_after": 11,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "MAHDRL_GATEWAY_VERIFICATION.md",
+      "MAHDRL_IEEE_EVIDENCE_INDEX.md"
+    ]
+  },
+  {
+    "file": "outputs/task1-ba-debug-20261224/pre-fix-backup/SHA256SUMS",
+    "entries": 17,
+    "ok_before": 14,
+    "ok_after": 14,
+    "newly_broken": [],
+    "broken_before_and_after": [
+      "/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/NS-3 Simulation/src/cpp/hospital-ns3-task10.cc",
+      "/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/NS-3 Simulation/build/canonical-task10/hospital-ns3",
+      "/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/outputs/environment-restoration/ns3-clean-copied-source-20261223T/source/build/lib/libns3.44-wifi.so"
+    ]
+  },
+  {
+    "file": "outputs/version3-20261225/BASELINE_V1_V2_SHA256SUMS",
+    "entries": 5,
+    "ok_before": 5,
+    "ok_after": 5,
+    "newly_broken": [],
+    "broken_before_and_after": []
+  },
+  {
+    "file": "outputs/version4-20261225/original_task387_snapshot/SHA256SUMS",
+    "entries": 6,
+    "ok_before": 6,
+    "ok_after": 6,
+    "newly_broken": [],
+    "broken_before_and_after": []
+  }
+]

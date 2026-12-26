@@ -1,0 +1,27 @@
+{
+  "mode": "live",
+  "seconds": 60.0,
+  "startup_to_first_page_s": 0.5238703599970904,
+  "requests": 390,
+  "errors": 0,
+  "latency_ms": {
+    "8501": {
+      "p50": 26.068676997965667,
+      "p95": 36.04762599570677,
+      "max": 60.29567399673397
+    },
+    "8502": {
+      "p50": 23.828514000342693,
+      "p95": 33.9213719998952,
+      "max": 48.89252000430133
+    }
+  },
+  "rss_mib_start": 80.90234375,
+  "rss_mib_end": 82.77734375,
+  "rss_mib_max": 82.77734375,
+  "rss_mib_second_half_range": 0.125,
+  "mean_cpu_percent_one_core": 22.81948750127917,
+  "simulator_running_at_end": true,
+  "sim_time_end_s": 6.0,
+  "server_exit_code": -15
+}

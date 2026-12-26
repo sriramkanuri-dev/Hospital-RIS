@@ -1,0 +1,212 @@
+[
+  {
+    "algo": "dqn",
+    "seed": 0,
+    "episodes": 150,
+    "elapsed_s": 288.83,
+    "mean_last_20": -94.1082,
+    "best_ep_reward": -91.6734,
+    "last_metrics": {
+      "dqn_loss": 0.334259,
+      "dqn_grad_norm": 1.788514
+    }
+  },
+  {
+    "algo": "dqn",
+    "seed": 2,
+    "episodes": 150,
+    "elapsed_s": 309.21,
+    "mean_last_20": -93.4783,
+    "best_ep_reward": -90.6687,
+    "last_metrics": {
+      "dqn_loss": 0.306434,
+      "dqn_grad_norm": 2.169678
+    }
+  },
+  {
+    "algo": "dqn",
+    "seed": 1,
+    "episodes": 150,
+    "elapsed_s": 314.56,
+    "mean_last_20": -95.5215,
+    "best_ep_reward": -91.7443,
+    "last_metrics": {
+      "dqn_loss": 0.316719,
+      "dqn_grad_norm": 1.970533
+    }
+  },
+  {
+    "algo": "dueling-per-dqn",
+    "seed": 0,
+    "episodes": 150,
+    "elapsed_s": 321.05,
+    "mean_last_20": -96.8999,
+    "best_ep_reward": -93.9073,
+    "last_metrics": {
+      "dqn_loss": 0.018718,
+      "dqn_grad_norm": 1.877372
+    }
+  },
+  {
+    "algo": "ddpg",
+    "seed": 0,
+    "episodes": 150,
+    "elapsed_s": 323.99,
+    "mean_last_20": -88.7177,
+    "best_ep_reward": -86.7835,
+    "last_metrics": {
+      "ddpg_critic_loss": 0.121138,
+      "ddpg_actor_loss": 21.980499,
+      "ddpg_critic_grad_norm": 33.348987,
+      "ddpg_actor_grad_norm": 0.261406
+    }
+  },
+  {
+    "algo": "ddpg",
+    "seed": 1,
+    "episodes": 150,
+    "elapsed_s": 325.39,
+    "mean_last_20": -88.1303,
+    "best_ep_reward": -87.102,
+    "last_metrics": {
+      "ddpg_critic_loss": 0.063425,
+      "ddpg_actor_loss": 22.18444,
+      "ddpg_critic_grad_norm": 11.960801,
+      "ddpg_actor_grad_norm": 0.290413
+    }
+  },
+  {
+    "algo": "qmix",
+    "seed": 1,
+    "episodes": 150,
+    "elapsed_s": 333.09,
+    "mean_last_20": -94.5285,
+    "best_ep_reward": -92.754,
+    "last_metrics": {
+      "dqn_loss": 0.011304,
+      "dqn_grad_norm": 2.224894
+    }
+  },
+  {
+    "algo": "ddpg",
+    "seed": 2,
+    "episodes": 150,
+    "elapsed_s": 338.56,
+    "mean_last_20": -89.3128,
+    "best_ep_reward": -86.9608,
+    "last_metrics": {
+      "ddpg_critic_loss": 0.169372,
+      "ddpg_actor_loss": 21.37283,
+      "ddpg_critic_grad_norm": 40.227104,
+      "ddpg_actor_grad_norm": 0.308433
+    }
+  },
+  {
+    "algo": "qmix",
+    "seed": 0,
+    "episodes": 150,
+    "elapsed_s": 348.59,
+    "mean_last_20": -93.2399,
+    "best_ep_reward": -91.4467,
+    "last_metrics": {
+      "dqn_loss": 0.009134,
+      "dqn_grad_norm": 1.850804
+    }
+  },
+  {
+    "algo": "qmix",
+    "seed": 2,
+    "episodes": 150,
+    "elapsed_s": 361.07,
+    "mean_last_20": -94.3242,
+    "best_ep_reward": -92.8621,
+    "last_metrics": {
+      "dqn_loss": 0.010558,
+      "dqn_grad_norm": 2.884223
+    }
+  },
+  {
+    "algo": "dueling-per-dqn",
+    "seed": 1,
+    "episodes": 150,
+    "elapsed_s": 250.13,
+    "mean_last_20": -95.9224,
+    "best_ep_reward": -93.8378,
+    "last_metrics": {
+      "dqn_loss": 0.01604,
+      "dqn_grad_norm": 1.841509
+    }
+  },
+  {
+    "algo": "dueling-per-dqn",
+    "seed": 2,
+    "episodes": 150,
+    "elapsed_s": 249.6,
+    "mean_last_20": -95.718,
+    "best_ep_reward": -92.1417,
+    "last_metrics": {
+      "dqn_loss": 0.029873,
+      "dqn_grad_norm": 3.5987
+    }
+  },
+  {
+    "algo": "mahdrl-ddm-v4",
+    "seed": 1,
+    "episodes": 150,
+    "elapsed_s": 370.28,
+    "mean_last_20": -98.3169,
+    "best_ep_reward": -96.5961,
+    "last_metrics": {
+      "dqn_loss": 0.012858,
+      "ddpg_critic_loss": 0.000279,
+      "ddpg_actor_loss": 1.861047,
+      "dqn_grad_norm": 0.732584,
+      "mixer_grad_norm": 1.56464,
+      "ddpg_critic_grad_norm": 0.052597,
+      "ddpg_critic_grad_norm_post_clip": 0.052597,
+      "ddpg_actor_grad_norm": 0.032533,
+      "lambda_icu": 0.541146,
+      "lambda_energy": 5.0
+    }
+  },
+  {
+    "algo": "mahdrl-ddm-v4",
+    "seed": 2,
+    "episodes": 150,
+    "elapsed_s": 378.81,
+    "mean_last_20": -97.1432,
+    "best_ep_reward": -95.1763,
+    "last_metrics": {
+      "dqn_loss": 0.01913,
+      "ddpg_critic_loss": 0.000246,
+      "ddpg_actor_loss": 2.549776,
+      "dqn_grad_norm": 0.852889,
+      "mixer_grad_norm": 3.779658,
+      "ddpg_critic_grad_norm": 0.071607,
+      "ddpg_critic_grad_norm_post_clip": 0.071607,
+      "ddpg_actor_grad_norm": 0.026039,
+      "lambda_icu": 0.967513,
+      "lambda_energy": 5.0
+    }
+  },
+  {
+    "algo": "mahdrl-ddm-v4",
+    "seed": 0,
+    "episodes": 150,
+    "elapsed_s": 396.82,
+    "mean_last_20": -98.6565,
+    "best_ep_reward": -97.1225,
+    "last_metrics": {
+      "dqn_loss": 0.016135,
+      "ddpg_critic_loss": 0.000104,
+      "ddpg_actor_loss": 2.446048,
+      "dqn_grad_norm": 0.748136,
+      "mixer_grad_norm": 3.009779,
+      "ddpg_critic_grad_norm": 0.0415,
+      "ddpg_critic_grad_norm_post_clip": 0.0415,
+      "ddpg_actor_grad_norm": 0.014328,
+      "lambda_icu": 0.320359,
+      "lambda_energy": 5.0
+    }
+  }
+]

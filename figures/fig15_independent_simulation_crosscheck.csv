@@ -1,0 +1,13 @@
+metric,implementation,value
+retransmissions,ns-3.44,3706
+retransmissions,C++17,3738
+retransmissions,Python,3444
+icu_harv_med_uw,ns-3.44,499.45
+icu_harv_med_uw,C++17,493.6
+icu_harv_med_uw,Python,503.29
+icu_cons_med_uw,ns-3.44,232.05
+icu_cons_med_uw,C++17,232.05
+icu_cons_med_uw,Python,232.05
+max_icu_peak_s,ns-3.44,0.16
+max_icu_peak_s,C++17,0.16
+max_icu_peak_s,Python,0.16

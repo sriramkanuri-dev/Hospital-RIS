@@ -1,0 +1,174 @@
+{
+  "mode": "ns3-epoch-closed-loop",
+  "controller": "fixed",
+  "epoch": 0,
+  "time_s": 1.0,
+  "stations": 2,
+  "generated": 8,
+  "received": 8,
+  "pdr": 1.0,
+  "mean_aoi_s": 0.117636468675,
+  "priority_weighted_aoi_s": 0.11254129312499996,
+  "maximum_aoi_s": 0.250374976,
+  "mean_delay_s": 0.00158489874999998,
+  "goodput_bps": 8192.0,
+  "mean_rx_sinr_linear": 22958.44128,
+  "rx_sinr_samples": 18,
+  "mac_failed_data_attempts": 1,
+  "mac_final_data_failures": 0,
+  "energy": {
+    "duration_s": 1.0,
+    "sensor_energy_spent_j": 0.0034509999999999996,
+    "battery_energy_stored_j": 4.523075026316884e-12,
+    "net_energy_j": -0.0034509999954769246,
+    "energy_unserved_j": 0.0,
+    "conservation_residual_j": 4.765285388508289e-15
+  },
+  "battery_metrics": [
+    {
+      "patient_id": 1,
+      "generated_packets": 4,
+      "received_packets": 4,
+      "energy_spent_j": 0.0017254999999999998,
+      "rf_received_w": 2.460078789728524e-07,
+      "dc_power_w": 5.0825475509953945e-12,
+      "energy_stored_j": 2.1956605420300105e-12,
+      "battery_before_j": 32.0,
+      "battery_after_j": 31.998274500002196,
+      "capacity_clipped_j": 0.0,
+      "energy_unserved_j": 0.0
+    },
+    {
+      "patient_id": 2,
+      "generated_packets": 4,
+      "received_packets": 4,
+      "energy_spent_j": 0.0017254999999999998,
+      "rf_received_w": 2.5620174380454773e-07,
+      "dc_power_w": 5.387533528441836e-12,
+      "energy_stored_j": 2.3274144842868733e-12,
+      "battery_before_j": 32.0,
+      "battery_after_j": 31.99827450000233,
+      "capacity_clipped_j": 0.0,
+      "energy_unserved_j": 0.0
+    }
+  ],
+  "events": [
+    {
+      "time_s": 0.008809311999999903,
+      "ward": 1,
+      "bed": 1,
+      "kind": "packet",
+      "delivered": true,
+      "generation_s": 0.0,
+      "evidence": "live ns-3 packet event",
+      "sequence": 0
+    },
+    {
+      "time_s": 0.11414205200000005,
+      "ward": 1,
+      "bed": 2,
+      "kind": "packet",
+      "delivered": true,
+      "generation_s": 0.11250000000000004,
+      "evidence": "live ns-3 packet event",
+      "sequence": 0
+    },
+    {
+      "time_s": 0.250374976,
+      "ward": 1,
+      "bed": 1,
+      "kind": "packet",
+      "delivered": true,
+      "generation_s": 0.25,
+      "evidence": "live ns-3 packet event",
+      "sequence": 1
+    },
+    {
+      "time_s": 0.3628729660000001,
+      "ward": 1,
+      "bed": 2,
+      "kind": "packet",
+      "delivered": true,
+      "generation_s": 0.36250000000000004,
+      "evidence": "live ns-3 packet event",
+      "sequence": 1
+    },
+    {
+      "time_s": 0.500372976,
+      "ward": 1,
+      "bed": 1,
+      "kind": "packet",
+      "delivered": true,
+      "generation_s": 0.5,
+      "evidence": "live ns-3 packet event",
+      "sequence": 2
+    },
+    {
+      "time_s": 0.612870966,
+      "ward": 1,
+      "bed": 2,
+      "kind": "packet",
+      "delivered": true,
+      "generation_s": 0.6125,
+      "evidence": "live ns-3 packet event",
+      "sequence": 2
+    },
+    {
+      "time_s": 0.7503689760000001,
+      "ward": 1,
+      "bed": 1,
+      "kind": "packet",
+      "delivered": true,
+      "generation_s": 0.75,
+      "evidence": "live ns-3 packet event",
+      "sequence": 3
+    },
+    {
+      "time_s": 0.8628669659999999,
+      "ward": 1,
+      "bed": 2,
+      "kind": "packet",
+      "delivered": true,
+      "generation_s": 0.8625,
+      "evidence": "live ns-3 packet event",
+      "sequence": 3
+    }
+  ],
+  "patient_metrics": [
+    {
+      "id": 1,
+      "priority": "normal",
+      "mean_aoi_s": 0.12527923200000002,
+      "peak_aoi_s": 0.250374976,
+      "pdr": 1.0,
+      "offered": 4,
+      "received": 4,
+      "goodput_bps": 4096.0
+    },
+    {
+      "id": 2,
+      "priority": "moderate",
+      "mean_aoi_s": 0.10999370534999996,
+      "peak_aoi_s": 0.25037296600000003,
+      "pdr": 1.0,
+      "offered": 4,
+      "received": 4,
+      "goodput_bps": 4096.0
+    }
+  ],
+  "energy_source": "ngspice-calibrated Python RF/PMU ledger; ns-3 packet counts drive variable sensor costs",
+  "controller_observation_source": "actual ns-3 packet event replay",
+  "control_next_epoch": {
+    "sampling_interval_s": 0.25,
+    "sampling_intervals_s": {},
+    "ris_code": -1,
+    "ris_codes": {},
+    "association_mode": "balanced",
+    "association_modes": {},
+    "ris_objective": "minimax",
+    "charging_fraction": 0.6,
+    "charging_fractions": {},
+    "controller_source": "fixed baseline"
+  },
+  "state_reset_boundary": "ns-3 Wi-Fi/MAC state resets at epoch boundary"
+}

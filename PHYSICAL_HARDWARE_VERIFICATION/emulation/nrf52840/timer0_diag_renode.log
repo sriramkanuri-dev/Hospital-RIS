@@ -1,0 +1,17 @@
+[12:29:31.3572] [INFO] Loaded monitor commands from: /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/renode/scripts/monitor.py
+[0mRenode, version 1.17.1 (1.17.1+20261123gite91f8232b)
+
+[91m(monitor) [0minclude @/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HA RDWARE_VERIFICATION/emulation/nrf52840/run_timer0_diag.resc
+[12:29:31.3945] [INFO] Including script(s): /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/emulation/nrf52840/run_timer0_diag.resc
+[12:29:31.4091] [INFO] System bus created.
+[12:29:32.0419] [INFO] sysbus: Loading block of 808 bytes length at 0x0.
+[12:29:32.0498] [INFO] sysbus: Loading block of 132 bytes length at 0x328.
+[12:29:32.1052] [INFO] Old file /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/emulation/nrf52840/timer0_diag_uart.txt moved to /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/emulation/nrf52840/timer0_diag_uart.txt.1
+[12:29:32.1738] [INFO] cpu: Guessing VectorTableOffset value to be 0x0.
+[12:29:32.1813] [INFO] cpu: Setting initial values: PC = 0x171, SP = 0x20040000.
+[12:29:32.1836] [INFO] mahdrl-timer0-diag: Machine started.
+[12:29:32.2158] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x3.
+[12:29:32.2163] [WARNING] timer0: Unhandled read from offset 0x508 (BitMode).
+[12:29:32.6971] [INFO] mahdrl-timer0-diag: Machine paused.
+[92mR[0m[92me[0m[92mn[0m[92mo[0m[92md[0m[92me[0m[92m [0m[92mi[0m[92ms[0m[92m [0m[92mq[0m[92mu[0m[92mi[0m[92mt[0m[92mt[0m[92mi[0m[92mn[0m[92mg[0m[92m[0m[92m
+[0m[92m[0m[0m[0m[12:29:32.7204] [INFO] mahdrl-timer0-diag: Disposed.

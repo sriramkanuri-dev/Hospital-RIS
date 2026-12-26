@@ -1,0 +1,9 @@
+{
+  "reference": "outputs/mahdrl-consolidation-20261225/pre/FINAL_VALIDATION_100801.json",
+  "candidate": "outputs/mahdrl-consolidation-20261225/post/FINAL_VALIDATION.json",
+  "fields_compared": 350,
+  "fields_ok": 350,
+  "fields_bitwise_identical": 350,
+  "max_abs_diff_unrounded": 0.0,
+  "differences": []
+}

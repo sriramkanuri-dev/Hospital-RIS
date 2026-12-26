@@ -1,0 +1,52 @@
+{
+ "scenario": "seed 1603, 8 s, 0.25 s sampling, 110 sensors, reflected RIS, persistent concurrent ns-3",
+ "python_model_reference": {
+  "j_per_offered_packet": 0.00014563701465252982,
+  "mean_tx_power_scale": 0.13106437386861333,
+  "source": "results/smoke-tests/metrics/energy-ledger-comparison.json (earlier smoke test)"
+ },
+ "persistent": {
+  "receiver-aware": {
+   "pdr": 0.9994318181818181,
+   "weighted_aoi_s": 0.12812447129818186,
+   "mean_tx_power_ratio": 0.34137183070369936,
+   "generated": 3520,
+   "received": 3518,
+   "sensor_j_per_generated_packet": 0.00032103803359434963,
+   "radio_data_j_per_generated_packet": 0.00013631431200343829,
+   "radio_overhead_j_per_generated_packet": 8.143465909090905e-05,
+   "sampling_j_per_generated_packet": 0.00010200000000000095,
+   "floor_j_per_generated_packet": 1.289062499999985e-06,
+   "sensor_j_per_delivered_packet": 0.00032122054526779727,
+   "residual_j": -1.1306511282782594e-12
+  },
+  "python-rule": {
+   "pdr": 0.5619318181818181,
+   "weighted_aoi_s": 1.6430571909633938,
+   "mean_tx_power_ratio": 0.17401723503179609,
+   "generated": 3520,
+   "received": 1978,
+   "sensor_j_per_generated_packet": 0.0004983363180706256,
+   "radio_data_j_per_generated_packet": 0.00031361259647971453,
+   "radio_overhead_j_per_generated_packet": 8.143465909090905e-05,
+   "sampling_j_per_generated_packet": 0.00010200000000000095,
+   "floor_j_per_generated_packet": 1.289062499999985e-06,
+   "sensor_j_per_delivered_packet": 0.0008868270169912041,
+   "residual_j": -1.8252066524837574e-12
+  },
+  "tpc-off": {
+   "pdr": 0.9994318181818181,
+   "weighted_aoi_s": 0.1281225750218182,
+   "mean_tx_power_ratio": 0.9999999915207048,
+   "generated": 3520,
+   "received": 3518,
+   "sensor_j_per_generated_packet": 0.0005303166166250014,
+   "radio_data_j_per_generated_packet": 0.0003455928950340919,
+   "radio_overhead_j_per_generated_packet": 8.143465909090905e-05,
+   "sampling_j_per_generated_packet": 0.00010200000000000095,
+   "floor_j_per_generated_packet": 1.289062499999985e-06,
+   "sensor_j_per_delivered_packet": 0.0005306181041841969,
+   "residual_j": -1.0063061495202419e-12
+  }
+ }
+}

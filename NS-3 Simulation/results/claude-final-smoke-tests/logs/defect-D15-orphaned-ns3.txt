@@ -1,0 +1,9 @@
+D15 - Persistent ns-3 children outlive their controller.
+Observed 2026-12-12 08:3x: the persistent runner for fixed-notpc-seed9101 (6 h run) was stopped with SIGTERM.
+Its three ns-3 children (pids 188065-188067) were re-parented to systemd --user (ppid 1210) and kept
+simulating without any controller (elapsed 224 s and counting; the run would have continued ~1.5 h).
+Cause 1 (C++): ControllerTick treats a closed control socket as "no controller" (fd=-1, return) and the
+simulation continues to its stop time.
+Cause 2 (Python): ns3_adapter only cleans up children in a finally block; SIGTERM terminates the
+interpreter without running it, and nothing ties the children's lifetime to the parent.
+The same applies to hospital_ns3.continuous_runner (Nemotron) which uses the same control path.

@@ -1,0 +1,22 @@
+{
+  "label": "run_closed_loop_seeds.sh",
+  "command": [
+    "NS-3 Simulation/scripts/run_closed_loop_seeds.sh"
+  ],
+  "exit_code": 0,
+  "wall_s": 18.301807294003083,
+  "cpu_user_s": 22.588179,
+  "cpu_system_s": 9.723783,
+  "cpu_total_s": 32.311962,
+  "mean_cpu_percent_one_core": 176.55066235227818,
+  "mean_cores_busy": 1.7655066235227816,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 126.12109375,
+  "peak_sampled_tree_rss_mib": 130.20703125,
+  "peak_sampled_cpu_percent_one_core": 865.1662534611268,
+  "max_processes": 3,
+  "sample_interval_s": 0.2,
+  "sample_count": 86,
+  "finished_at": "2026-12-12T05:04:11+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

@@ -1,0 +1,17 @@
+* Unmatched 50 ohm single-diode rectenna, generic Schottky model
+Vrf source 0 SIN(0 @VPEAK@ @FREQ@)
+Rs source feed 50
+Vsense feed input 0
+D1 input dc Schottky
+Cfilter dc 0 2p
+Rload dc 0 1000
+.model Schottky D(Is=3u N=1.06 Rs=6 Cjo=0.18p Vj=0.35 M=0.5 Bv=7 Ibv=10u)
+.options reltol=1e-5 abstol=1e-14 vntol=1e-9
+.control
+tran @STEP@ @STOP@ 0 @STEP@
+let rf_power = v(input)*i(Vsense)
+meas tran absorbed_w AVG rf_power FROM=@FROM@ TO=@STOP@
+meas tran output_v AVG v(dc) FROM=@FROM@ TO=@STOP@
+quit
+.endc
+.end

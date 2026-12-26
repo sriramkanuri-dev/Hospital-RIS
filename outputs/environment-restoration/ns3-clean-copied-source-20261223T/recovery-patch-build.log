@@ -1,0 +1,4 @@
+[0/2] Re-checking globbed directories...
+[1/3] Building CXX object src/wifi/CMakeFiles/wifi.dir/model/block-ack-manager.cc.o
+[2/3] Building CXX object src/wifi/CMakeFiles/wifi.dir/model/ht/ht-frame-exchange-manager.cc.o
+[3/3] Linking CXX shared library lib/libns3.44-wifi.so

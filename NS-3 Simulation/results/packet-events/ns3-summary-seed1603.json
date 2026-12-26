@@ -1,0 +1,102 @@
+{
+  "scenario": "selected-config",
+  "propagation": "reflected",
+  "ris_code": -1,
+  "ris_objective": "minimax",
+  "seed": 1603,
+  "duration_s": 8.0,
+  "interval_s": 0.25,
+  "realtime": false,
+  "profile": "pi4",
+  "channels": 3,
+  "selected_codes": {
+    "1": 7,
+    "2": 7,
+    "3": 7,
+    "4": 7,
+    "5": 7,
+    "6": 7,
+    "7": 7,
+    "8": 7,
+    "9": 7,
+    "10": 7,
+    "11": 7
+  },
+  "stations": 110,
+  "aps": 23,
+  "generated": 3520,
+  "received": 3518,
+  "pdr": 0.9994318181818181,
+  "goodput_bps": 436658.4242,
+  "mean_aoi_s": 0.1284856049,
+  "mean_delay_s": 0.0006859672774598635,
+  "mac_failed_data_attempts": 519,
+  "mac_final_data_failures": 24,
+  "per_channel": [
+    {
+      "ns3_version": "3.44",
+      "profile": "pi4",
+      "stations": 40,
+      "aps": 8,
+      "generated": 1280,
+      "received": 1279,
+      "pdr": 0.99921875,
+      "goodput_bps": 158751.0303,
+      "mean_aoi_s": 0.1285088186,
+      "mean_delay_s": 0.0006799272471,
+      "mac_failed_data_attempts": 200,
+      "mac_final_data_failures": 10,
+      "packet_events_csv": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/packet-events/selected-config-reflected-code-1-seed1603-channel0.csv",
+      "channel": 0,
+      "wards": [
+        1,
+        4,
+        7,
+        10
+      ]
+    },
+    {
+      "ns3_version": "3.44",
+      "profile": "pi4",
+      "stations": 40,
+      "aps": 9,
+      "generated": 1280,
+      "received": 1280,
+      "pdr": 1,
+      "goodput_bps": 158875.1515,
+      "mean_aoi_s": 0.1284260246,
+      "mean_delay_s": 0.000690433968,
+      "mac_failed_data_attempts": 174,
+      "mac_final_data_failures": 8,
+      "packet_events_csv": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/packet-events/selected-config-reflected-code-1-seed1603-channel1.csv",
+      "channel": 1,
+      "wards": [
+        2,
+        5,
+        8,
+        11
+      ]
+    },
+    {
+      "ns3_version": "3.44",
+      "profile": "pi4",
+      "stations": 30,
+      "aps": 6,
+      "generated": 960,
+      "received": 959,
+      "pdr": 0.9989583333,
+      "goodput_bps": 119032.2424,
+      "mean_aoi_s": 0.1285340937,
+      "mean_delay_s": 0.0006880609531,
+      "mac_failed_data_attempts": 145,
+      "mac_final_data_failures": 6,
+      "packet_events_csv": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/packet-events/selected-config-reflected-code-1-seed1603-channel2.csv",
+      "channel": 2,
+      "wards": [
+        3,
+        6,
+        9
+      ]
+    }
+  ]
+}

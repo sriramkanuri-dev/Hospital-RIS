@@ -1,0 +1,11 @@
+PYTHONPATH="$PWD/NS-3 Simulation/src" .venv/bin/python -m hospital_ns3.persistent_hospital \
+  --binary="$PWD/outputs/environment-restoration/ns3-clean-copied-source-20261223T/hospital-ns3-clean" \
+  --config="$PWD/outputs/guided-experiments-10000/icu-110-candidate/final-optimization/candidates/dynamic-20261214/config/hospital_v2_dynamic_50j_rxfloor.json" \
+  --checkpoint="$PWD/outputs/guided-experiments-10000/icu-110-candidate/best.pt" \
+  --output="$PWD/outputs/environment-restoration/ns3-clean-copied-source-20261223T/persistent-110-patient-with-model" \
+  --seed=97301 --duration=2 --interval=0.05 --sampling-profile=priority-adaptive \
+  --control-interval=0.5 --server-arp-prefill --channels=3 --propagation=reflected \
+  --controller=mahdrl --reward-profile=curriculum-joint --ris-policy=geometry-live-minimax \
+  --tpc=on --charger=off --mahdrl-association=parity --mahdrl-rate-allocation=on \
+  --mahdrl-ap-activation=on --mahdrl-packet-caps=off --mahdrl-service-allocation=off \
+  --watchdog-ticks=3

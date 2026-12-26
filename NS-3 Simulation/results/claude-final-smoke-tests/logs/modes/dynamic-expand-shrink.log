@@ -1,0 +1,5 @@
+{"epoch": 0, "pdr": 1.0, "weighted_aoi_s": 0.11769157492499997, "mean_aoi_s": 0.11769157492499999, "energy_net_j": -0.003450999995498925, "sampling_interval_s": 0.25, "ris_code": -1, "association": "sticky"}
+{"epoch": 1, "pdr": 1.0, "weighted_aoi_s": 0.17020782814134616, "mean_aoi_s": 0.23279742015000002, "energy_net_j": -0.00690199999099785, "sampling_interval_s": 0.25, "ris_code": -1, "association": "sticky"}
+{"epoch": 2, "pdr": 1.0, "weighted_aoi_s": 0.20246910305576923, "mean_aoi_s": 0.2921089715583333, "energy_net_j": -0.003450999995498925, "sampling_interval_s": 0.25, "ris_code": -1, "association": "sticky"}
+closed-loop results written to /home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/claude-final-smoke-tests/runs/modes/dynamic/expand-shrink.json
+[measure] dynamic-expand-shrink: exit=0 wall=0.87s cpu=1.75s peakRSS=53.5MiB

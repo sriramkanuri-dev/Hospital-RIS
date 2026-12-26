@@ -1,0 +1,14 @@
+{
+  "block-ack-manager.cc.patch": "66f24c1a12f274ef54fbe476b87f066985166e218f5089b10678f3b07db711f9",
+  "block-ack-manager.cc.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ht-frame-exchange-manager.cc.patch": "231094612cdd7abfadad79815e8341f0a0b63a80eb5f8f761747c3bebcb3a04c",
+  "ht-frame-exchange-manager.cc.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "commands.json": "e097b06b5e5b3e604fa5b2964363232c92459e9aca32495b45dc098c16f3d519",
+  "source-hashes.json": "1aed604fc6cdb3452dda2a1dfec5ac7cceffd277a0fba0d2b7a343311a9ded1b",
+  "lib/libns3.44-wifi-optimized.so": "887ef950de2e3700dba9b98eaf1de51a3fdd2a4440a6d5c08fe7ae58bcc9e88d",
+  "objects/block-ack-manager.cc.o": "f23bb9cbf85f21a42cd8495bedd9f97a264c440f9a997a01506f4950d0f51dff",
+  "objects/ht-frame-exchange-manager.cc.o": "fbb2eeb9fd9c25bc0b6125b2b1f1ba9a4f5dc684b4ccf0b7189189bec4b1d1fb",
+  "source/block-ack-manager.cc": "cd019815f206a728c9e71030fd9023ae93cc6f5a5f283b4b4e961e764319d7af",
+  "source/ht-frame-exchange-manager.cc": "f1d01beb8dba85d5376b0a1c6f218fb672089e68a4b34001de253b1515e798e1"
+}

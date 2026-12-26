@@ -1,0 +1,9 @@
+MAHDRL final regression report (2026-12-26T06:09:07+0530)
+
+Original organized repository (after F03-F11):  scripts/run-tests.sh -q -p no:cacheprovider
+  345 passed (progress dots), 0 failed/error marks
+Clean installation from MAHDRL_Complete_Project.tar.gz:
+  345 passed (progress dots), 0 failed/error marks
+Earlier run on 26 Dec before documentation merge: 345/345 (delivery/finalization/pytest_full_20261226_f06.log)
+Environment: Python 3.11.18, PyTorch 2.7.1+cpu, CPU only, OMP_NUM_THREADS=4 (set by scripts/run-tests.sh)
+Logs: delivery/finalization/pytest_repo_final.log, delivery/finalization/pytest_clean_install.log

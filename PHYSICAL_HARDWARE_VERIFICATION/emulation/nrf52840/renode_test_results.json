@@ -1,0 +1,27 @@
+{
+  "evidence_class": "RENODE_MCU_EMULATION",
+  "emulator": "Renode v1.17.1",
+  "target": "nRF52840 (Cortex-M4, bare-metal ELF)",
+  "exit_code": 0,
+  "all_checks_passed": true,
+  "checks": {
+    "BOOT: MAHDRL nRF52840 Renode Emulation v1.0": true,
+    "PASS: CLOCK HFCLK started": true,
+    "PASS: GPIO0 P0.13 toggle verified": true,
+    "PASS: RADIO TXPOWER=0dBm cap verified": true,
+    "PASS: TIMER0 configured 1MHz 200ms (5Hz ICU cadence)": true,
+    "EVENT: injected packet loss seq=7 -> GPIO0 P0.04 failover HIGH": true,
+    "RECOVER: gap detected=1 failover recovered at seq=8": true,
+    "SUMMARY: trials=20 rx_ok=19 gaps=1 failovers=1 payload_bytes=12": true,
+    "DONE: NRF52840_RENODE_EMU_PASS": true
+  },
+  "renode_warnings_unhandled": [
+    "[11:28:59.7592] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x3."
+  ],
+  "not_emulated": [
+    "BLE 5.3 link-layer RF physics & air-interface packet error rate",
+    "DC-DC buck converter switching efficiency",
+    "Physical sleep/active current draw (requires nRF52840-DK + PPK2)",
+    "Full Zephyr RTOS / nRF Connect SDK BLE host stack"
+  ]
+}

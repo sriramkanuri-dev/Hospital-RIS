@@ -1,0 +1,86 @@
+{
+ "reference": "outputs/mahdrl-final-figures-20261226/episodes.csv (1,560 episodes; its 20 aggregate groups equal FINAL_VALIDATION_100801.json)",
+ "rule": "exact equality for every field; return compared after rounding the recorded value to 4 decimals (the CLI prints 4 decimals)",
+ "max_abs_return_rounding_diff": 2.610168040462213e-05,
+ "episodes": [
+  {
+   "controller": "dqn",
+   "train_seed": "0",
+   "scenario": "combined_worst_case",
+   "eval_seed": 100804,
+   "duration_s": 30.0,
+   "fields_compared": 38,
+   "mismatches": 0,
+   "return_clean": -80.2103,
+   "return_recorded": -80.2102738983196
+  },
+  {
+   "controller": "fixed",
+   "train_seed": "0",
+   "scenario": "combined_worst_case",
+   "eval_seed": 100805,
+   "duration_s": 30.0,
+   "fields_compared": 38,
+   "mismatches": 0,
+   "return_clean": -80.3323,
+   "return_recorded": -80.33231424468663
+  },
+  {
+   "controller": "mahdrl-ddm",
+   "train_seed": "0",
+   "scenario": "combined_worst_case",
+   "eval_seed": 100801,
+   "duration_s": 30.0,
+   "fields_compared": 38,
+   "mismatches": 0,
+   "return_clean": -79.4043,
+   "return_recorded": -79.40429569230658
+  },
+  {
+   "controller": "mahdrl-ddm",
+   "train_seed": "0",
+   "scenario": "combined_worst_case",
+   "eval_seed": 100801,
+   "duration_s": 300.0,
+   "fields_compared": 38,
+   "mismatches": 0,
+   "return_clean": -784.7368,
+   "return_recorded": -784.7367857958739
+  },
+  {
+   "controller": "mahdrl-ddm",
+   "train_seed": "1",
+   "scenario": "combined_worst_case",
+   "eval_seed": 100802,
+   "duration_s": 30.0,
+   "fields_compared": 38,
+   "mismatches": 0,
+   "return_clean": -79.6275,
+   "return_recorded": -79.62749890440433
+  },
+  {
+   "controller": "mahdrl-ddm",
+   "train_seed": "1",
+   "scenario": "moving_staff",
+   "eval_seed": 100806,
+   "duration_s": 30.0,
+   "fields_compared": 38,
+   "mismatches": 0,
+   "return_clean": -75.8666,
+   "return_recorded": -75.86660229740717
+  },
+  {
+   "controller": "mahdrl-ddm",
+   "train_seed": "2",
+   "scenario": "combined_worst_case",
+   "eval_seed": 100803,
+   "duration_s": 30.0,
+   "fields_compared": 38,
+   "mismatches": 0,
+   "return_clean": -79.7306,
+   "return_recorded": -79.73059053943587
+  }
+ ],
+ "fields": 266,
+ "mismatches": 0
+}

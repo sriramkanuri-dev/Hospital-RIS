@@ -1,0 +1,2 @@
+{"controller": "fixed", "seed": 9501, "pdr": 0.999905303030303, "priority_weighted_aoi_s": 0.12564189354644487, "ticks": 120, "wall_s": 22.3077069639985, "simulated_s_per_wall_s": 5.379306810586275, "battery_final_min_j": 31.83458547723067, "residual_j": -4.5563552930616424e-12}
+[measure] persistent-fixed-120s-tick1: exit=0 wall=22.60s cpu=57.78s peakRSS=173.9MiB

@@ -1,0 +1,267 @@
+{
+ "10.1038/nature14236": {
+  "source": "crossref",
+  "title": "Human-level control through deep reinforcement learning",
+  "authors": [
+   "Volodymyr Mnih",
+   "Koray Kavukcuoglu",
+   "David Silver",
+   "Andrei A. Rusu",
+   "Joel Veness",
+   "Marc G. Bellemare",
+   "Alex Graves",
+   "Martin Riedmiller",
+   "Andreas K. Fidjeland",
+   "Georg Ostrovski",
+   "Stig Petersen",
+   "Charles Beattie",
+   "Amir Sadik",
+   "Ioannis Antonoglou",
+   "Helen King",
+   "Dharshan Kumaran",
+   "Daan Wierstra",
+   "Shane Legg",
+   "Demis Hassabis"
+  ],
+  "container": "Nature",
+  "year": 2015,
+  "volume": "518",
+  "issue": "7540",
+  "page": "529-533"
+ },
+ "10.1609/aaai.v30i1.10295": {
+  "source": "crossref",
+  "title": "Deep Reinforcement Learning with Double Q-Learning",
+  "authors": [
+   "Hado Van Hasselt",
+   "Arthur Guez",
+   "David Silver"
+  ],
+  "container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "year": 2016,
+  "volume": "30",
+  "issue": "1",
+  "page": null
+ },
+ "10.1609/aaai.v32i1.11794": {
+  "source": "crossref",
+  "title": "Counterfactual Multi-Agent Policy Gradients",
+  "authors": [
+   "Jakob Foerster",
+   "Gregory Farquhar",
+   "Triantafyllos Afouras",
+   "Nantas Nardelli",
+   "Shimon Whiteson"
+  ],
+  "container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "year": 2018,
+  "volume": "32",
+  "issue": "1",
+  "page": null
+ },
+ "10.1109/INFCOM.2012.6195689": {
+  "source": "crossref",
+  "title": "Real-time status: How often should one update?",
+  "authors": [
+   "Sanjit Kaul",
+   "Roy Yates",
+   "Marco Gruteser"
+  ],
+  "container": "2012 Proceedings IEEE INFOCOM",
+  "year": 2012,
+  "volume": null,
+  "issue": null,
+  "page": "2731-2735"
+ },
+ "10.1109/TWC.2019.2936025": {
+  "source": "crossref",
+  "title": "Intelligent Reflecting Surface Enhanced Wireless Network via Joint Active and Passive Beamforming",
+  "authors": [
+   "Qingqing Wu",
+   "Rui Zhang"
+  ],
+  "container": "IEEE Transactions on Wireless Communications",
+  "year": 2019,
+  "volume": "18",
+  "issue": "11",
+  "page": "5394-5409"
+ },
+ "10.1109/ACCESS.2019.2935192": {
+  "source": "crossref",
+  "title": "Wireless Communications Through Reconfigurable Intelligent Surfaces",
+  "authors": [
+   "Ertugrul Basar",
+   "Marco Di Renzo",
+   "Julien De Rosny",
+   "Merouane Debbah",
+   "Mohamed-Slim Alouini",
+   "Rui Zhang"
+  ],
+  "container": "IEEE Access",
+  "year": 2019,
+  "volume": "7",
+  "issue": null,
+  "page": "116753-116773"
+ },
+ "10.1109/COMST.2014.2368999": {
+  "source": "crossref",
+  "title": "Wireless Networks With RF Energy Harvesting: A Contemporary Survey",
+  "authors": [
+   "Xiao Lu",
+   "Ping Wang",
+   "Dusit Niyato",
+   "Dong In Kim",
+   "Zhu Han"
+  ],
+  "container": "IEEE Communications Surveys &amp; Tutorials",
+  "year": 2015,
+  "volume": "17",
+  "issue": "2",
+  "page": "757-789"
+ },
+ "10.3390/s120911734": {
+  "source": "crossref",
+  "title": "Overview and Evaluation of Bluetooth Low Energy: An Emerging Low-Power Wireless Technology",
+  "authors": [
+   "Carles Gomez",
+   "Joaquim Oller",
+   "Josep Paradells"
+  ],
+  "container": "Sensors",
+  "year": 2012,
+  "volume": "12",
+  "issue": "9",
+  "page": "11734-11753"
+ },
+ "10.1109/JSAC.2021.3065072": {
+  "source": "crossref",
+  "title": "Age of Information: An Introduction and Survey",
+  "authors": [
+   "Roy D. Yates",
+   "Yin Sun",
+   "D. Richard Brown",
+   "Sanjit K. Kaul",
+   "Eytan Modiano",
+   "Sennur Ulukus"
+  ],
+  "container": "IEEE Journal on Selected Areas in Communications",
+  "year": 2021,
+  "volume": "39",
+  "issue": "5",
+  "page": "1183-1210"
+ },
+ "10.1109/TWC.2020.3024887": {
+  "source": "crossref",
+  "title": "Wireless Communications With Reconfigurable Intelligent Surface: Path Loss Modeling and Experimental Measurement",
+  "authors": [
+   "Wankai Tang",
+   "Ming Zheng Chen",
+   "Xiangyu Chen",
+   "Jun Yan Dai",
+   "Yu Han",
+   "Marco Di Renzo",
+   "Yong Zeng",
+   "Shi Jin",
+   "Qiang Cheng",
+   "Tie Jun Cui"
+  ],
+  "container": "IEEE Transactions on Wireless Communications",
+  "year": 2021,
+  "volume": "20",
+  "issue": "1",
+  "page": "421-439"
+ },
+ "10.1097/HP.0000000000001210": {
+  "source": "crossref",
+  "title": "Guidelines for Limiting Exposure to Electromagnetic Fields (100 kHz to 300 GHz)",
+  "authors": [],
+  "container": "Health Physics",
+  "year": 2020,
+  "volume": "118",
+  "issue": "5",
+  "page": "483-524"
+ },
+ "10.1007/978-3-642-12331-3_2": {
+  "source": "crossref",
+  "title": "The ns-3 Network Simulator",
+  "authors": [
+   "George F. Riley",
+   "Thomas R. Henderson"
+  ],
+  "container": "Modeling and Tools for Network Simulation",
+  "year": 2010,
+  "volume": null,
+  "issue": null,
+  "page": "15-34"
+ },
+ "arXiv:1511.06581": {
+  "source": "arxiv",
+  "title": "Dueling Network Architectures for Deep Reinforcement Learning",
+  "authors": [
+   "Ziyu Wang",
+   "Tom Schaul",
+   "Matteo Hessel",
+   "Hado van Hasselt",
+   "Marc Lanctot",
+   "Nando de Freitas"
+  ],
+  "year": "2015",
+  "comment": "15 pages, 5 figures, and 5 tables"
+ },
+ "arXiv:1511.05952": {
+  "source": "arxiv",
+  "title": "Prioritized Experience Replay",
+  "authors": [
+   "Tom Schaul",
+   "John Quan",
+   "Ioannis Antonoglou",
+   "David Silver"
+  ],
+  "year": "2015",
+  "comment": "Published at ICLR 2016"
+ },
+ "arXiv:1509.02971": {
+  "source": "arxiv",
+  "title": "Continuous control with deep reinforcement learning",
+  "authors": [
+   "Timothy P. Lillicrap",
+   "Jonathan J. Hunt",
+   "Alexander Pritzel",
+   "Nicolas Heess",
+   "Tom Erez",
+   "Yuval Tassa",
+   "David Silver",
+   "Daan Wierstra"
+  ],
+  "year": "2015",
+  "comment": "10 pages + supplementary"
+ },
+ "arXiv:1803.11485": {
+  "source": "arxiv",
+  "title": "QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning",
+  "authors": [
+   "Tabish Rashid",
+   "Mikayel Samvelyan",
+   "Christian Schroeder de Witt",
+   "Gregory Farquhar",
+   "Jakob Foerster",
+   "Shimon Whiteson"
+  ],
+  "year": "2018",
+  "comment": "Camera-ready version, International Conference of Machine Learning 2018"
+ },
+ "arXiv:1706.02275": {
+  "source": "arxiv",
+  "title": "Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments",
+  "authors": [
+   "Ryan Lowe",
+   "Yi Wu",
+   "Aviv Tamar",
+   "Jean Harb",
+   "Pieter Abbeel",
+   "Igor Mordatch"
+  ],
+  "year": "2017",
+  "comment": null
+ }
+}

@@ -1,0 +1,32 @@
+{
+  "label": "sandbox-readme-python",
+  "command": [
+    "NS-3 Simulation/scripts/run.sh",
+    "--mode",
+    "python",
+    "--controller",
+    "fair",
+    "--seed",
+    "1603",
+    "--duration",
+    "8",
+    "--output",
+    "NS-3 Simulation/results/python-reproduction.json"
+  ],
+  "exit_code": 0,
+  "wall_s": 1.9533821149962023,
+  "cpu_user_s": 2.513267,
+  "cpu_system_s": 1.222202,
+  "cpu_total_s": 3.735469,
+  "mean_cpu_percent_one_core": 191.2308386220308,
+  "mean_cores_busy": 1.9123083862203083,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 51.1328125,
+  "peak_sampled_tree_rss_mib": 50.8828125,
+  "peak_sampled_cpu_percent_one_core": 801.4210089118214,
+  "max_processes": 1,
+  "sample_interval_s": 0.2,
+  "sample_count": 10,
+  "finished_at": "2026-12-12T04:41:33+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

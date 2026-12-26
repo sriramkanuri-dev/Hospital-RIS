@@ -1,0 +1,116 @@
+MAHDRL MASTER HANDOVER
+======================
+MAHDRL: Multi-Agent Hybrid Deep Reinforcement Learning for RIS-Assisted Energy-Efficient Hospital Monitoring
+Written 2026-12-26T06:13:20+0530 (Asia/Kolkata). Workflow F01-F13 started 2026-12-26T05:02:51+05:30; total execution 1 h 10 min (one interactive session, 26 Dec 2026).
+This file (delivery/MAHDRL_MASTER_HANDOVER.txt) is authoritative. The copies inside packages A and B were written just before
+the final packaging pass, so their queue and size lines can be one step behind this file.
+
+1. RESEARCH STATUS
+   The scientific implementation is complete and frozen (no training, no algorithm or result changes in F01-F13).
+   One active system: package wardrl/mahdrl (over frozen wardrl/version4), configuration configs/mahdrl/hospital.json, CLI scripts/mahdrl.
+   Earlier stages are internal history (archive/, MAHDRL_HISTORICAL_EVIDENCE_INDEX.md, chapter 32 of the technical documentation).
+
+2. QUEUE F01-F13 (delivery/finalization/MASTER_QUEUE.json, MASTER_EXECUTION.log)
+  F01  PARTIAL  Q01-Q07 PASS verified; 11/11 delivery checksums OK; no conflicting process; queue tracking in place; no systemd timer installed because an unattended 
+  F02  PASS     36,611 files hashed; inventory 36,618 rows; dependency map; original tree; nothing changed since consolidation except Q02-Q07 additions; 431 GB free
+  F03  PASS     correction: FINAL_DIRECTORY_TREE.txt was missing at F03 PASS; created during F08, regenerated at F13
+  F04  PASS     17 figures from recorded data (35/35 categories covered; QMIX loss is its mixer TD loss; ablation is historical); 26 historical manifests re-verified:
+  F05  PASS     10 Word files in docs/ archived to archive/superseded-word-documents/docs (hashes verified) and removed from docs/
+  F06  PASS     12 pages (11 pt body); 17 figures each with 1-3 line caption; numbers checked against episodes.csv, final JSON and figure CSVs
+  F07  PASS     two-column paper, 7 pages at F07; 6 pages after the F09 layout fix (Fig. 7 column-width); 7 figures, 2 tables, 9 equations, Algorithm 1; 16 references
+  F08  PASS     50 Markdown files archived and verified (sha256 -c), 44 removed, 6 kept as dependency exceptions; 36-chapter technical documentation; 36/36 TOC anchor
+  F09  PASS     professor report 12 pages, 16 figures each 2-3 rendered caption lines; IEEE paper 6 pages; 31/31 claims equal source; 16/16 references verified; every
+  F10  PASS     README rewritten; doctor OK, compare, simulate example, train --dry-run, website /api/health OK; CLI arguments listed from --help; previous README arc
+  F11  PASS     5 packages built and verified: A 261.2 MB (clean install verified), B 6.2 MB, C 7.5 GB in 2 parts (36,622 files, decompresses), D 102.7 MB, E 4.6 MB; 
+  F12  PARTIAL  clean install from package A: 18/20 checks PASS (345/345 tests, doctor OK, 22/22 checkpoints, 266/266 equivalence fields, website, historical paths); 
+  F13  PASS     master handover written; README directs to documents and packages; root SHA256SUMS; directory tree regenerated; project frozen; no schedule existed to
+
+3. FINAL SCIENTIFIC RESULTS (simulation; combined worst case; 30 unseen seeds 100801-100830)
+   Mean return -79.441, rank 1 of 9; vs DQN +0.132 [0.089, 0.176], Holm p = 5.97e-6; all 8 comparisons significant.
+   ICU AoI violations 0/900 at 30 s and 0/900 at 300 s; 0 in all 11 scenarios. ICU PDR 99.975% (30 s), 99.970% (300 s).
+   Sustained 300 s energy neutrality 110/110, 0 negative of 9,900 observations, 0 J unserved, ledger residual 2.22e-12 J.
+   30 s energy neutrality 108.42/110 (min 106) - strict 30 s target NOT MET; constant maximum charging reaches only 108.83.
+   Handovers 11.94 and RIS switches 4.24 per 30 s episode; max TX 4 dBm; modelled max RF exposure 0.2018 W/m2.
+
+4. ACCEPTANCE SCORECARD
+   Frozen audit (MAHDRL_FINAL_STATUS.csv): 16 PASS, 0 PARTIAL, 0 FAIL, 2 NOT VERIFIED (sustained-energy criterion).
+   Reconciled (technical documentation ch. 33): 14 PASS, 1 FAIL (strict 30 s neutrality), 3 NOT VERIFIED
+   (ablations on final code, physical bench hardware, Bluetooth SIG qualification).
+
+5. REGRESSION AND EQUIVALENCE
+Original organized repository (after F03-F11):  scripts/run-tests.sh -q -p no:cacheprovider
+  345 passed (progress dots), 0 failed/error marks
+Clean installation from MAHDRL_Complete_Project.tar.gz:
+  345 passed (progress dots), 0 failed/error marks
+Earlier run on 26 Dec before documentation merge: 345/345 (delivery/finalization/pytest_full_20261226_f06.log)
+Environment: Python 3.11.18, PyTorch 2.7.1+cpu, CPU only, OMP_NUM_THREADS=4 (set by scripts/run-tests.sh)
+Logs: delivery/finalization/pytest_repo_final.log, delivery/finalization/pytest_clean_install.log
+
+1. Clean package vs recorded episodes: 7 episodes re-run from the extracted package with `scripts/mahdrl simulate`
+   (frozen checkpoints, identical seeds and settings), every reported field compared with the recorded row in
+   outputs/mahdrl-final-figures-20261226/episodes.csv (1,560 episodes; its 20 aggregate groups equal FINAL_VALIDATION_100801.json).
+   Rule: exact equality for every field; return compared after rounding the recorded value to 4 decimals (the CLI prints 4 decimals).
+   Fields compared: 266; mismatches: 0; largest return rounding difference 2.6e-05.
+   dqn         train seed 0  combined_worst_case  seed 100804     30 s  return   -80.2103  fields 38  mismatches 0
+   fixed       train seed 0  combined_worst_case  seed 100805     30 s  return   -80.3323  fields 38  mismatches 0
+   mahdrl-ddm  train seed 0  combined_worst_case  seed 100801     30 s  return   -79.4043  fields 38  mismatches 0
+   mahdrl-ddm  train seed 0  combined_worst_case  seed 100801    300 s  return  -784.7368  fields 38  mismatches 0
+   mahdrl-ddm  train seed 1  combined_worst_case  seed 100802     30 s  return   -79.6275  fields 38  mismatches 0
+   mahdrl-ddm  train seed 1  moving_staff         seed 100806     30 s  return   -75.8666  fields 38  mismatches 0
+   mahdrl-ddm  train seed 2  combined_worst_case  seed 100803     30 s  return   -79.7306  fields 38  mismatches 0
+
+2. Frozen evidence and aggregates: 16/16 final evidence checksums OK in the clean package; `mahdrl compare`
+   reproduces the frozen 9-controller table; the 26 Dec re-run of all 1,560 evaluation episodes reproduced all 20 aggregate groups
+   of FINAL_VALIDATION_100801.json exactly (outputs/mahdrl-final-figures-20261226/aggregate_check.json).
+3. Consolidation (25 Dec): 350/350 stored fields bitwise identical, 2,880 step comparisons, 0 mismatches
+   (MAHDRL_EQUIVALENCE_VERIFICATION.md).
+4. Trained weights unchanged: 22/22 indexed checkpoints load from the extracted package with SHA-256 equal to
+   models/MODEL_INDEX.csv; checkpoints in the repository: 22/22 (models/MODEL_INDEX.csv).
+Scientific calculations, acceptance criteria and website behaviour were not changed by F01-F13 (no file under wardrl/, configs/,
+outputs/mahdrl-final-gap0093-20261225/ or outputs/mahdrl-5hz-final-20261225/ was modified: 507 hashed files compared with PRE_ORGANIZATION_SHA256SUMS, 0 changed).
+
+6. WEBSITE
+   scripts/start-mahdrl-web.sh -> http://127.0.0.1:8510 (local only). Verified in the repository and from the clean package:
+   /, static assets, /api/health, /api/provenance, /api/topology, /api/state, /api/results return 200; reset and step drive an episode.
+
+7. DOCUMENTS (docs/)
+   MAHDRL_Complete_Project_Report.docx / .pdf   12 pages (limit 12)
+   MAHDRL_IEEE_Research_Paper.docx / .pdf       6 pages (two-column)
+   MAHDRL_TECHNICAL_DOCUMENTATION.md            36 chapters (all former docs/ Markdown merged; originals in archive/Historical_Documentation.tar.gz)
+   Kept in docs/ as dependency exceptions: FINAL_RESEARCH_REPORT.md, SMOKE_TEST_REPORT.md, storage-audit/, FAILURE_TRACKER.csv.
+   Quality: delivery/finalization/DOCUMENT_QUALITY_REPORT.txt (claims 31/31 match sources; references 16/16 verified).
+   Author names, affiliations and e-mail are placeholders to complete.
+
+8. PACKAGES (delivery/final-packages/)
+   A  MAHDRL_Complete_Project.tar.gz           261.2 MB  (273853945 bytes, 1 part, 9381 files)
+   B  MAHDRL_Professor_Handover.zip              6.2 MB  (6467090 bytes, 1 part, 37 files)
+   C  MAHDRL_Research_Evidence.tar.zst           7.5 GB  (8022708825 bytes, 2 parts, 36622 files)
+   D  MAHDRL_Source_Code.tar.gz                102.7 MB  (107679392 bytes, 1 part, 6510 files)
+   E  MAHDRL_Final_Documentation.zip             4.6 MB  (4809164 bytes, 1 part, 9 files)
+   
+   SHA-256: delivery/final-packages/SHA256SUMS (all OK at writing). Contents: PACKAGE_MANIFEST.csv, PACKAGE_CONTENTS.txt.
+   Earlier frozen archive delivery/dist/MAHDRL-final-20261225.tar.gz kept unchanged.
+
+9. INSTALL AND RUN
+   mkdir mahdrl && tar -xzf MAHDRL_Complete_Project.tar.gz -C mahdrl && cd mahdrl/MAHDRL
+   scripts/setup_linux.sh                 (needs uv and network; not re-verified on this laptop, see CLEAN_INSTALL_VERIFICATION.txt)
+   scripts/mahdrl doctor                  (expects "status": "OK")
+   scripts/mahdrl compare
+   scripts/mahdrl simulate [--controller C --train-seed T --scenario S --seed N --duration D]
+   scripts/start-mahdrl-web.sh
+   scripts/mahdrl evaluate --out runs/repro          (full final protocol)
+   scripts/run-tests.sh
+   Reproduction details: chapter 29 of docs/MAHDRL_TECHNICAL_DOCUMENTATION.md.
+
+10. REMAINING SCIENTIFIC LIMITATIONS
+   - Simulation and firmware emulation only; physical bench hardware NOT VERIFIED (no boards, USB serial or power analyser).
+   - Custom BLE model; Bluetooth SIG qualification NOT VERIFIED. No regulatory approval claimed.
+   - Strict 30 s energy neutrality in the combined worst case not met (108.42/110).
+   - RF exposure is modelled, not measured. Ablations ran on earlier code (inference-time only).
+   - ICU safety is carried mainly by gateway redundancy, diversity and failover (all nine controllers have 0 ICU violations);
+     the learned advantage over DQN is small (0.17% of return).
+   - 19 of 26 historical checksum manifests are stale (0 raw data files corrupted).
+
+11. VERDICT
+   READY FOR PROFESSOR HANDOVER, with the NOT VERIFIED items above disclosed.
+   The project is frozen at this point: no further changes to code, results or documents are planned.

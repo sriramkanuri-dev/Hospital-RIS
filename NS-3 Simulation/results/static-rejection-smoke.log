@@ -1,0 +1,13 @@
+{"epoch": 0, "pdr": 1.0, "weighted_aoi_s": 0.11254129312499996, "mean_aoi_s": 0.117636468675, "energy_net_j": -0.0034509999954769246, "sampling_interval_s": 0.25, "ris_code": -1, "association": "balanced"}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/src/hospital_ns3/closed_loop.py", line 271, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/src/hospital_ns3/closed_loop.py", line 270, in main
+    result=run(args);print(f'closed-loop results written to {result}')
+           ^^^^^^^^^
+  File "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/src/hospital_ns3/closed_loop.py", line 153, in run
+    raise ValueError('static infrastructure rejects patient topology changes between epochs')
+ValueError: static infrastructure rejects patient topology changes between epochs

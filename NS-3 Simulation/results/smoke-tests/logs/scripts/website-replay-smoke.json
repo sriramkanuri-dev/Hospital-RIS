@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "8501_page": true,
+    "8502_page": true,
+    "packet_event_source": true,
+    "actual_receptions_replayed": true,
+    "event_metadata": true,
+    "separate_energy_source": true,
+    "dashboard_labels_packet_source": true,
+    "animation_labels_replay": true
+  },
+  "observed_packet_replay": {
+    "source": "recorded ns-3 event CSV",
+    "clock_s": 0.8000000000000002,
+    "generated": 355,
+    "received": 355,
+    "pdr": 1.0,
+    "goodput_bps": 454399.9999999999,
+    "events_replayed": 1049,
+    "events_total": 5264,
+    "mac_failed_data_attempts": 499,
+    "mac_final_data_failures": 30,
+    "spectrum_or_controller_feedback": "none; recorded packet run is immutable"
+  }
+}

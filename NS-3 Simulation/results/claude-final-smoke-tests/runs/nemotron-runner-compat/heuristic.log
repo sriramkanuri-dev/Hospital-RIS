@@ -1,0 +1,10 @@
+{
+  "output": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/claude-final-smoke-tests/runs/nemotron-runner-compat/heuristic-seed8811.json",
+  "pdr": 0.9991007194244604,
+  "weighted_aoi_s": 0.13634696935323273,
+  "mean_aoi_s": 0.13770114461662078,
+  "maximum_aoi_s": 0.570781268,
+  "control_ticks": 24,
+  "net_energy_j": -1.4455557621332389,
+  "conservation_residual_j": -2.1316282072803006e-14
+}

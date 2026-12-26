@@ -1,0 +1,21 @@
+MAHDRL lightweight distribution - verification status, 26 Dec 2026 06:53 IST (INCOMPLETE)
+
+Folder: ~/Documents/Hospital-RIS unified version   size 683,131,564 bytes, 12,521 files (no .venv, no .git, no symlinks)
+Original research archive: 68,482,223,713 bytes, unchanged (only read).  Reduction: 99.0%.
+Research graphs: 349 SVG (90 native vector, 259 raster content in SVG wrappers, labelled) - delivery/FIGURE_INDEX.csv, all valid XML.
+
+DONE
+- Selective export: delivery/EXPORT_MANIFEST.csv records every included and excluded file with its reason.
+- Full ns-3 project files, third-party ns-3.44 source, canonical patched source and recovery patches, firmware sources,
+  Renode scripts, bench scripts, build logs and hardware reports included; only binaries, SDKs and build trees excluded.
+- From the new folder: wardrl imports from the new folder; "mahdrl doctor" status OK, final evidence checksums 16/16.
+
+NOT DONE / NOT VERIFIED (deadline reached)
+- Fresh dependency install: network resets downloads (uv wheel failed 6 times); the run above used the archive's
+  existing Python environment as interpreter, so independent installation is NOT VERIFIED.
+- Full 345-test result from the new folder: not captured.
+- ns-3 rebuild and run, firmware compilation, Renode emulation from the new folder: not run.
+  Missing build tools: cmake 3.31.6 and west 1.5.0 are not installed system-wide (cmake came from the archive's .venv).
+- Renode .resc files and three frozen report scripts contain absolute paths to the archive (frozen evidence, unchanged).
+- Physical hardware: NOT VERIFIED (no equipment).
+- GitHub: NOT pushed. The required conditions (all local verification passing) are not met.

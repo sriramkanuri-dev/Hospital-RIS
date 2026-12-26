@@ -1,0 +1,20 @@
+kind,path,content,verification
+final-results,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json,Frozen final aggregates and statistics,checksummed in gap0093/SHA256SUMS (16/16 OK)
+final-results,outputs/mahdrl-final-gap0093-20261225/DECOMP_100701.json,Reward / energy decomposition,checksummed
+final-results,outputs/mahdrl-final-gap0093-20261225/run_final_100801.py,Script that produced the final validation,checksummed
+final-figures-data,outputs/mahdrl-final-figures-20261226/episodes.csv,"1,560 per-episode rows of the frozen protocol",aggregate_check.json: all 20 groups equal to the frozen JSON
+final-figures-data,outputs/mahdrl-final-figures-20261226/trace_mahdrl_s0_100801_30s.npz,"Per-step trace, 30 s",derived from frozen checkpoint hz5-mahdrl-ddm-v4-s0
+final-figures-data,outputs/mahdrl-final-figures-20261226/trace_mahdrl_s0_100801_300s.npz,"Per-step trace, 300 s",derived
+training,outputs/mahdrl-5hz-final-20261225/trained/,"15 final checkpoints, train-log.jsonl, ep-0010..0150.pt",models/MODEL_INDEX.csv: 22/22 load
+training,outputs/mahdrl-5hz-final-20261225/training_summary_5hz.json,"Training summary (episodes, elapsed, mean of last 20)",read
+ablation,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json,Inference-time ablations (historical),read; not re-run on final code
+historical-checkpoints,outputs/guided-experiments-10000/,"Original hierarchical PPO, 10,000 updates",loads (MODEL_INDEX.csv)
+historical-checkpoints,outputs/guided-experiments-500/,"Original hierarchical PPO, 500 updates",loads (MODEL_INDEX.csv)
+independent-simulation,outputs/version3-20261225/three_way_ble_97421_97450.json,ns-3.44 vs C++17 vs Python BLE link layer,read
+verification,outputs/mahdrl-consolidation-20261225/post/,Consolidation equivalence and checksum checks,read
+verification,delivery/finalization/HISTORICAL_MANIFEST_AUDIT.csv,Re-verification of all historical manifests (26 Dec),this run
+hardware-software,PHYSICAL_HARDWARE_VERIFICATION/FINAL_HARDWARE_VERIFICATION_REPORT.md,Firmware builds and emulation,"BUILD_SHA256SUMS 10/10, SHA256SUMS 7/7"
+hardware-software,PHYSICAL_HARDWARE_VERIFICATION/emulation/,Renode logs incl. Zephyr boot,read
+acceptance,MAHDRL_FINAL_ACCEPTANCE_AUDIT.md,Frozen acceptance audit (16 PASS / 2 NOT VERIFIED under the sustained criterion),checksummed
+acceptance,MAHDRL_FINAL_STATUS.csv,Frozen status table,checksummed
+acceptance,MAHDRL_IEEE_EVIDENCE_INDEX.md,Frozen evidence index,checksummed

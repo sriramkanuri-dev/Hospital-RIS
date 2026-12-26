@@ -1,0 +1,101 @@
+{
+  "invalid_inputs": [
+    {
+      "script": "run.sh",
+      "case": "missing ns-3 binary",
+      "exit_code": 2,
+      "traceback": false,
+      "last_line": "runner.py: error: ns-3 binary missing; run scripts/build_ns3.sh first: /nonexistent",
+      "output_written": false
+    },
+    {
+      "script": "run.sh",
+      "case": "replay without --events",
+      "exit_code": 2,
+      "traceback": false,
+      "last_line": "runner.py: error: --events must name one or more recorded CSV files",
+      "output_written": false
+    },
+    {
+      "script": "run.sh",
+      "case": "replay with missing CSV",
+      "exit_code": 2,
+      "traceback": false,
+      "last_line": "runner.py: error: event file(s) not found: /nonexistent.csv",
+      "output_written": false
+    },
+    {
+      "script": "run.sh",
+      "case": "RIS code outside codebook",
+      "exit_code": 1,
+      "traceback": false,
+      "last_line": "runner.py: error: RIS code outside selected scenario's codebook",
+      "output_written": false
+    },
+    {
+      "script": "run.sh",
+      "case": "MAHDRL without checkpoint",
+      "exit_code": 2,
+      "traceback": false,
+      "last_line": "runner.py: error: --checkpoint is required for MAHDRL controllers",
+      "output_written": false
+    },
+    {
+      "script": "run.sh",
+      "case": "unknown mode",
+      "exit_code": 2,
+      "traceback": false,
+      "last_line": "runner.py: error: argument --mode: invalid choice: 'bogus' (choose from 'python', 'ns3', 'replay')",
+      "output_written": false
+    },
+    {
+      "script": "run_closed_loop.sh",
+      "case": "MAHDRL without checkpoint",
+      "exit_code": 2,
+      "traceback": false,
+      "last_line": "closed_loop.py: error: --checkpoint required for mahdrl controller",
+      "output_written": false
+    },
+    {
+      "script": "run_closed_loop.sh",
+      "case": "zero epochs",
+      "exit_code": 2,
+      "traceback": false,
+      "last_line": "closed_loop.py: error: duration, epochs and interval must be positive",
+      "output_written": false
+    },
+    {
+      "script": "run_closed_loop.sh",
+      "case": "negative epoch length",
+      "exit_code": 2,
+      "traceback": false,
+      "last_line": "closed_loop.py: error: duration, epochs and interval must be positive",
+      "output_written": false
+    },
+    {
+      "script": "run_closed_loop.sh",
+      "case": "zero sampling interval",
+      "exit_code": 2,
+      "traceback": false,
+      "last_line": "closed_loop.py: error: duration, epochs and interval must be positive",
+      "output_written": false
+    },
+    {
+      "script": "run_closed_loop.sh",
+      "case": "missing checkpoint file",
+      "exit_code": 2,
+      "traceback": false,
+      "last_line": "closed_loop.py: error: checkpoint not found: /nonexistent.pt",
+      "output_written": false
+    }
+  ],
+  "ctrl_c": {
+    "processes_in_group_before_signal": 2,
+    "exit_code": 130,
+    "seconds_to_stop": 0.03171299200039357,
+    "orphan_ns3_processes": 0,
+    "epochs_completed_before_interrupt": 2,
+    "result_json_still_valid": true,
+    "last_log_line": "closed_loop.py: interrupted; completed epochs remain in /home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/smoke-tests/runs/robustness/ctrl-c/run.json"
+  }
+}

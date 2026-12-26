@@ -1,0 +1,17 @@
+config,controller,ris_policy,flags,seeds,n_seeds,hospital_ho,icu_ho,icu_violations,icu_pairs,max_icu_peak_s,normal_pdr_min,icu_pdr_min,max_tx_dbm,modeled_harvest_best_uw,rf_neutrality,evidence_type
+V1_single512,PPO_best_pt,geometry-live-minimax,Issue06_default,97301-97303,3,1087,91,0,30,0.4513,0.99999,1.00000,16.9897,58.70,FAIL,packet_sim+modeled_rf
+V1_single512,MAHDRL_DDM_150ep_doubleq,controller,baseline,97301-97303,3,313,37,1,30,5.7004,0.99993,0.99978,16.9897,58.70,FAIL,packet_sim+modeled_rf
+V1_single512,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1,97301-97303,3,314,35,0,30,0.4212,0.99998,1.00000,16.9897,58.70,FAIL,packet_sim+modeled_rf
+V1_single512,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1,97305,1,129,25,1,10,1.9504,0.99999,1.00000,16.9897,58.70,FAIL,packet_sim+modeled_rf
+V1_single512,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1,97308,1,121,16,1,10,0.6917,0.99919,0.99930,16.9897,58.70,FAIL,packet_sim+modeled_rf
+V1_single512,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1,97310-97312,3,326,53,0,30,0.3504,1.00000,1.00000,16.9897,58.70,FAIL,packet_sim+modeled_rf
+V2_dual256,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1,97301-97303,3,306,28,5,30,3.3057,0.99993,0.99898,16.9897,17.13,FAIL,packet_sim+modeled_rf
+V2_dual256,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1,97305+97308,2,235,22,4,20,2.8010,0.99964,0.99933,16.9897,17.13,FAIL,packet_sim+modeled_rf
+V2_dual256,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1,97313-97315,3,302,40,3,30,4.4004,0.99870,0.99932,16.9897,17.13,FAIL,packet_sim+modeled_rf
+V2_dual512,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1,97301-97303,3,331,55,0,30,0.4470,0.99993,1.00000,16.9897,61.70,FAIL,packet_sim+modeled_rf
+V2_dual512,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1,97305,1,132,28,0,10,0.4399,1.00000,1.00000,16.9897,61.70,FAIL,packet_sim+modeled_rf
+V2_dual512,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1,97308,1,127,20,0,10,0.4648,0.99975,1.00000,16.9897,61.70,FAIL,packet_sim+modeled_rf
+V2_dual512,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1,97313-97315,3,304,48,1,30,0.7062,0.99870,1.00000,16.9897,61.70,FAIL,packet_sim+modeled_rf
+V2_dual512_postassoc,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1+postassoc_5_25ms,97301-97303,3,339,55,0,30,0.4596,0.99993,1.00000,16.9897,61.70,FAIL,packet_sim+modeled_rf
+V2_dual512_postassoc,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1+postassoc_5_25ms,97305+97308+97313-97315,5,565,95,0,50,0.4516,0.99866,1.00000,16.9897,61.70,FAIL,packet_sim+modeled_rf
+V2_dual512_postassoc,MAHDRL_DDM_150ep_doubleq,controller,icuClass3Recovery=1+postassoc_5_25ms,97316-97318,3,331,58,0,30,0.4519,0.99993,1.00000,16.9897,61.70,FAIL,packet_sim+modeled_rf

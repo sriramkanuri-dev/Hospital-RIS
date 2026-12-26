@@ -1,0 +1,10 @@
+2701 0 weighted AoI recorded 0.120574216899 reproduced 0.120574216899 energy rel diff 6.3e-12
+2701 1 weighted AoI recorded 0.123802903523 reproduced 0.123802903523 energy rel diff 6.3e-12
+2701 2 weighted AoI recorded 0.126732016412 reproduced 0.126732016412 energy rel diff 6.3e-12
+2702 0 weighted AoI recorded 0.120366219063 reproduced 0.120366219063 energy rel diff 6.3e-12
+2702 1 weighted AoI recorded 0.127090112683 reproduced 0.127090112683 energy rel diff 6.3e-12
+2702 2 weighted AoI recorded 0.137436365636 reproduced 0.137436365636 energy rel diff 6.2e-12
+2703 0 weighted AoI recorded 0.125894892154 reproduced 0.125894892154 energy rel diff 6.3e-12
+2703 1 weighted AoI recorded 0.143243402131 reproduced 0.143243402131 energy rel diff 6.2e-12
+2703 2 weighted AoI recorded 0.163128740211 reproduced 0.163128740211 energy rel diff 6.2e-12
+compared 4041 values; worst relative difference 3.289e-16

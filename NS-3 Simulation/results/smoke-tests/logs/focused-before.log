@@ -1,0 +1,11 @@
+......                                                                   [100%]
+==================================== PASSES ====================================
+- generated xml file: /home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/smoke-tests/logs/focused-before.xml -
+=========================== short test summary info ============================
+PASSED NS-3 Simulation/tests/test_integrated.py::test_selected_topology_and_passive_ris
+PASSED NS-3 Simulation/tests/test_integrated.py::test_replay_pdr_and_server_aoi_ignore_out_of_order_updates
+PASSED NS-3 Simulation/tests/test_integrated.py::test_python_integrated_run_and_energy_causality
+PASSED NS-3 Simulation/tests/test_integrated.py::test_closed_loop_backoff_and_energy_conservation
+PASSED NS-3 Simulation/tests/test_integrated.py::test_expected_offline_station_has_aging_without_fake_packets
+PASSED NS-3 Simulation/tests/test_integrated.py::test_closed_loop_energy_counts_ns3_packet_events_once
+[measure] focused-before: exit=0 wall=0.78s cpu=3.59s peakRSS=60.7MiB

@@ -1,0 +1,27 @@
+{
+  "dpi": 300,
+  "format": "PNG only",
+  "sources": [
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed16dbm-i250ms-seed8811.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed16dbm-i250ms-seed8812.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed16dbm-i250ms-seed8813.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed16dbm-i260ms-seed8811.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed16dbm-i260ms-seed8812.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed16dbm-i260ms-seed8813.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed17dbm-i250ms-seed8811.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed17dbm-i250ms-seed8812.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed17dbm-i250ms-seed8813.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed17dbm-i290ms-seed8811.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed17dbm-i290ms-seed8812.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed17dbm-i290ms-seed8813.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed17dbm-i310ms-seed8811.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed17dbm-i310ms-seed8812.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/fixed17dbm-i310ms-seed8813.json"
+  ],
+  "generated": [
+    "persistent-controller-comparison.png",
+    "six-hour-battery-rollforward.png",
+    "patient-sinr-distribution.png",
+    "icu-general-cohort-comparison.png"
+  ]
+}

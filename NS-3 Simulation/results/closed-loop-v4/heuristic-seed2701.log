@@ -1,0 +1,4 @@
+{"epoch": 0, "pdr": 0.9954545454545455, "weighted_aoi_s": 0.12057421689902248, "mean_aoi_s": 0.12056770652340053, "energy_net_j": -0.3846699974770036, "sampling_interval_s": 0.25, "ris_code": -1, "association": "sticky"}
+{"epoch": 1, "pdr": 0.9965909090909091, "weighted_aoi_s": 0.12380290352326122, "mean_aoi_s": 0.12372655863158664, "energy_net_j": -0.3841349974770049, "sampling_interval_s": 0.25, "ris_code": -1, "association": "sticky"}
+{"epoch": 2, "pdr": 0.9916666666666667, "weighted_aoi_s": 0.12673201641150747, "mean_aoi_s": 0.12686461374681532, "energy_net_j": -0.38606499747700374, "sampling_interval_s": 0.25, "ris_code": -1, "association": "sticky"}
+closed-loop results written to /home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/closed-loop-v4/heuristic-seed2701.json

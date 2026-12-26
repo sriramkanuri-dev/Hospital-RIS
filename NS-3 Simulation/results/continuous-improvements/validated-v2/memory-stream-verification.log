@@ -1,0 +1,10 @@
+{
+  "output": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/memory-stream-verification-seed8811.json",
+  "pdr": 0.9991477272727273,
+  "weighted_aoi_s": 0.1281491304040415,
+  "mean_aoi_s": 0.12848126388232092,
+  "maximum_aoi_s": 0.5,
+  "control_ticks": 48,
+  "net_energy_j": -1.521967427013444,
+  "conservation_residual_j": -2.5512925105886097e-13
+}

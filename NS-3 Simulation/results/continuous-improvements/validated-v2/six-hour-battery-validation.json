@@ -1,0 +1,57 @@
+{
+  "classification": "mathematical battery roll-forward calibrated to measured persistent ns-3 packet activity; not a six-hour ns-3 execution or hardware test",
+  "workload": "selected 110-bed topology; 17 dBm sensor transmit power; 310 ms fixed cadence (alternative workload, distinct from the 250 ms matched reference); 3 channel groups",
+  "capacity_j": 32.0,
+  "target_duration_s": 21600,
+  "seed_projections": [
+    {
+      "seed": 8811,
+      "generated": 2849,
+      "received": 2847,
+      "pdr": 0.9992979992979993,
+      "aoi_weighted_ms": 156.93062301451292,
+      "six_hour_all_110_survive": true,
+      "minimum_backup_h_all_110": 6.51244249707905,
+      "remaining_j_min_mean_max": [
+        2.5179738498857382,
+        2.632058126820706,
+        3.6469150401573245
+      ]
+    },
+    {
+      "seed": 8812,
+      "generated": 2849,
+      "received": 2842,
+      "pdr": 0.9975429975429976,
+      "aoi_weighted_ms": 157.4448176079817,
+      "six_hour_all_110_survive": true,
+      "minimum_backup_h_all_110": 6.51078035948373,
+      "remaining_j_min_mean_max": [
+        2.5104473812683565,
+        2.6275358127711175,
+        3.6396780511021554
+      ]
+    },
+    {
+      "seed": 8813,
+      "generated": 2849,
+      "received": 2845,
+      "pdr": 0.9985959985959986,
+      "aoi_weighted_ms": 157.23463964716484,
+      "six_hour_all_110_survive": true,
+      "minimum_backup_h_all_110": 6.511730048489839,
+      "remaining_j_min_mean_max": [
+        2.5147482204782925,
+        2.6300349863248416,
+        3.7092663081770283
+      ]
+    }
+  ],
+  "global_minimum_backup_h": 6.51078035948373,
+  "global_remaining_energy_j_min": 2.5104473812683565,
+  "global_remaining_energy_j_mean": 2.6298763086388885,
+  "global_remaining_energy_j_max": 3.7092663081770283,
+  "all_110_survive_all_seeds": true,
+  "rf_energy_neutrality_achieved": false,
+  "assumption": "Measured short-run per-patient costs and calibrated rectenna DC power are held stationary for 21,600 s; no environmental variation, battery derating, aging or thermal behavior is represented."
+}

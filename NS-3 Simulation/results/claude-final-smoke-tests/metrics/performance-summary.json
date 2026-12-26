@@ -1,0 +1,107 @@
+{
+  "machine": "16 logical CPUs, idle apart from the measured job",
+  "rows": [
+    {
+      "label": "Epoch-mode ns-3, 3 groups sequential, 8 s",
+      "simulated_s": 8.0,
+      "wall_s": 4.667389361013193,
+      "cpu_s": 4.558038000000001,
+      "mean_cores_busy": 0.9765711937541345,
+      "peak_rss_mib": 42.7890625,
+      "peak_single_process_rss_mib": 42.7890625,
+      "exit_code": 0,
+      "simulated_s_per_wall_s": 1.7140202758364618
+    },
+    {
+      "label": "Epoch closed loop, heuristic, 25 x 2 s",
+      "simulated_s": 50.0,
+      "wall_s": 44.29874236299656,
+      "cpu_s": 66.256282,
+      "mean_cores_busy": 1.495669593892239,
+      "peak_rss_mib": 115.84375,
+      "peak_single_process_rss_mib": 91.46875,
+      "exit_code": 0,
+      "simulated_s_per_wall_s": 1.1287002143375924
+    },
+    {
+      "label": "Epoch closed loop, MAHDRL, 10 x 2 s",
+      "simulated_s": 20.0,
+      "wall_s": 21.440853472988238,
+      "cpu_s": 32.10621,
+      "mean_cores_busy": 1.497431529040962,
+      "peak_rss_mib": 295.93359375,
+      "peak_single_process_rss_mib": 251.4453125,
+      "exit_code": 0,
+      "simulated_s_per_wall_s": 0.9327986885035401
+    },
+    {
+      "label": "Persistent hospital, fixed, 1 s ticks, 120 s",
+      "simulated_s": 120.0,
+      "wall_s": 22.595744641002966,
+      "cpu_s": 57.782833,
+      "mean_cores_busy": 2.557244026167007,
+      "peak_rss_mib": 173.91015625,
+      "peak_single_process_rss_mib": 48.28125,
+      "exit_code": 0,
+      "simulated_s_per_wall_s": 5.310734472642435
+    },
+    {
+      "label": "Persistent hospital, fixed, 10 s ticks, 600 s",
+      "simulated_s": 600.0,
+      "wall_s": 106.40290894199279,
+      "cpu_s": 275.93460699999997,
+      "mean_cores_busy": 2.593299466562799,
+      "peak_rss_mib": 193.6796875,
+      "peak_single_process_rss_mib": 56.97265625,
+      "exit_code": 0,
+      "simulated_s_per_wall_s": 5.6389435774457946
+    },
+    {
+      "label": "Persistent hospital, MAHDRL, 1 s ticks, 120 s",
+      "simulated_s": 120.0,
+      "wall_s": 25.8130530819908,
+      "cpu_s": 69.442256,
+      "mean_cores_busy": 2.6901992483968638,
+      "peak_rss_mib": 360.2421875,
+      "peak_single_process_rss_mib": 233.12109375,
+      "exit_code": 0,
+      "simulated_s_per_wall_s": 4.6488108019938705
+    },
+    {
+      "label": "Persistent hospital, 0.05 s sampling, 120 s",
+      "simulated_s": 120.0,
+      "wall_s": 88.82880653100437,
+      "cpu_s": 227.659463,
+      "mean_cores_busy": 2.5629012917171057,
+      "peak_rss_mib": 187.25390625,
+      "peak_single_process_rss_mib": 51.87890625,
+      "exit_code": 0,
+      "simulated_s_per_wall_s": 1.3509131180110563,
+      "pdr": 0.9905909090909091
+    },
+    {
+      "label": "Python model, fair scheduler, 32 s",
+      "simulated_s": 32.0,
+      "wall_s": 1.700120061999769,
+      "cpu_s": 3.4482109999999997,
+      "mean_cores_busy": 2.028216169594538,
+      "peak_rss_mib": 54.33203125,
+      "peak_single_process_rss_mib": 55.484375,
+      "exit_code": 0,
+      "simulated_s_per_wall_s": 18.822200099421185
+    }
+  ],
+  "epoch_closed_loop_rss_growth": {
+    "mib_per_wall_s": 0.1259526281181074,
+    "mib_per_epoch": 0.22318172091785424
+  },
+  "earlier_session_reference": {
+    "source": "SMOKE_TEST_PERFORMANCE_REPORT.docx (earlier session, original code; raw files later overwritten by Nemotron)",
+    "epoch_ns3_8s_wall_s": 4.54,
+    "closed_loop_25x2s_wall_s": 41.1,
+    "closed_loop_25x2s_peak_rss_mib": 120,
+    "closed_loop_rss_growth_mib_per_epoch": 0.41,
+    "python_fair_32s_wall_s": 1.71
+  },
+  "note": "Epoch closed-loop memory now grows 0.223 MiB per epoch (earlier 0.41 MiB per epoch, before the streaming AoI accumulator). Persistent runs report the whole hospital; wall time includes Python control."
+}

@@ -1,0 +1,23 @@
+...........                                                              [100%]
+==================================== PASSES ====================================
+_________ test_closed_loop_ignores_stale_event_files_from_earlier_runs _________
+----------------------------- Captured stdout call -----------------------------
+{"epoch": 0, "pdr": 0.95, "weighted_aoi_s": 0.11157477273379499, "mean_aoi_s": 0.1115293497087614, "energy_net_j": -0.10186499936925121, "sampling_interval_s": 0.25, "ris_code": -1, "association": "balanced"}
+______ test_closed_loop_runs_sharing_a_folder_keep_their_own_event_files _______
+----------------------------- Captured stdout call -----------------------------
+{"epoch": 0, "pdr": 0.9954545454545455, "weighted_aoi_s": 0.1153026583651638, "mean_aoi_s": 0.11522565585975002, "energy_net_j": -0.19486999873850192, "sampling_interval_s": 0.25, "ris_code": -1, "association": "balanced"}
+{"epoch": 0, "pdr": 0.990909090909091, "weighted_aoi_s": 0.10517127415032748, "mean_aoi_s": 0.10499432926040914, "energy_net_j": -0.10028999936925087, "sampling_interval_s": 0.25, "ris_code": -1, "association": "balanced"}
+- generated xml file: /home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/smoke-tests/logs/focused-after.xml -
+=========================== short test summary info ============================
+PASSED NS-3 Simulation/tests/test_integrated.py::test_selected_topology_and_passive_ris
+PASSED NS-3 Simulation/tests/test_integrated.py::test_replay_pdr_and_server_aoi_ignore_out_of_order_updates
+PASSED NS-3 Simulation/tests/test_integrated.py::test_python_integrated_run_and_energy_causality
+PASSED NS-3 Simulation/tests/test_integrated.py::test_closed_loop_backoff_and_energy_conservation
+PASSED NS-3 Simulation/tests/test_integrated.py::test_expected_offline_station_has_aging_without_fake_packets
+PASSED NS-3 Simulation/tests/test_integrated.py::test_closed_loop_energy_counts_ns3_packet_events_once
+PASSED NS-3 Simulation/tests/test_integrated.py::test_cli_traces_follow_output_and_spare_recorded_evidence
+PASSED NS-3 Simulation/tests/test_integrated.py::test_per_ward_code_file_label_is_portable
+PASSED NS-3 Simulation/tests/test_integrated.py::test_closed_loop_ignores_stale_event_files_from_earlier_runs
+PASSED NS-3 Simulation/tests/test_integrated.py::test_mahdrl_observation_matches_training_feature_definitions
+PASSED NS-3 Simulation/tests/test_integrated.py::test_closed_loop_runs_sharing_a_folder_keep_their_own_event_files
+[measure] focused-after: exit=0 wall=6.15s cpu=14.83s peakRSS=269.4MiB

@@ -1,0 +1,107 @@
+{
+  "label": "replay",
+  "started": "2026-12-12T03:09:36.758Z",
+  "chrome": "Chrome/159.0.8154.58",
+  "checks": {
+    "animation_page_title": true,
+    "animation_status_connected": true,
+    "animation_ward_selector_has_11_wards": true,
+    "animation_canvas_rendered": true,
+    "animation_mains_cut_changes_power_state": true,
+    "animation_mains_restore_returns_to_mains": true,
+    "animation_icu_ap_failover_buttons_ran": true,
+    "animation_pause_button_toggles": true,
+    "animation_no_console_errors": true,
+    "command_page_title": true,
+    "command_status_connected": true,
+    "command_controller_label": true,
+    "command_view_rendered": true,
+    "command_every_page_renders": true,
+    "command_replay_stops_at_tape_end": true,
+    "command_stop_start_buttons_control_service": true,
+    "command_no_console_errors": true
+  },
+  "details": {
+    "initially_running": true,
+    "animation_page_title": "Hospital Signal Simulation",
+    "animation_status_connected": "Running · 1.70 s · ns-3 packet telemetry",
+    "animation_ward_selector_has_11_wards": 12,
+    "animation_canvas_rendered": {
+      "title": "Hospital Signal Simulation",
+      "status": "Running · 1.70 s · ns-3 packet telemetry",
+      "wards": 12,
+      "canvas": [
+        1286,
+        648
+      ],
+      "litSamples": 25446,
+      "totalSamples": 52083,
+      "power": "mains · 23/23 APs · 974 W"
+    },
+    "animation_mains_cut_changes_power_state": {
+      "before": "mains · 23/23 APs · 974 W",
+      "afterCut": "ups · 23/23 APs · 974 W",
+      "cutButton": "Restore mains"
+    },
+    "animation_mains_restore_returns_to_mains": "mains · 23/23 APs · 974 W",
+    "animation_icu_ap_failover_buttons_ran": "\"\"",
+    "animation_pause_button_toggles": "Play animation",
+    "animation_no_console_errors": [],
+    "command_page_title": "Hospital Command Centre",
+    "command_status_connected": "Running · 6.75 s",
+    "command_controller_label": "Recorded ns-3 packet replay + live Python RF/energy simulation",
+    "command_view_rendered": 412,
+    "command_every_page_renders": {
+      "Overview": 414,
+      "Wards": 412,
+      "Patients": 4689,
+      "Network": 3110,
+      "Access points": 806,
+      "Dynamic bandwidth": 1929,
+      "RIS control": 245,
+      "RF energy": 3976,
+      "Battery monitoring": 6376,
+      "Rectenna laboratory": 108,
+      "AI model training": 151,
+      "ICU monitoring": 631,
+      "Power management": 554,
+      "Alerts": 54,
+      "Analytics": 2250,
+      "Reports": 93,
+      "Settings": 138
+    },
+    "command_replay_stops_at_tape_end": {
+      "clock": 8.25,
+      "running": false,
+      "replayed": 3518,
+      "total": 3518
+    },
+    "command_stop_start_buttons_control_service": {
+      "stopped": false,
+      "started": true
+    },
+    "replay_after_manual_restart": {
+      "t1": 8.25,
+      "t2": 8.25,
+      "note": "Start after the tape end resumes the shared Python service; the packet overlay clock stays at the tape end"
+    },
+    "packet_replay": {
+      "source": "recorded ns-3 event CSV",
+      "clock_s": 8.25,
+      "generated": 3520,
+      "received": 3518,
+      "pdr": 0.9994318181818181,
+      "goodput_bps": 436658.42424242425,
+      "events_replayed": 3518,
+      "events_total": 3518,
+      "mac_failed_data_attempts": null,
+      "mac_final_data_failures": null,
+      "spectrum_or_controller_feedback": "none; recorded packet run is immutable"
+    },
+    "command_no_console_errors": [],
+    "favicon_404": true
+  },
+  "finished": "2026-12-12T03:10:22.294Z",
+  "passed": 17,
+  "failed": 0
+}

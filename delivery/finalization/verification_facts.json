@@ -1,0 +1,15 @@
+{
+ "tests": "345/345 passed (0 failed), 26 Dec 2026",
+ "icu_retx_30s_pct": 0.5539513230007661,
+ "icu_retx_300s_pct": 0.5324827755416006,
+ "trace_failover": 27,
+ "inc_min_uw": 371.4938082406872,
+ "inc_max_uw": 1044.1454231538987,
+ "harv_min_uw": 143.93295198392764,
+ "harv_max_uw": 506.2620589513514,
+ "cons_min_uw": 138.81069609460442,
+ "cons_max_uw": 235.39064820000007,
+ "train_min_s": 253.51,
+ "train_max_s": 394.01,
+ "neutral_trace_30s": 109
+}

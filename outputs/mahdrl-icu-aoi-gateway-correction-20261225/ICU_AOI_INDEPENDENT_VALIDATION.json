@@ -1,0 +1,337 @@
+{
+  "eval_seeds": "100101-100130 (strictly unseen independent test set)",
+  "total_hospital_gateways": 23,
+  "icu_gateways": 3,
+  "normal_gateways_per_ward": 2,
+  "gw_icu_aux_xyz": [
+    3.9,
+    3.0,
+    2.8
+  ],
+  "controllers": {
+    "random": {
+      "n_episodes": 30,
+      "mean_return": -141.3599,
+      "icu_violations": 0,
+      "icu_pairs": 300,
+      "icu_violation_rate_pct": 0.0,
+      "max_icu_peak_s": 0.5,
+      "mean_icu_pdr": 0.9994,
+      "mean_all_neutral": 76.63,
+      "min_all_neutral": 69,
+      "mean_gw_handovers": 491.67,
+      "mean_ris_switches": 1058.63,
+      "max_ledger_residual_j": 2.5579538487363607e-13,
+      "rf_exposure_max_wm2": 0.172
+    },
+    "fixed": {
+      "n_episodes": 30,
+      "mean_return": -80.5356,
+      "icu_violations": 0,
+      "icu_pairs": 300,
+      "icu_violation_rate_pct": 0.0,
+      "max_icu_peak_s": 0.5,
+      "mean_icu_pdr": 0.999911,
+      "mean_all_neutral": 108.03,
+      "min_all_neutral": 105,
+      "mean_gw_handovers": 22.0,
+      "mean_ris_switches": 22.0,
+      "max_ledger_residual_j": 2.5579538487363607e-13,
+      "rf_exposure_max_wm2": 0.1904
+    },
+    "heuristic": {
+      "n_episodes": 30,
+      "mean_return": -80.542,
+      "icu_violations": 0,
+      "icu_pairs": 300,
+      "icu_violation_rate_pct": 0.0,
+      "max_icu_peak_s": 0.5,
+      "mean_icu_pdr": 0.999911,
+      "mean_all_neutral": 103.73,
+      "min_all_neutral": 100,
+      "mean_gw_handovers": 21.57,
+      "mean_ris_switches": 1.6,
+      "max_ledger_residual_j": 2.6290081223123707e-13,
+      "rf_exposure_max_wm2": 0.1481
+    },
+    "greedy": {
+      "n_episodes": 30,
+      "mean_return": -92.6716,
+      "icu_violations": 0,
+      "icu_pairs": 300,
+      "icu_violation_rate_pct": 0.0,
+      "max_icu_peak_s": 0.5,
+      "mean_icu_pdr": 0.999933,
+      "mean_all_neutral": 108.03,
+      "min_all_neutral": 105,
+      "mean_gw_handovers": 143.5,
+      "mean_ris_switches": 144.97,
+      "max_ledger_residual_j": 2.6290081223123707e-13,
+      "rf_exposure_max_wm2": 0.1904
+    },
+    "dqn": {
+      "n_episodes": 90,
+      "mean_return": -79.7005,
+      "icu_violations": 0,
+      "icu_pairs": 900,
+      "icu_violation_rate_pct": 0.0,
+      "max_icu_peak_s": 0.5,
+      "mean_icu_pdr": 0.999904,
+      "mean_all_neutral": 108.03,
+      "min_all_neutral": 105,
+      "mean_gw_handovers": 14.67,
+      "mean_ris_switches": 11.0,
+      "max_ledger_residual_j": 2.6290081223123707e-13,
+      "rf_exposure_max_wm2": 0.1904
+    },
+    "ddpg": {
+      "n_episodes": 90,
+      "mean_return": -81.0036,
+      "icu_violations": 0,
+      "icu_pairs": 900,
+      "icu_violation_rate_pct": 0.0,
+      "max_icu_peak_s": 0.5,
+      "mean_icu_pdr": 0.999948,
+      "mean_all_neutral": 107.0,
+      "min_all_neutral": 101,
+      "mean_gw_handovers": 22.0,
+      "mean_ris_switches": 22.0,
+      "max_ledger_residual_j": 2.3447910280083306e-13,
+      "rf_exposure_max_wm2": 0.1904
+    },
+    "qmix": {
+      "n_episodes": 90,
+      "mean_return": -80.6296,
+      "icu_violations": 0,
+      "icu_pairs": 900,
+      "icu_violation_rate_pct": 0.0,
+      "max_icu_peak_s": 0.5,
+      "mean_icu_pdr": 0.999911,
+      "mean_all_neutral": 108.03,
+      "min_all_neutral": 105,
+      "mean_gw_handovers": 11.22,
+      "mean_ris_switches": 72.59,
+      "max_ledger_residual_j": 2.6290081223123707e-13,
+      "rf_exposure_max_wm2": 0.1904
+    },
+    "dueling-per-dqn": {
+      "n_episodes": 90,
+      "mean_return": -81.8855,
+      "icu_violations": 0,
+      "icu_pairs": 900,
+      "icu_violation_rate_pct": 0.0,
+      "max_icu_peak_s": 0.5,
+      "mean_icu_pdr": 0.999904,
+      "mean_all_neutral": 108.03,
+      "min_all_neutral": 105,
+      "mean_gw_handovers": 22.0,
+      "mean_ris_switches": 89.86,
+      "max_ledger_residual_j": 2.6290081223123707e-13,
+      "rf_exposure_max_wm2": 0.1904
+    },
+    "mahdrl-ddm-v4": {
+      "n_episodes": 90,
+      "mean_return": -80.323,
+      "icu_violations": 0,
+      "icu_pairs": 900,
+      "icu_violation_rate_pct": 0.0,
+      "max_icu_peak_s": 0.5,
+      "mean_icu_pdr": 0.999874,
+      "mean_all_neutral": 107.59,
+      "min_all_neutral": 104,
+      "mean_gw_handovers": 13.37,
+      "mean_ris_switches": 14.88,
+      "max_ledger_residual_j": 3.126388037344441e-13,
+      "rf_exposure_max_wm2": 0.1904
+    }
+  },
+  "scenarios": {
+    "stationary": {
+      "mahdrl-ddm-v4": {
+        "n_episodes": 90,
+        "mean_return": -76.6326,
+        "icu_violations": 0,
+        "icu_pairs": 900,
+        "icu_violation_rate_pct": 0.0,
+        "max_icu_peak_s": 0.25,
+        "mean_icu_pdr": 1.0,
+        "mean_all_neutral": 110.0,
+        "min_all_neutral": 110,
+        "mean_gw_handovers": 3.88,
+        "mean_ris_switches": 10.17,
+        "max_ledger_residual_j": 2.2737367544323206e-13,
+        "rf_exposure_max_wm2": 0.1904
+      }
+    },
+    "moving_staff": {
+      "mahdrl-ddm-v4": {
+        "n_episodes": 90,
+        "mean_return": -76.7164,
+        "icu_violations": 0,
+        "icu_pairs": 900,
+        "icu_violation_rate_pct": 0.0,
+        "max_icu_peak_s": 0.25,
+        "mean_icu_pdr": 1.0,
+        "mean_all_neutral": 110.0,
+        "min_all_neutral": 110,
+        "mean_gw_handovers": 3.94,
+        "mean_ris_switches": 10.47,
+        "max_ledger_residual_j": 2.3447910280083306e-13,
+        "rf_exposure_max_wm2": 0.1904
+      }
+    },
+    "body_shadowing": {
+      "mahdrl-ddm-v4": {
+        "n_episodes": 90,
+        "mean_return": -76.7286,
+        "icu_violations": 0,
+        "icu_pairs": 900,
+        "icu_violation_rate_pct": 0.0,
+        "max_icu_peak_s": 0.25,
+        "mean_icu_pdr": 1.0,
+        "mean_all_neutral": 110.0,
+        "min_all_neutral": 110,
+        "mean_gw_handovers": 3.96,
+        "mean_ris_switches": 10.38,
+        "max_ledger_residual_j": 2.3447910280083306e-13,
+        "rf_exposure_max_wm2": 0.1904
+      }
+    },
+    "wifi_ble_interference": {
+      "mahdrl-ddm-v4": {
+        "n_episodes": 90,
+        "mean_return": -77.1596,
+        "icu_violations": 0,
+        "icu_pairs": 900,
+        "icu_violation_rate_pct": 0.0,
+        "max_icu_peak_s": 0.375,
+        "mean_icu_pdr": 0.99997,
+        "mean_all_neutral": 110.0,
+        "min_all_neutral": 110,
+        "mean_gw_handovers": 2.6,
+        "mean_ris_switches": 9.56,
+        "max_ledger_residual_j": 2.6290081223123707e-13,
+        "rf_exposure_max_wm2": 0.1904
+      }
+    },
+    "charger_obstruction": {
+      "mahdrl-ddm-v4": {
+        "n_episodes": 90,
+        "mean_return": -77.5012,
+        "icu_violations": 0,
+        "icu_pairs": 900,
+        "icu_violation_rate_pct": 0.0,
+        "max_icu_peak_s": 0.25,
+        "mean_icu_pdr": 1.0,
+        "mean_all_neutral": 110.0,
+        "min_all_neutral": 110,
+        "mean_gw_handovers": 3.69,
+        "mean_ris_switches": 10.42,
+        "max_ledger_residual_j": 2.7000623958883807e-13,
+        "rf_exposure_max_wm2": 0.1904
+      }
+    },
+    "power_fluctuation": {
+      "mahdrl-ddm-v4": {
+        "n_episodes": 90,
+        "mean_return": -76.6725,
+        "icu_violations": 0,
+        "icu_pairs": 900,
+        "icu_violation_rate_pct": 0.0,
+        "max_icu_peak_s": 0.25,
+        "mean_icu_pdr": 1.0,
+        "mean_all_neutral": 110.0,
+        "min_all_neutral": 110,
+        "mean_gw_handovers": 4.06,
+        "mean_ris_switches": 10.54,
+        "max_ledger_residual_j": 2.1316282072803006e-13,
+        "rf_exposure_max_wm2": 0.1904
+      }
+    },
+    "gateway_failure": {
+      "mahdrl-ddm-v4": {
+        "n_episodes": 90,
+        "mean_return": -77.6395,
+        "icu_violations": 0,
+        "icu_pairs": 900,
+        "icu_violation_rate_pct": 0.0,
+        "max_icu_peak_s": 0.25,
+        "mean_icu_pdr": 1.0,
+        "mean_all_neutral": 110.0,
+        "min_all_neutral": 110,
+        "mean_gw_handovers": 13.67,
+        "mean_ris_switches": 12.82,
+        "max_ledger_residual_j": 2.3447910280083306e-13,
+        "rf_exposure_max_wm2": 0.1904
+      }
+    },
+    "network_congestion": {
+      "mahdrl-ddm-v4": {
+        "n_episodes": 90,
+        "mean_return": -76.6402,
+        "icu_violations": 0,
+        "icu_pairs": 900,
+        "icu_violation_rate_pct": 0.0,
+        "max_icu_peak_s": 0.25,
+        "mean_icu_pdr": 1.0,
+        "mean_all_neutral": 110.0,
+        "min_all_neutral": 110,
+        "mean_gw_handovers": 3.91,
+        "mean_ris_switches": 10.16,
+        "max_ledger_residual_j": 2.3447910280083306e-13,
+        "rf_exposure_max_wm2": 0.1904
+      }
+    },
+    "changing_positions": {
+      "mahdrl-ddm-v4": {
+        "n_episodes": 90,
+        "mean_return": -76.8299,
+        "icu_violations": 0,
+        "icu_pairs": 900,
+        "icu_violation_rate_pct": 0.0,
+        "max_icu_peak_s": 0.25,
+        "mean_icu_pdr": 1.0,
+        "mean_all_neutral": 110.0,
+        "min_all_neutral": 110,
+        "mean_gw_handovers": 3.98,
+        "mean_ris_switches": 10.07,
+        "max_ledger_residual_j": 2.6290081223123707e-13,
+        "rf_exposure_max_wm2": 0.1904
+      }
+    },
+    "battery_depletion": {
+      "mahdrl-ddm-v4": {
+        "n_episodes": 90,
+        "mean_return": -76.8825,
+        "icu_violations": 0,
+        "icu_pairs": 900,
+        "icu_violation_rate_pct": 0.0,
+        "max_icu_peak_s": 0.25,
+        "mean_icu_pdr": 1.0,
+        "mean_all_neutral": 110.0,
+        "min_all_neutral": 110,
+        "mean_gw_handovers": 4.44,
+        "mean_ris_switches": 12.27,
+        "max_ledger_residual_j": 2.3592239273284576e-16,
+        "rf_exposure_max_wm2": 0.1904
+      }
+    },
+    "combined_worst_case": {
+      "mahdrl-ddm-v4": {
+        "n_episodes": 90,
+        "mean_return": -80.323,
+        "icu_violations": 0,
+        "icu_pairs": 900,
+        "icu_violation_rate_pct": 0.0,
+        "max_icu_peak_s": 0.5,
+        "mean_icu_pdr": 0.999874,
+        "mean_all_neutral": 107.59,
+        "min_all_neutral": 104,
+        "mean_gw_handovers": 13.37,
+        "mean_ris_switches": 14.88,
+        "max_ledger_residual_j": 3.126388037344441e-13,
+        "rf_exposure_max_wm2": 0.1904
+      }
+    }
+  }
+}

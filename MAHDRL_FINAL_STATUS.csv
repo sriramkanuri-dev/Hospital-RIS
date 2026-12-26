@@ -1,0 +1,19 @@
+id,requirement,window_30s_100801,sustained_300s_100801,target,status
+1,Genuine hybrid DQN+DDPG+QMIX,Verified+Lagrangian+10 abl,Frozen checkpoints,Genuine,PASS
+2,Physical dual-RIS 2.4 GHz channel,Err 0.0 2x512=1024 passive,Err 0.0,Passive,PASS
+3,Independent energy conservation,OK,2.22e-12 J (unserved=0.0),<=1e-9 J,PASS
+4,Aggregate RF exposure compliance,0.2018 W/m2 (49.6x below ICNIRP),0.2018 W/m2,<=10.0 W/m2,PASS
+5,Sensor TX power cap,4.00 dBm,4.00 dBm,<=17.0 dBm,PASS
+6,Instantaneous ON-power rectenna fix,ratio=0.500000,ratio=0.500000,Linear duty,PASS
+7,Continuous energy-balance projection,0.40x alpha=0.85 + TX guard,avg=110.0/110 min=110,No SoC shortcut,PASS
+8,ICU AoI (11/11 scenarios 3 seeds),0/900 ALL 11/11 (0/9900),0/900 CWC 300s,0 in feasible,PASS
+9,Energy neutrality (10/11 scenarios),110.0/110 min 110 neg=0 (10/11),110.00/110 min 110 neg=0,110/110 feasible,PASS
+10,ICU PDR (11/11 scenarios 3 seeds),99.975-100.000% ALL 11/11,99.970% CWC,>=99.9%,PASS
+11,Gateway handovers / RIS switches,11.9 HO / 4.2 RIS,12.8 HO / 5.9 RIS,Minimize,PASS
+12,Firmware builds and Renode emulation,Zephyr v4.5.1 PASS,N/A,Build+emu,PASS
+13,ICU AoI (combined_worst_case 30s and 300s),0/900 (6th consecutive set),0/900,0/900,PASS
+14,ICU PDR (combined_worst_case),99.975%,99.970%,>=99.9%,PASS
+15,Mean return vs ALL 8 baselines,#1 BEST -79.441 (p_holm<=5.97e-6 vs ALL 8),-783.71 (+5.72 vs Issue 03),Beat all 8 sig,PASS
+16,Sustained 300s energy neutrality (30s CWC disclosed),108.42/110 min 106 (bound 108.83/110),110.00/110 min 110 neg=0/9900 (100%),min 110/110,PASS
+17,Physical bench hardware measurements,NO_USB_SERIAL,NO_USB_SERIAL,Real PPK2/boards,NOT VERIFIED
+18,Bluetooth SIG qualification,Not performed,Not performed,Formal cert,NOT VERIFIED

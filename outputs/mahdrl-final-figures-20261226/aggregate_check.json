@@ -1,0 +1,25 @@
+{
+  "all_equal_frozen": true,
+  "per_group": {
+    "random": true,
+    "fixed": true,
+    "heuristic": true,
+    "greedy": true,
+    "dqn": true,
+    "ddpg": true,
+    "qmix": true,
+    "dueling-per-dqn": true,
+    "mahdrl-ddm": true,
+    "mahdrl_300s": true,
+    "stationary": true,
+    "moving_staff": true,
+    "body_shadowing": true,
+    "wifi_ble_interference": true,
+    "charger_obstruction": true,
+    "power_fluctuation": true,
+    "gateway_failure": true,
+    "network_congestion": true,
+    "changing_positions": true,
+    "battery_depletion": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "later_deliverables_checked": false,
+  "docs_checked": [
+    "README.md",
+    "MAHDRL_UNIFIED_ARCHITECTURE.md",
+    "MAHDRL_CONSOLIDATION_REPORT.md",
+    "MAHDRL_EQUIVALENCE_VERIFICATION.md",
+    "MAHDRL_HISTORICAL_EVIDENCE_INDEX.md",
+    "MAHDRL_WEBSITE_COMPATIBILITY_AUDIT.md",
+    "configs/mahdrl/EXPERIMENT_OVERRIDES.md",
+    "docs/mahdrl/ACCEPTANCE_SCORECARD.md",
+    "docs/mahdrl/EVIDENCE_INDEX.md",
+    "docs/mahdrl/FINAL_RESEARCH_REPORT.md",
+    "docs/mahdrl/HARDWARE_FIRMWARE.md",
+    "docs/mahdrl/INSTALLATION.md",
+    "docs/mahdrl/REPRODUCTION.md",
+    "docs/mahdrl/SIMULATION.md",
+    "docs/mahdrl/TRAINING.md",
+    "HANDOVER.md",
+    "FILE_INDEX.md"
+  ],
+  "paths_checked": 420,
+  "missing": []
+}

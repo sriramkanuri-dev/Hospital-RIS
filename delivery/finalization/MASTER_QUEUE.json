@@ -1,0 +1,165 @@
+{
+  "queue": "MAHDRL final organization, documentation and handover (F01-F13)",
+  "timezone": "Asia/Kolkata",
+  "created_at": "2026-12-26T05:02:51+05:30",
+  "executor": "interactive Claude Code session (see SCHEDULE.txt)",
+  "phases": {
+    "F01": {
+      "title": "Persistent scheduling and dependency verification",
+      "status": "PARTIAL",
+      "attempts": 1,
+      "started_at": "2026-12-26T05:02:51+05:30",
+      "note": "Q01-Q07 PASS verified; 11/11 delivery checksums OK; no conflicting process; queue tracking in place; no systemd timer installed because an unattended claude run would require bypassing permission controls (SCHEDULE.txt)",
+      "finished_at": "2026-12-26T05:03:05+05:30",
+      "evidence": [
+        "delivery/finalization/SCHEDULE.txt",
+        "delivery/finalization/MASTER_QUEUE.json"
+      ]
+    },
+    "F02": {
+      "title": "Complete project inventory and backup",
+      "status": "PASS",
+      "attempts": 1,
+      "started_at": "2026-12-26T05:03:05+05:30",
+      "note": "36,611 files hashed; inventory 36,618 rows; dependency map; original tree; nothing changed since consolidation except Q02-Q07 additions; 431 GB free",
+      "finished_at": "2026-12-26T05:05:05+05:30",
+      "evidence": [
+        "delivery/finalization/PROJECT_FILE_INVENTORY.csv",
+        "delivery/finalization/DEPENDENCY_MAP.txt",
+        "delivery/finalization/PRE_ORGANIZATION_SHA256SUMS",
+        "delivery/finalization/ORIGINAL_DIRECTORY_TREE.txt"
+      ]
+    },
+    "F03": {
+      "title": "Professional folder organization",
+      "status": "PASS",
+      "attempts": 1,
+      "started_at": "2026-12-26T05:05:05+05:30",
+      "note": "correction: FINAL_DIRECTORY_TREE.txt was missing at F03 PASS; created during F08, regenerated at F13",
+      "finished_at": "2026-12-26T05:49:03+05:30",
+      "evidence": [
+        "delivery/finalization/FINAL_DIRECTORY_TREE.txt"
+      ]
+    },
+    "F04": {
+      "title": "Research evidence and graph collection",
+      "status": "PASS",
+      "attempts": 1,
+      "started_at": "2026-12-26T05:25:34+05:30",
+      "note": "17 figures from recorded data (35/35 categories covered; QMIX loss is its mixer TD loss; ablation is historical); 26 historical manifests re-verified: 7 clean, 19 with stale references, 0 corrupted raw data, 1 stage-local Markdown report rewritten after hashing, 2 snapshot binaries absent",
+      "finished_at": "2026-12-26T05:25:34+05:30",
+      "evidence": [
+        "delivery/finalization/FIGURE_INDEX.csv",
+        "delivery/finalization/RESEARCH_EVIDENCE_INDEX.csv",
+        "delivery/finalization/RESEARCH_RESULTS_SUMMARY.csv",
+        "delivery/finalization/HISTORICAL_MANIFEST_AUDIT.csv"
+      ]
+    },
+    "F05": {
+      "title": "Existing Word-document cleanup",
+      "status": "PASS",
+      "attempts": 1,
+      "started_at": "2026-12-26T05:25:34+05:30",
+      "note": "10 Word files in docs/ archived to archive/superseded-word-documents/docs (hashes verified) and removed from docs/",
+      "finished_at": "2026-12-26T05:25:34+05:30",
+      "evidence": [
+        "delivery/finalization/REMOVED_WORD_DOCUMENTS.csv"
+      ]
+    },
+    "F06": {
+      "title": "Professor 12-page visual report",
+      "status": "PASS",
+      "attempts": 1,
+      "started_at": "2026-12-26T05:25:34+05:30",
+      "note": "12 pages (11 pt body); 17 figures each with 1-3 line caption; numbers checked against episodes.csv, final JSON and figure CSVs",
+      "finished_at": "2026-12-26T05:32:19+05:30",
+      "evidence": [
+        "docs/MAHDRL_Complete_Project_Report.docx"
+      ]
+    },
+    "F07": {
+      "title": "IEEE research paper",
+      "status": "PASS",
+      "attempts": 1,
+      "started_at": "2026-12-26T05:32:19+05:30",
+      "note": "two-column paper, 7 pages at F07; 6 pages after the F09 layout fix (Fig. 7 column-width); 7 figures, 2 tables, 9 equations, Algorithm 1; 16 references verified (Crossref/arXiv)",
+      "finished_at": "2026-12-26T06:13:14+05:30",
+      "evidence": [
+        "docs/MAHDRL_IEEE_Research_Paper.pdf"
+      ]
+    },
+    "F08": {
+      "title": "Markdown documentation consolidation",
+      "status": "PASS",
+      "attempts": 1,
+      "started_at": "2026-12-26T05:42:20+05:30",
+      "note": "50 Markdown files archived and verified (sha256 -c), 44 removed, 6 kept as dependency exceptions; 36-chapter technical documentation; 36/36 TOC anchors resolve",
+      "finished_at": "2026-12-26T05:49:03+05:30",
+      "evidence": [
+        "docs/MAHDRL_TECHNICAL_DOCUMENTATION.md",
+        "archive/Historical_Documentation.tar.gz",
+        "delivery/finalization/DOCUMENTATION_MERGE_REPORT.csv"
+      ]
+    },
+    "F09": {
+      "title": "Document rendering and quality verification",
+      "status": "PASS",
+      "attempts": 1,
+      "started_at": "2026-12-26T05:49:03+05:30",
+      "note": "professor report 12 pages, 16 figures each 2-3 rendered caption lines; IEEE paper 6 pages; 31/31 claims equal source; 16/16 references verified; every page inspected",
+      "finished_at": "2026-12-26T05:51:57+05:30",
+      "evidence": [
+        "delivery/finalization/DOCUMENT_QUALITY_REPORT.txt"
+      ]
+    },
+    "F10": {
+      "title": "Final execution guides and reference updates",
+      "status": "PASS",
+      "attempts": 1,
+      "started_at": "2026-12-26T05:51:57+05:30",
+      "note": "README rewritten; doctor OK, compare, simulate example, train --dry-run, website /api/health OK; CLI arguments listed from --help; previous README archived (sha256 d4f44f... matches pre-organization manifest)",
+      "finished_at": "2026-12-26T05:53:23+05:30",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    "F11": {
+      "title": "Complete project packaging",
+      "status": "PASS",
+      "attempts": 1,
+      "started_at": "2026-12-26T05:53:23+05:30",
+      "note": "5 packages built and verified: A 261.2 MB (clean install verified), B 6.2 MB, C 7.5 GB in 2 parts (36,622 files, decompresses), D 102.7 MB, E 4.6 MB; SHA256SUMS 6/6 OK; frozen archive unchanged; secrets/credentials/runs excluded",
+      "finished_at": "2026-12-26T06:13:04+05:30",
+      "evidence": [
+        "delivery/final-packages/PACKAGE_MANIFEST.csv",
+        "delivery/final-packages/SHA256SUMS"
+      ]
+    },
+    "F12": {
+      "title": "Clean installation and reproducibility verification",
+      "status": "PARTIAL",
+      "attempts": 0,
+      "finished_at": "2026-12-26T06:09:34+05:30",
+      "note": "clean install from package A: 18/20 checks PASS (345/345 tests, doctor OK, 22/22 checkpoints, 266/266 equivalence fields, website, historical paths); setup_linux.sh networked install and fresh dependency resolution NOT VERIFIED (uv not installed); repository 345/345",
+      "evidence": [
+        "delivery/finalization/CLEAN_INSTALL_VERIFICATION.txt",
+        "delivery/finalization/FINAL_REGRESSION_REPORT.txt",
+        "delivery/finalization/FINAL_NUMERICAL_EQUIVALENCE.txt",
+        "delivery/finalization/FINAL_PACKAGE_VERIFICATION.txt"
+      ]
+    },
+    "F13": {
+      "title": "Final master handover and project freeze",
+      "status": "PASS",
+      "attempts": 1,
+      "started_at": "2026-12-26T06:09:34+05:30",
+      "note": "master handover written; README directs to documents and packages; root SHA256SUMS; directory tree regenerated; project frozen; no schedule existed to disable (SCHEDULE.txt)",
+      "finished_at": "2026-12-26T06:13:14+05:30",
+      "evidence": [
+        "delivery/MAHDRL_MASTER_HANDOVER.txt",
+        "SHA256SUMS"
+      ]
+    }
+  },
+  "updated_at": "2026-12-26T06:13:14+05:30"
+}

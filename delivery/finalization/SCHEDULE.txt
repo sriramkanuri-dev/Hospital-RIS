@@ -1,0 +1,35 @@
+MAHDRL final queue F01-F13: scheduling record
+Timezone: Asia/Kolkata
+
+Executor
+  The queue runs inside the interactive Claude Code session that received the request
+  (Claude Code 2.1.357, /home/sriramkanuri/.local/bin/claude, Claude desktop app, Code tab).
+  Phases run in dependency order F01 -> F13. Each phase start, finish, status, attempt
+  count and evidence is written by delivery/finalization/qstatus.py to MASTER_QUEUE.json
+  and appended to MASTER_EXECUTION.log.
+
+No timer was installed
+  Checked: `claude --help` offers non-interactive runs (-p/--print) but no built-in local
+  scheduler; `systemctl --user list-timers` shows only arch-update.timer.
+  A user-level systemd timer could start `claude -p`, but an unattended run cannot answer
+  permission prompts. It would have to be started with --dangerously-skip-permissions or a
+  broad --allowedTools list, which would bypass the session's permission controls. The
+  request says not to bypass permission or security controls, so no timer, cron job or
+  other scheduler was created, and there is nothing to disable afterwards.
+
+Resume, retry and duplicate protection
+  * qstatus.py refuses to mark a phase RUNNING if it is already RUNNING (duplicate start).
+  * Retries: each RUNNING record increments `attempts`; a phase is retried at most 3 times.
+  * Resume: a new session reads MASTER_QUEUE.json, skips PASS phases and restarts at the
+    first phase that is not PASS. Every phase writes its outputs to delivery/finalization/
+    or its documented location, and phase outputs are not overwritten once a later phase
+    depends on them.
+  * A FAIL in a critical verification (tests, evidence checksums, numerical equivalence,
+    checkpoint loading) marks dependent phases BLOCKED.
+
+Preconditions checked at 2026-12-26 05:02 IST
+  * delivery/QUEUE_STATUS.json: Q01-Q07 all PASS, status COMPLETE_FROZEN
+    (started 2026-12-25 21:39:20, completed 21:42:30).
+  * No other process editing the repository: no python, pytest, training or claude CLI
+    process running apart from the Claude desktop app itself.
+  * Disk: /home 431 GB free of 476 GB.

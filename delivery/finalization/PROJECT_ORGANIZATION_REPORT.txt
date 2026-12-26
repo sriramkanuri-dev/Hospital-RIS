@@ -1,0 +1,40 @@
+MAHDRL project organisation report (F03), 26 December 2026, Asia/Kolkata
+
+Approach
+  The target layout in the request is logical. Files were moved only where nothing references them; everything that code,
+  tests, checkpoint loaders or checksum manifests reference keeps its original path, and a small index file in the
+  logical folder points to it.
+
+Moves (all hash-verified, recorded in FILE_RELOCATION_MAP.csv)
+  29 superseded root reports           -> archive/historical-root-reports/   (0 code or manifest references before moving)
+  10 superseded Word files from docs/  -> archive/superseded-word-documents/docs/ (F05, REMOVED_WORD_DOCUMENTS.csv)
+  Nothing else was moved. No source, configuration, checkpoint, result or figure file was renamed or edited.
+
+Logical folders (index files, new)
+  models/MODEL_INDEX.csv            15 final checkpoints + 7 historical PPO checkpoints, sha256, loader, load check (22/22 load)
+  results/RESULTS_INDEX.csv         109 result folders, classified final / training / ablation / independent simulation /
+                                    hardware-software / historical stage A-D
+  figures/                          17 final figures (PNG + SVG + CSV data), FIGURE_INDEX.csv; generator:
+                                    outputs/mahdrl-final-figures-20261226/make_figures.py
+  website/WEBSITE_INDEX.txt         website stays in wardrl/mahdrl/web (served from the package)
+  simulation/SIMULATION_INDEX.txt   Python final engine, ns-3.44 and C++17 cross-check, historical ns-3 simulator
+  hardware/HARDWARE_INDEX.txt       firmware source, builds, emulation, status
+  LICENSE                           licence notice with a placeholder for the authors' choice and third-party licences
+
+Kept in place (referenced)
+  wardrl/ (incl. version3, version4, hospital), configs/, NS-3 Simulation/, PHYSICAL_HARDWARE_VERIFICATION/, outputs/,
+  tests/, scripts/, root MAHDRL_* files listed in outputs/mahdrl-final-gap0093-20261225/SHA256SUMS.
+
+Temporary artefacts (identified, not deleted; excluded from packages)
+  __pycache__/, .pytest_cache/, .venv/, .venv.broken-cachyos-20261222/, .project-python/,
+  PHYSICAL_HARDWARE_VERIFICATION/toolchains/ (7.9 GB external toolchains), NS-3 Simulation/build intermediate objects.
+
+Verification (26 Dec 2026)
+  Imports: 20/20 wardrl.mahdrl modules import.
+  Topology: 11 ward agents, 110 patients, 23 gateways, 55 chargers, 2 x 512-element RIS (read from HospitalEnv).
+  Checkpoints: 22/22 load; final checkpoints give an action of shape (11,); bytes unchanged.
+  Final evidence: outputs/mahdrl-final-gap0093-20261225/SHA256SUMS 16/16 OK.
+  Website: / 200, /static/style.css 200, /static/app.js 200, /api/health OK, /api/topology, /api/results, /api/provenance 200.
+  Numerical equivalence: the full frozen protocol (1,560 episodes) re-run through wardrl.mahdrl gives aggregates equal to
+  FINAL_VALIDATION_100801.json for all 20 groups (outputs/mahdrl-final-figures-20261226/aggregate_check.json).
+  Historical manifests: HISTORICAL_MANIFEST_AUDIT.csv / .json (see RESEARCH_EVIDENCE_INDEX.csv).

@@ -1,0 +1,22 @@
+{
+  "rss_slope_mib_per_wall_s": 0.25359225608729463,
+  "rss_slope_mib_per_epoch": 0.4116647623817083,
+  "epoch_wall_s_first5": [
+    2.086,
+    1.924,
+    1.8970000000000002,
+    1.9269999999999996,
+    1.9429999999999996
+  ],
+  "epoch_wall_s_last5": [
+    1.5529999999999973,
+    1.5690000000000026,
+    1.5660000000000025,
+    1.573999999999998,
+    1.5889999999999986
+  ],
+  "mean_epoch_wall_s_excluding_first": 1.6233333333333333,
+  "events_per_epoch_approx": 1760,
+  "projection_note": "cumulative event list grows linearly; projection only, not measured beyond 25 epochs",
+  "projected_rss_growth_mib_per_hour_of_simulated_time": 740.996572287075
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Why the closed-loop ledger spends about 3x the paired Python ledger for the same packet count (seed 1603, 8 s, 0.25 s sampling)",
+  "duty_cycling": true,
+  "mean_tx_power_scale": 0.13106437386861333,
+  "median_tx_power_scale": 0.05,
+  "python_consumed_j": 0.512642291576905,
+  "python_offered": 3520,
+  "python_j_per_packet": 0.00014563701465252982,
+  "closed_loop_j_per_packet_formula": 0.000428,
+  "python_formula_with_mean_scale": 0.000167319312160584
+}

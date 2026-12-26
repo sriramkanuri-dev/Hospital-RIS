@@ -1,0 +1,15 @@
+{
+  "updates": 500,
+  "train_seed": 321,
+  "evaluation_seeds": [
+    911,
+    912,
+    913
+  ],
+  "arms": [
+    "control",
+    "guided",
+    "freshness",
+    "curriculum"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "output": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/claude-final-smoke-tests/runs/nemotron-benchmark-reproduction/fixed17dbm-i250ms-seed8811.json",
+  "pdr": 0.9997159090909091,
+  "weighted_aoi_s": 0.12805217246128317,
+  "mean_aoi_s": 0.12843883475301035,
+  "maximum_aoi_s": 0.5,
+  "control_ticks": 48,
+  "net_energy_j": -1.521342427013446,
+  "conservation_residual_j": -1.1168843627729075e-13
+}

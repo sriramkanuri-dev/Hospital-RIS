@@ -1,0 +1,10 @@
+controller,gw_handovers
+random,491.67
+fixed,22.0
+heuristic,22.1
+greedy,142.03
+dqn,16.0
+ddpg,22.0
+qmix,14.61
+dueling-per-dqn,18.67
+mahdrl-ddm-v4,14.38

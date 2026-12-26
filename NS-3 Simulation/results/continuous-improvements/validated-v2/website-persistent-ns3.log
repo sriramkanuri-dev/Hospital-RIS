@@ -1,0 +1,10 @@
+{
+  "output": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/website-persistent-ns3.json",
+  "pdr": 0.9977272727272727,
+  "weighted_aoi_s": 0.12851548939491791,
+  "mean_aoi_s": 0.1290939332942871,
+  "maximum_aoi_s": 0.9089362430000001,
+  "control_ticks": 48,
+  "net_energy_j": -1.522169989602321,
+  "conservation_residual_j": -2.6711965972481266e-13
+}

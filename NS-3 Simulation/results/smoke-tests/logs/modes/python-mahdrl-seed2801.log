@@ -1,0 +1,26 @@
+{
+  "evidence": "Python mathematical/event-timing model",
+  "mode": "python",
+  "controller": "mahdrl",
+  "seed": 2801,
+  "config": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/config/hospital_v2_selected.json",
+  "duration_requested_s": 4.0,
+  "duration_simulated_s": 3.999999999999994,
+  "beds": 110,
+  "generated": 2059,
+  "received": 2056,
+  "pdr": 0.9985429820301117,
+  "weighted_time_average_aoi_s": 0.19236518843487077,
+  "mean_patient_aoi_s": 0.18772727272727197,
+  "worst_patient_average_aoi_s": 0.2313545009123901,
+  "maximum_patient_peak_aoi_s": 0.6001409118419323,
+  "mean_sinr_linear": 1143.5490592784674,
+  "mean_goodput_bps": 4784.872727272727,
+  "mean_rf_received_w": 3.6704910968995015e-07,
+  "mean_dc_harvested_w": 2.654667146577917e-11,
+  "net_battery_energy_j": -0.3062573613779165,
+  "battery_survivors": 110,
+  "packet_events_jsonl": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/smoke-tests/runs/modes/python-mahdrl-seed2801-events.jsonl",
+  "evidence_boundary": "modeled RF and energy; not packet-level ns-3 or hardware"
+}
+[measure] python-mahdrl-seed2801: exit=0 wall=3.26s cpu=10.63s peakRSS=232.3MiB

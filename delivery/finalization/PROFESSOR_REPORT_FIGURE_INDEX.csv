@@ -1,0 +1,17 @@
+figure,file,page,caption_lines_rendered,explanation_1_to_3_lines,data
+1,figures/fig01_hospital_topology.png,3,3,True,figures/fig01_hospital_topology.csv
+2,figures/fig02_mahdrl_architecture.png,4,2,True,diagram/screenshot (no data series)
+3,figures/fig03_training_reward.png,5,3,True,figures/fig03_training_reward.csv
+4,figures/fig04_training_losses.png,5,2,True,figures/fig04_training_losses.csv
+5,figures/fig05_training_stability.png,5,2,True,figures/fig05_training_stability.csv
+6,figures/fig06_controller_comparison.png,6,3,True,figures/fig06_controller_comparison.csv
+7,figures/fig07_communication_30s.png,7,3,True,figures/fig07_communication_30s.csv
+8,figures/fig08_communication_30s_300s.png,7,2,True,figures/fig08_communication_30s_300s.csv
+9,figures/fig09_ris_gateway.png,8,3,True,figures/fig09_ris_gateway.csv
+10,figures/fig10_sinr_failover_trace.png,8,3,True,figures/fig10_sinr_failover_trace.csv
+11,figures/fig11_energy_harvesting.png,9,3,True,figures/fig11_energy_harvesting.csv
+12,figures/fig12_energy_neutrality_exposure.png,9,3,True,figures/fig12_energy_neutrality_exposure.csv
+13,figures/fig13_robustness.png,10,3,True,figures/fig13_robustness.csv
+14,figures/fig14_ablation.png,10,3,True,figures/fig14_ablation.csv
+15,figures/fig15_independent_simulation_crosscheck.png,10,3,True,figures/fig15_independent_simulation_crosscheck.csv
+16,figures/fig16_website_playback.jpg,11,2,True,diagram/screenshot (no data series)

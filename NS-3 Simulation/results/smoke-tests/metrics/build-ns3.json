@@ -1,0 +1,22 @@
+{
+  "label": "build-ns3",
+  "command": [
+    "NS-3 Simulation/scripts/build_ns3.sh"
+  ],
+  "exit_code": 0,
+  "wall_s": 6.396711691995733,
+  "cpu_user_s": 5.969079,
+  "cpu_system_s": 0.418631,
+  "cpu_total_s": 6.38771,
+  "mean_cpu_percent_one_core": 99.8592762589723,
+  "mean_cores_busy": 0.998592762589723,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 588.4140625,
+  "peak_sampled_tree_rss_mib": 591.41796875,
+  "peak_sampled_cpu_percent_one_core": 103.82796627064897,
+  "max_processes": 3,
+  "sample_interval_s": 0.2,
+  "sample_count": 31,
+  "finished_at": "2026-12-12T04:40:43+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

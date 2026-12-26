@@ -1,0 +1,1126 @@
+{
+  "evidence": "replay of recorded ns-3 packet events",
+  "duration_s": 8.25,
+  "stations": 110,
+  "generated": 3520,
+  "received": 3513,
+  "pdr": 0.9980113636363637,
+  "mean_server_aoi_s": 0.12907093642148068,
+  "priority_weighted_mean_aoi_s": 0.1293453575387397,
+  "maximum_instantaneous_aoi_s": 1.1334633580000002,
+  "mean_delay_s": 0.0006992849695416899,
+  "goodput_bps": 436037.8181818182,
+  "per_station": [
+    {
+      "station": 1,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13295043357575762,
+      "peak_aoi_s": 0.5,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 2,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13267567656606039,
+      "peak_aoi_s": 0.4943749999999998,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 3,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13238164718045425,
+      "peak_aoi_s": 0.4887499999999996,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 4,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.132072757477197,
+      "peak_aoi_s": 0.48312499999999936,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 5,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13175907875545445,
+      "peak_aoi_s": 0.47749999999999915,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 6,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13140027748068178,
+      "peak_aoi_s": 0.4718750000000007,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 7,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13106367826954532,
+      "peak_aoi_s": 0.4662500000000005,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 8,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13081140312022732,
+      "peak_aoi_s": 0.4606250000000003,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 9,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13050887607212125,
+      "peak_aoi_s": 0.45500000000000007,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 10,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.130278367368409,
+      "peak_aoi_s": 0.44937499999999986,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 11,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13302455993939394,
+      "peak_aoi_s": 0.5,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 12,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1326539593784846,
+      "peak_aoi_s": 0.4943749999999998,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 13,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1322829276878785,
+      "peak_aoi_s": 0.4887499999999996,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 14,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13203363842696964,
+      "peak_aoi_s": 0.48312499999999936,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 15,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13170167276303024,
+      "peak_aoi_s": 0.47749999999999915,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 16,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13139672075530306,
+      "peak_aoi_s": 0.4718750000000007,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 17,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1311044627269696,
+      "peak_aoi_s": 0.4662500000000005,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 18,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13078942956318196,
+      "peak_aoi_s": 0.4606250000000003,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 19,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1306034231175759,
+      "peak_aoi_s": 0.45500000000000007,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 20,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13025521386272712,
+      "peak_aoi_s": 0.44937499999999986,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 21,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13302767706060603,
+      "peak_aoi_s": 0.5,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 22,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13250587687151502,
+      "peak_aoi_s": 0.4924999999999997,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 23,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1322312771509091,
+      "peak_aoi_s": 0.48499999999999943,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 24,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13163516408757567,
+      "peak_aoi_s": 0.47749999999999915,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 25,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13128675117696975,
+      "peak_aoi_s": 0.47000000000000064,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 26,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13089038036818193,
+      "peak_aoi_s": 0.46250000000000036,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 27,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1306539147654546,
+      "peak_aoi_s": 0.45500000000000007,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 28,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13016842148757551,
+      "peak_aoi_s": 0.4474999999999998,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 29,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12991451142545468,
+      "peak_aoi_s": 0.4399999999999995,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 30,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12946856523666658,
+      "peak_aoi_s": 0.4324999999999992,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 31,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13010377793787864,
+      "peak_aoi_s": 0.44374999999999964,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 32,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1298450324609849,
+      "peak_aoi_s": 0.43812499999999943,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 33,
+      "priority": "normal",
+      "generated": 32,
+      "received": 31,
+      "pdr": 0.96875,
+      "mean_aoi_s": 0.13176115159636367,
+      "peak_aoi_s": 0.4324999999999992,
+      "goodput_bps": 3847.757575757576
+    },
+    {
+      "station": 34,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12933868506492424,
+      "peak_aoi_s": 0.4268750000000008,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 35,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12903414835348476,
+      "peak_aoi_s": 0.42125000000000057,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 36,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1287507313571971,
+      "peak_aoi_s": 0.41562500000000036,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 37,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12855068881575774,
+      "peak_aoi_s": 0.41000000000000014,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 38,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12844136461787878,
+      "peak_aoi_s": 0.40437499999999993,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 39,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1283148737521211,
+      "peak_aoi_s": 0.3987499999999997,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 40,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12802972693530312,
+      "peak_aoi_s": 0.3931249999999995,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 41,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.13002516396969674,
+      "peak_aoi_s": 0.44374999999999964,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 42,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12982059934250012,
+      "peak_aoi_s": 0.43812499999999943,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 43,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12952623323181822,
+      "peak_aoi_s": 0.4324999999999992,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 44,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12925882783931825,
+      "peak_aoi_s": 0.4268750000000008,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 45,
+      "priority": "normal",
+      "generated": 32,
+      "received": 31,
+      "pdr": 0.96875,
+      "mean_aoi_s": 0.1314521680999999,
+      "peak_aoi_s": 0.42125000000000057,
+      "goodput_bps": 3847.757575757576
+    },
+    {
+      "station": 46,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12887547771856087,
+      "peak_aoi_s": 0.41562500000000036,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 47,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12866212955515172,
+      "peak_aoi_s": 0.41000000000000014,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 48,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12844513142628783,
+      "peak_aoi_s": 0.40437499999999993,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 49,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12816702226227264,
+      "peak_aoi_s": 0.3987499999999997,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 50,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12804816347303036,
+      "peak_aoi_s": 0.3931249999999995,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 51,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12922675293333333,
+      "peak_aoi_s": 0.4250000000000007,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 52,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12897697786545478,
+      "peak_aoi_s": 0.4175000000000004,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 53,
+      "priority": "normal",
+      "generated": 32,
+      "received": 31,
+      "pdr": 0.96875,
+      "mean_aoi_s": 0.13139348355272737,
+      "peak_aoi_s": 0.41000000000000014,
+      "goodput_bps": 3847.757575757576
+    },
+    {
+      "station": 54,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12831228436484843,
+      "peak_aoi_s": 0.40249999999999986,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 55,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12806758922303005,
+      "peak_aoi_s": 0.3949999999999996,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 56,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12799502455757575,
+      "peak_aoi_s": 0.3874999999999993,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 57,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12773131838424243,
+      "peak_aoi_s": 0.3800000000000008,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 58,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12739108993999984,
+      "peak_aoi_s": 0.3725000000000005,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 59,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12709242220484865,
+      "peak_aoi_s": 0.3650000000000002,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 60,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12691516522575746,
+      "peak_aoi_s": 0.35749999999999993,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 61,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12789064747272727,
+      "peak_aoi_s": 0.3874999999999993,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 62,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12770713614931825,
+      "peak_aoi_s": 0.38187500000000085,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 63,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12750304929848483,
+      "peak_aoi_s": 0.37625000000000064,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 64,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12718349836181847,
+      "peak_aoi_s": 0.3706250000000004,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 65,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1271464885248486,
+      "peak_aoi_s": 0.3650000000000002,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 66,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12709355864393931,
+      "peak_aoi_s": 0.359375,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 67,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1269802492327271,
+      "peak_aoi_s": 0.3537499999999998,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 68,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1268335763287876,
+      "peak_aoi_s": 0.3481249999999996,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 69,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12679816304636363,
+      "peak_aoi_s": 0.34249999999999936,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 70,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12645414848121203,
+      "peak_aoi_s": 0.33687499999999915,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 71,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12787274283636366,
+      "peak_aoi_s": 0.3874999999999993,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 72,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12781453560954553,
+      "peak_aoi_s": 0.38187500000000085,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 73,
+      "priority": "critical",
+      "generated": 32,
+      "received": 28,
+      "pdr": 0.875,
+      "mean_aoi_s": 0.1890539064912121,
+      "peak_aoi_s": 1.1334633580000002,
+      "goodput_bps": 3475.3939393939395
+    },
+    {
+      "station": 74,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12735159778984873,
+      "peak_aoi_s": 0.3706250000000004,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 75,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12778150500969718,
+      "peak_aoi_s": 0.3650000000000002,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 76,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12731624437500005,
+      "peak_aoi_s": 0.359375,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 77,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1268417203390907,
+      "peak_aoi_s": 0.3537499999999998,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 78,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12688541011537857,
+      "peak_aoi_s": 0.3481249999999996,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 79,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1266876890160605,
+      "peak_aoi_s": 0.34249999999999936,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 80,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12642398585242423,
+      "peak_aoi_s": 0.33687499999999915,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 81,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12687818764242403,
+      "peak_aoi_s": 0.34999999999999964,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 82,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12653611735545453,
+      "peak_aoi_s": 0.34249999999999936,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 83,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12646976805818194,
+      "peak_aoi_s": 0.33500000000000085,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 84,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1261488011515151,
+      "peak_aoi_s": 0.32750000000000057,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 85,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12606903376484865,
+      "peak_aoi_s": 0.3200000000000003,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 86,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1259576266060606,
+      "peak_aoi_s": 0.3125,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 87,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12594719614424224,
+      "peak_aoi_s": 0.3049999999999997,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 88,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1258156261163637,
+      "peak_aoi_s": 0.29749999999999943,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 89,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.125688695849697,
+      "peak_aoi_s": 0.28999999999999915,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 90,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1256271097290909,
+      "peak_aoi_s": 0.28250000000000064,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 91,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12642588885757575,
+      "peak_aoi_s": 0.3312500000000007,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 92,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12624627311363623,
+      "peak_aoi_s": 0.3256250000000005,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 93,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12621462781818196,
+      "peak_aoi_s": 0.3200000000000003,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 94,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12596363509386366,
+      "peak_aoi_s": 0.31437500000000007,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 95,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12611502517803017,
+      "peak_aoi_s": 0.30874999999999986,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 96,
+      "priority": "moderate",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1259307003352271,
+      "peak_aoi_s": 0.30312499999999964,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 97,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12594599233666673,
+      "peak_aoi_s": 0.29749999999999943,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 98,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12565293494689392,
+      "peak_aoi_s": 0.2918749999999992,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 99,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12576924497651515,
+      "peak_aoi_s": 0.2862500000000008,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 100,
+      "priority": "normal",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12564465878234846,
+      "peak_aoi_s": 0.28062500000000057,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 101,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1263899800795455,
+      "peak_aoi_s": 0.3312500000000007,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 102,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12623820372583316,
+      "peak_aoi_s": 0.3256250000000005,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 103,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12619355256363649,
+      "peak_aoi_s": 0.3200000000000003,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 104,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12617354756507582,
+      "peak_aoi_s": 0.31437500000000007,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 105,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12602087581833324,
+      "peak_aoi_s": 0.30874999999999986,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 106,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12599677652386349,
+      "peak_aoi_s": 0.30312499999999964,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 107,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12590138569000014,
+      "peak_aoi_s": 0.29749999999999943,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 108,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12576808860886363,
+      "peak_aoi_s": 0.2918749999999992,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 109,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.1257726375834849,
+      "peak_aoi_s": 0.2862500000000008,
+      "goodput_bps": 3971.878787878788
+    },
+    {
+      "station": 110,
+      "priority": "critical",
+      "generated": 32,
+      "received": 32,
+      "pdr": 1.0,
+      "mean_aoi_s": 0.12559701159189393,
+      "peak_aoi_s": 0.28062500000000057,
+      "goodput_bps": 3971.878787878788
+    }
+  ],
+  "traffic_duration_s": 8.0,
+  "drain_s": 0.25,
+  "event_time_offset_s": 1.0,
+  "priority_source": "matching synthetic Python seed cohort; priority values are not ns-3 packet fields",
+  "mode": "replay",
+  "event_files": [
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/smoke-tests/runs/modes/ns3-reflected-seed1603-packet-events/selected-config-reflected-code-1-seed1603-channel0.csv",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/smoke-tests/runs/modes/ns3-reflected-seed1603-packet-events/selected-config-reflected-code-1-seed1603-channel1.csv",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/smoke-tests/runs/modes/ns3-reflected-seed1603-packet-events/selected-config-reflected-code-1-seed1603-channel2.csv"
+  ]
+}
+[measure] replay-new-seed1603: exit=0 wall=0.31s cpu=1.98s peakRSS=46.7MiB

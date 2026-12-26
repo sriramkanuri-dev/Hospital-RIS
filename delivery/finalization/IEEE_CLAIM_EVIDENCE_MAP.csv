@@ -1,0 +1,32 @@
+claim,stated_in_documents,value_in_source,match,source
+MAHDRL-DDM mean return 30 s,-79.441,-79.441,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json controllers_30s.mahdrl-ddm-v4.mean_return
+rank among nine controllers,1,1,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+advantage over DQN,0.132,0.132,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json statistical_comparisons_30s.mahdrl_vs_dqn
+p_Holm vs DQN,5.97e-06,5.97e-06,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+Cohen's d vs DQN,1.08,1.08,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+all 8 comparisons significant,True,True,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+advantage over fixed rule,0.926,0.926,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+ICU violations 30 s,0/900,0/900,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+ICU violations 300 s,0/900,0/900,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json mahdrl_300s
+all nine controllers 0 ICU violations at 30 s,True,True,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+ICU PDR 30 s,99.975%,99.975%,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+ICU PDR 300 s,99.970%,99.970%,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+"energy-neutral 300 s (mean, min)","110.00, 110","110.00, 110",True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+negative observations 300 s,0,0,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+"energy-neutral 30 s (mean, min)","108.42, 106","108.42, 106",True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+negative observations 30 s,142,142,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+unserved energy 300 s (J),0.0,0.0,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+max ledger residual 300 s (J),2.22e-12,2.22e-12,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+max modelled exposure (W/m2),0.2018,0.2018,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+handovers / RIS switches 30 s,11.94 / 4.24,11.94 / 4.24,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+handovers / RIS switches 300 s,12.76 / 5.89,12.76 / 5.89,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness: 0 ICU violations in all 11 scenarios,True,True,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json robustness_11_scenarios_30s
+robustness: 110/110 in 10 non-worst-case scenarios,True,True,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness: minimum ICU PDR,99.975%,99.975%,True,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+30 s physical bound (constant max charging),108.83,108.83,True,outputs/mahdrl-final-precision-20261225/DIAGNOSIS_100601.json phys_bound_30s_duty090_tx_m8
+"MAHDRL-DDM training reward, last 20 episodes (mean of 3 seeds)",-92.7,-92.7,True,outputs/mahdrl-5hz-final-20261225/training_summary_5hz.json
+training wall time per run (s),254-394,254-394,True,training_summary_5hz.json
+ablation: no gateway redundancy return,-534.5,-534.5,True,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json
+ablation: without energy projection return,-88.8,-88.8,True,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json
+retransmission share MAHDRL-DDM,3.6%,3.6%,True,"outputs/mahdrl-final-figures-20261226/episodes.csv (re-run, aggregates equal frozen JSON)"
+all-patient PDR MAHDRL-DDM,99.38%,99.38%,True,outputs/mahdrl-final-figures-20261226/episodes.csv

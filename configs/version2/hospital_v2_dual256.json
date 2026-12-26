@@ -1,0 +1,303 @@
+{
+  "wards": [
+    {
+      "beds": 10,
+      "manual_aps": 2,
+      "size": [
+        24.0,
+        12.0,
+        3.5
+      ],
+      "obstacles": [],
+      "ris_position": null,
+      "ris_yaw_deg": 0.0,
+      "charger_position": null,
+      "kind": "general"
+    },
+    {
+      "beds": 10,
+      "manual_aps": 2,
+      "size": [
+        24.0,
+        12.0,
+        3.5
+      ],
+      "obstacles": [],
+      "ris_position": null,
+      "ris_yaw_deg": 0.0,
+      "charger_position": null,
+      "kind": "general"
+    },
+    {
+      "beds": 10,
+      "manual_aps": 2,
+      "size": [
+        24.0,
+        12.0,
+        3.5
+      ],
+      "obstacles": [],
+      "ris_position": null,
+      "ris_yaw_deg": 0.0,
+      "charger_position": null,
+      "kind": "general"
+    },
+    {
+      "beds": 10,
+      "manual_aps": 2,
+      "size": [
+        24.0,
+        12.0,
+        3.5
+      ],
+      "obstacles": [],
+      "ris_position": null,
+      "ris_yaw_deg": 0.0,
+      "charger_position": null,
+      "kind": "general"
+    },
+    {
+      "beds": 10,
+      "manual_aps": 2,
+      "size": [
+        24.0,
+        12.0,
+        3.5
+      ],
+      "obstacles": [],
+      "ris_position": null,
+      "ris_yaw_deg": 0.0,
+      "charger_position": null,
+      "kind": "general"
+    },
+    {
+      "beds": 10,
+      "manual_aps": 2,
+      "size": [
+        24.0,
+        12.0,
+        3.5
+      ],
+      "obstacles": [],
+      "ris_position": null,
+      "ris_yaw_deg": 0.0,
+      "charger_position": null,
+      "kind": "general"
+    },
+    {
+      "beds": 10,
+      "manual_aps": 2,
+      "size": [
+        24.0,
+        12.0,
+        3.5
+      ],
+      "obstacles": [],
+      "ris_position": null,
+      "ris_yaw_deg": 0.0,
+      "charger_position": null,
+      "kind": "general"
+    },
+    {
+      "beds": 10,
+      "manual_aps": 2,
+      "size": [
+        24.0,
+        12.0,
+        3.5
+      ],
+      "obstacles": [],
+      "ris_position": null,
+      "ris_yaw_deg": 0.0,
+      "charger_position": null,
+      "kind": "general"
+    },
+    {
+      "beds": 10,
+      "manual_aps": 2,
+      "size": [
+        24.0,
+        12.0,
+        3.5
+      ],
+      "obstacles": [],
+      "ris_position": null,
+      "ris_yaw_deg": 0.0,
+      "charger_position": null,
+      "kind": "general"
+    },
+    {
+      "beds": 10,
+      "manual_aps": 2,
+      "size": [
+        24.0,
+        12.0,
+        3.5
+      ],
+      "obstacles": [],
+      "ris_position": null,
+      "ris_yaw_deg": 0.0,
+      "charger_position": null,
+      "kind": "general"
+    },
+    {
+      "beds": 10,
+      "manual_aps": 3,
+      "size": [
+        24.0,
+        12.0,
+        3.5
+      ],
+      "obstacles": [],
+      "ris_position": null,
+      "ris_yaw_deg": 0.0,
+      "charger_position": null,
+      "kind": "icu",
+      "ris_panels": [
+        {
+          "label": "ICU-RIS-A",
+          "position": [
+            0.1,
+            6.0,
+            2.8
+          ],
+          "yaw_deg": 0.0,
+          "elements": 256,
+          "spacing_m": 0.05,
+          "aperture_m": 0.85
+        },
+        {
+          "label": "ICU-RIS-B",
+          "position": [
+            23.9,
+            6.0,
+            2.8
+          ],
+          "yaw_deg": 180.0,
+          "elements": 256,
+          "spacing_m": 0.05,
+          "aperture_m": 0.85
+        }
+      ]
+    }
+  ],
+  "mode": "dynamic",
+  "beds_per_ap": 7,
+  "inter_ward_gap_m": 3.0,
+  "network": {
+    "interval_s": 0.05,
+    "ward_rate_bps": 96000.0,
+    "ap_rate_bps": 64000.0,
+    "max_patient_rate_bps": 32000.0,
+    "min_patient_rate_bps": 4200.0,
+    "packet_bits": 1024,
+    "queue_limit": 6,
+    "weights": [
+      1.0,
+      5.0,
+      10.0
+    ],
+    "deadlines_s": [
+      8.0,
+      4.0,
+      2.0
+    ],
+    "sampling_intervals_s": [
+      0.5,
+      0.35,
+      0.2
+    ],
+    "initial_mix": [
+      5,
+      3,
+      2
+    ],
+    "priority_change_probability": 0.0,
+    "battery_capacity_j": 50.0,
+    "initial_battery_j": 50.0,
+    "cold_start_j": 0.01,
+    "idle_w": 0.0004,
+    "leakage_w": 1e-06,
+    "sample_j": 8e-05,
+    "processing_j": 2e-05,
+    "transmit_j": 0.0003,
+    "reception_j": 2.5e-05,
+    "retransmission_j": 1.5e-05,
+    "backup_power": false,
+    "pmu_efficiency": 0.8,
+    "charge_efficiency": 0.9,
+    "fading_std_db": 2.0,
+    "rician_k": 12.0,
+    "lyapunov_violation_target": 0.1,
+    "reuse_channels": 3,
+    "reliability_exponent": 0.5,
+    "max_attempts_per_interval": 8,
+    "adaptive_sampling": true,
+    "adaptive_backpressure": true,
+    "adaptive_stale_replacement": false,
+    "adaptive_sampling_min_s": [
+      0.2,
+      0.15,
+      0.1
+    ],
+    "adaptive_age_target_s": [
+      0.25,
+      0.22,
+      0.18
+    ],
+    "adaptive_trigger_fraction": 0.5,
+    "patient_aoi_target_s": 0.45,
+    "sampling_interval_cap_s": null,
+    "association_mode": "balanced",
+    "sampling_scale": 1.0,
+    "sleep_w": 5e-06,
+    "active_w": 0.001,
+    "duty_cycling": true,
+    "sample_active_s": 0.002,
+    "tx_active_extra_s": 0.001,
+    "tx_power_control": true,
+    "tx_target_sinr": 10.0,
+    "handover_hysteresis_db": 3.0,
+    "min_residence_s": 2.0,
+    "handover_penalty": 0.2,
+    "event_driven_packets": true,
+    "rx_sensitivity_dbm": -82.0,
+    "rx_sensitivity_margin_db": 3.0,
+    "dynamic_shadowing_std_db": 3.0,
+    "dynamic_shadowing_tau_s": 5.0,
+    "dynamic_update_s": 1.0,
+    "dynamic_ap_failure_rate_per_s": 0.0008333333333333334,
+    "dynamic_ap_repair_s": [
+      10.0,
+      30.0
+    ],
+    "dynamic_escalation_rate_per_s": 0.0005555555555555556,
+    "dynamic_escalation_s": [
+      60.0,
+      180.0
+    ],
+    "dynamic_nakagami_m": 6.76
+  },
+  "radio": {
+    "communication_hz": 2400000000.0,
+    "charging_hz": 5800000000.0,
+    "bandwidth_hz": 20000000.0,
+    "elements": 512,
+    "phase_bits": 2,
+    "spacing_m": 0.05,
+    "aperture_m": 1.2,
+    "reflection": 0.8,
+    "sensor_power_w": 0.05,
+    "charger_gain_db": 0.0,
+    "max_charging_w": 4.0,
+    "adjacent_isolation_db": 80.0,
+    "interward_wall_db": 18.0,
+    "direct": false,
+    "coexistence": "continuous",
+    "charging_duty": 0.5,
+    "phase_codebook": null,
+    "code_objective": "minimax",
+    "codebook_mode": "targeted"
+  },
+  "infrastructure_power": {}
+}

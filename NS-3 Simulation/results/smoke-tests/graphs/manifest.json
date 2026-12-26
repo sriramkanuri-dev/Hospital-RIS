@@ -1,0 +1,126 @@
+[
+  {
+    "file": "epoch-reset-pdr.png",
+    "dpi": 300,
+    "sources": [
+      "metrics/epoch-study.json"
+    ],
+    "content": "PDR versus epoch count, fixed controller"
+  },
+  {
+    "file": "epoch-reset-loss-by-packet-order.png",
+    "dpi": 300,
+    "sources": [
+      "metrics/epoch-study.json"
+    ],
+    "content": "loss rate by packet order"
+  },
+  {
+    "file": "epoch-reset-mac-failures.png",
+    "dpi": 300,
+    "sources": [
+      "metrics/epoch-study.json"
+    ],
+    "content": "MAC failed attempts vs epochs"
+  },
+  {
+    "file": "sinr-aggregate-composition.png",
+    "dpi": 300,
+    "sources": [
+      "metrics/sinr-audit.json"
+    ],
+    "content": "SINR sample composition"
+  },
+  {
+    "file": "ns3-runtime-scaling.png",
+    "dpi": 300,
+    "sources": [
+      "metrics/perf-ns3-scaling.json"
+    ],
+    "content": "wall vs duration"
+  },
+  {
+    "file": "ns3-load-speed.png",
+    "dpi": 300,
+    "sources": [
+      "metrics/perf-ns3-load.json"
+    ],
+    "content": "speed vs offered load"
+  },
+  {
+    "file": "resource-peak-memory.png",
+    "dpi": 300,
+    "sources": [
+      "repository-suite-after.json",
+      "focused-after.json",
+      "build-ns3.json",
+      "perf/python-fair-8s.json",
+      "perf/python-mahdrl-8s.json",
+      "modes/ns3-reflected-seed1603.json",
+      "modes/replay-recorded-seed1603.json",
+      "modes/closed-loop-heuristic-seed2701.json",
+      "modes/closed-loop-mahdrl-seed2801.json",
+      "perf/closed-loop-heuristic-25x2s.json"
+    ],
+    "content": "peak RSS"
+  },
+  {
+    "file": "resource-execution-time.png",
+    "dpi": 300,
+    "sources": [
+      "repository-suite-after.json",
+      "focused-after.json",
+      "build-ns3.json",
+      "perf/python-fair-8s.json",
+      "perf/python-mahdrl-8s.json",
+      "modes/ns3-reflected-seed1603.json",
+      "modes/replay-recorded-seed1603.json",
+      "modes/closed-loop-heuristic-seed2701.json",
+      "modes/closed-loop-mahdrl-seed2801.json",
+      "perf/closed-loop-heuristic-25x2s.json"
+    ],
+    "content": "wall time"
+  },
+  {
+    "file": "resource-cpu.png",
+    "dpi": 300,
+    "sources": [
+      "repository-suite-after.json",
+      "focused-after.json",
+      "build-ns3.json",
+      "perf/python-fair-8s.json",
+      "perf/python-mahdrl-8s.json",
+      "modes/ns3-reflected-seed1603.json",
+      "modes/replay-recorded-seed1603.json",
+      "modes/closed-loop-heuristic-seed2701.json",
+      "modes/closed-loop-mahdrl-seed2801.json",
+      "perf/closed-loop-heuristic-25x2s.json"
+    ],
+    "content": "mean CPU"
+  },
+  {
+    "file": "closed-loop-long-run.png",
+    "dpi": 300,
+    "sources": [
+      "logs/closed-loop-25-epoch-stamps.txt",
+      "metrics/perf/closed-loop-heuristic-25x2s-samples.csv"
+    ],
+    "content": "25-epoch heuristic run timing and memory"
+  },
+  {
+    "file": "website-soak-memory.png",
+    "dpi": 300,
+    "sources": [
+      "metrics/website-soak-*.json"
+    ],
+    "content": "website RSS over time"
+  },
+  {
+    "file": "energy-per-packet-ledgers.png",
+    "dpi": 300,
+    "sources": [
+      "metrics/energy-ledger-comparison.json"
+    ],
+    "content": "energy per packet"
+  }
+]

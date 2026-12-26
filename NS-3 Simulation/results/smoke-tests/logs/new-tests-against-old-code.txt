@@ -1,0 +1,11 @@
+FAILED tests/test_integrated_new.py::test_python_integrated_run_and_energy_causality
+FAILED tests/test_integrated_new.py::test_cli_traces_follow_output_and_spare_recorded_evidence
+FAILED tests/test_integrated_new.py::test_per_ward_code_file_label_is_portable
+FAILED tests/test_integrated_new.py::test_mahdrl_observation_matches_training_feature_definitions
+FAILED tests/test_integrated_new.py::test_closed_loop_runs_sharing_a_folder_keep_their_own_event_files
+5 failed, 6 passed in 4.70s
+
+Earlier run of the first regression-test version against the unmodified code (stale CSV placed
+in the old controller+seed folder) failed with:
+E       assert 707 == 209        (controller-integrated receptions vs ns-3 receptions)
+E       TypeError: observation() got an unexpected keyword argument 'energy_rows'

@@ -1,0 +1,9 @@
+MAHDRL final package verification (2026-12-26T06:09:07+0530)
+
+A MAHDRL_Complete_Project.tar.gz  integrity OK; 9,372/9,372 inner checksums OK; clean install verified (CLEAN_INSTALL_VERIFICATION.txt)
+B MAHDRL_Professor_Handover.zip  built at F13 after the master handover exists; zip test and inner checksums recorded in MASTER_EXECUTION.log
+C MAHDRL_Research_Evidence.tar.zst  2 parts (4 GiB + 3.5 GiB); concatenated parts decompress with zstd and list 36,622 files = planned list
+D MAHDRL_Source_Code.tar.gz  integrity OK; 6,508/6,508 inner checksums OK; no checkpoints; REQUIRED_ARTIFACTS.txt present
+E MAHDRL_Final_Documentation.zip  zip test OK; 8/8 inner checksums OK
+Frozen archive delivery/dist/MAHDRL-final-20261225.tar.gz  unchanged; sha256 b5d6687a... equals delivery/DELIVERY_SHA256SUMS; contains 363 files (5 of 345 tests, no firmware, ns-3 or figures), so it is not a complete project
+Excluded and kept in the project  .venv, .project-python, caches, .git, .aws/.codex/.agents, runs/ (private notification URL), run pointers, SDK toolchains; secret scan of packaged files found no keys, tokens or webhooks

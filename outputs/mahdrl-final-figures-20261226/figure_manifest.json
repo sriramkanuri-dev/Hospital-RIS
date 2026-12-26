@@ -1,0 +1,107 @@
+[
+  {
+    "file": "figures/fig01_hospital_topology.png",
+    "title": "Hospital topology and ICU ward geometry",
+    "source": "configs/mahdrl/hospital.json; wardrl.version4 channel geometry",
+    "data": "figures/fig01_hospital_topology.csv",
+    "note": ""
+  },
+  {
+    "file": "figures/fig02_mahdrl_architecture.png",
+    "title": "Hybrid MAHDRL-DDM controller architecture",
+    "source": "wardrl/version4/mahdrl_ddm_v4.py (MAHDRLDDMV4Agent)",
+    "data": "",
+    "note": ""
+  },
+  {
+    "file": "figures/fig03_training_reward.png",
+    "title": "Training reward convergence and training-seed comparison",
+    "source": "outputs/mahdrl-5hz-final-20261225/trained/*/train-log.jsonl",
+    "data": "figures/fig03_training_reward.csv",
+    "note": ""
+  },
+  {
+    "file": "figures/fig04_training_losses.png",
+    "title": "Actor, critic, DQN and QMIX training losses",
+    "source": "train-log.jsonl (last update of each episode)",
+    "data": "figures/fig04_training_losses.csv",
+    "note": "Loss scales differ by design: MAHDRL-DDM's critic uses Huber loss on rewards scaled by 0.1, the DDPG baseline uses MSE on unscaled rewards; MAHDRL-DDM's DQN loss is the TD loss of the mixed Q_tot. The actor loss is -Q, so it does not fall to zero."
+  },
+  {
+    "file": "figures/fig05_training_stability.png",
+    "title": "MAHDRL-DDM training stability: gradient norms and Lagrange multipliers",
+    "source": "train-log.jsonl (hz5-mahdrl-ddm-v4-s0..s2)",
+    "data": "figures/fig05_training_stability.csv",
+    "note": ""
+  },
+  {
+    "file": "figures/fig06_controller_comparison.png",
+    "title": "Nine-controller comparison and paired statistical significance",
+    "source": "FINAL_VALIDATION_100801.json (controllers_30s, statistical_comparisons_30s); episodes.csv (CI)",
+    "data": "figures/fig06_controller_comparison.csv",
+    "note": "CI in (a): t-interval over the 30 evaluation-seed means (learned controllers averaged over 3 training seeds first)."
+  },
+  {
+    "file": "figures/fig07_communication_30s.png",
+    "title": "Freshness, ICU packet loss and retransmissions, 30 s combined worst case",
+    "source": "episodes.csv (re-run of the frozen protocol)",
+    "data": "figures/fig07_communication_30s.csv",
+    "note": "ICU AoI violations (peak > 0.5 s): 0 for every controller (300 or 900 patient-episodes each)."
+  },
+  {
+    "file": "figures/fig08_communication_30s_300s.png",
+    "title": "MAHDRL-DDM ICU freshness and delivery at 30 s and 300 s",
+    "source": "episodes.csv",
+    "data": "figures/fig08_communication_30s_300s.csv",
+    "note": ""
+  },
+  {
+    "file": "figures/fig09_ris_gateway.png",
+    "title": "Gateway handovers, RIS switching and multi-gateway diversity",
+    "source": "episodes.csv; ablation_99801_99830.json (historical inference-time ablation, seeds 99801-99830)",
+    "data": "figures/fig09_ris_gateway.csv",
+    "note": ""
+  },
+  {
+    "file": "figures/fig10_sinr_failover_trace.png",
+    "title": "SINR, channel quality and ICU gateway/RIS decisions (MAHDRL-DDM, seed 100801, 30 s)",
+    "source": "trace_mahdrl_s0_100801_30s.npz",
+    "data": "figures/fig10_sinr_failover_trace.csv",
+    "note": "Combined worst case includes a scheduled primary-gateway outage; failover itself is causal and rule-based."
+  },
+  {
+    "file": "figures/fig11_energy_harvesting.png",
+    "title": "RF harvesting, consumption, per-patient balance and battery state (MAHDRL-DDM, seed 100801)",
+    "source": "trace_mahdrl_s0_100801_{30,300}s.npz",
+    "data": "figures/fig11_energy_harvesting.csv",
+    "note": ""
+  },
+  {
+    "file": "figures/fig12_energy_neutrality_exposure.png",
+    "title": "Energy neutrality at 30 s and 300 s, and modelled RF exposure",
+    "source": "episodes.csv",
+    "data": "figures/fig12_energy_neutrality_exposure.csv",
+    "note": ""
+  },
+  {
+    "file": "figures/fig13_robustness.png",
+    "title": "MAHDRL-DDM in all 11 scenarios (30 s, 900 patient-episodes each)",
+    "source": "FINAL_VALIDATION_100801.json (robustness_11_scenarios_30s)",
+    "data": "figures/fig13_robustness.csv",
+    "note": ""
+  },
+  {
+    "file": "figures/fig14_ablation.png",
+    "title": "Ablation study (historical, inference-time switches on training seed 0, seeds 99801-99830)",
+    "source": "outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json",
+    "data": "figures/fig14_ablation.csv",
+    "note": "Run before the final channel/environment/controller changes; QMIX and Lagrangian act only in training, so their rows equal the full model."
+  },
+  {
+    "file": "figures/fig15_independent_simulation_crosscheck.png",
+    "title": "Three independent BLE link-layer implementations (internal stage C model, seeds 97421-97450)",
+    "source": "outputs/version3-20261225/three_way_ble_97421_97450.json",
+    "data": "figures/fig15_independent_simulation_crosscheck.csv",
+    "note": "Cross-check of the earlier stage C BLE model, not of the final ble_link_v4 model."
+  }
+]

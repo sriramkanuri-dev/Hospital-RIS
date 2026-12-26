@@ -1,0 +1,48 @@
+{
+  "cap_semantics": "maximum newly admitted application packets per patient per controller interval; 0 means uncapped",
+  "controller_interval_s": 1.0,
+  "differences": {
+    "application_submitted_cap1_minus_uncapped": -24,
+    "explicit_cap_drops": 24,
+    "generated_packets_difference": 0
+  },
+  "duration_s": 5.2,
+  "experiment": "matched persistent ns-3 application packet cap",
+  "generated_trace_rows": 42,
+  "generation_trace_identical": true,
+  "mac_retry_semantics": "admitted frames use ordinary ns-3 MAC retry behavior; cap is above the MAC",
+  "packet_interval_s": 0.25,
+  "runs": {
+    "cap_1": {
+      "application_submitted": 18,
+      "data_mpdu_retries": 0,
+      "data_mpdu_tx": 20,
+      "generated": 42,
+      "mac_final_failures": 0,
+      "packet_cap_drops": 24,
+      "packet_events_csv": [
+        "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/action-parity/packet-cap-20261220T014913Z/cap_1/packet-events/cap_1-reflected-code-1-seed48201-channel0.csv"
+      ],
+      "pdr": 0.42857142857142855,
+      "received": 18
+    },
+    "uncapped": {
+      "application_submitted": 42,
+      "data_mpdu_retries": 0,
+      "data_mpdu_tx": 44,
+      "generated": 42,
+      "mac_final_failures": 0,
+      "packet_cap_drops": 0,
+      "packet_events_csv": [
+        "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/action-parity/packet-cap-20261220T014913Z/uncapped/packet-events/uncapped-reflected-code-1-seed48201-channel0.csv"
+      ],
+      "pdr": 1.0,
+      "received": 42
+    }
+  },
+  "seed": 48201,
+  "topology": {
+    "patients": 2,
+    "wards": 1
+  }
+}

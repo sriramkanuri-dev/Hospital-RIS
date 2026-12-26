@@ -1,0 +1,170 @@
+{
+  "description": "Instrumented copy (tools/hospital-ns3-sinr-audit.cc) of the validator; same inputs as the matched seed-1603 run. Samples come from MonitorSnifferRx on AP PHYs: successfully received frames only.",
+  "aggregate_mean_rx_sinr_linear": 7830.100618631228,
+  "aggregate_samples": 42289,
+  "generated": 3520,
+  "received": 3518,
+  "by_kind": {
+    "beacon": {
+      "samples": 8340,
+      "share": 0.1972144056373998,
+      "mean_linear": 13196.769686209835,
+      "mean_db": 23.27724118956595
+    },
+    "control": {
+      "samples": 16378,
+      "share": 0.38728747428409277,
+      "mean_linear": 11932.654060558065,
+      "mean_db": 22.671747719169616
+    },
+    "data": {
+      "samples": 16793,
+      "share": 0.39710090094350775,
+      "mean_linear": 1328.5677342462336,
+      "mean_db": 17.973558111278507
+    },
+    "management": {
+      "samples": 778,
+      "share": 0.018397219134999646,
+      "mean_linear": 4270.46239451928,
+      "mean_db": 18.139299294177377
+    }
+  },
+  "per_channel": [
+    {
+      "channel": 0,
+      "wards": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "stations": 40,
+      "aps": 8,
+      "generated": 1280,
+      "received": 1279,
+      "rx_sinr_samples": 15012,
+      "mean_rx_sinr_linear": 7354.977305,
+      "by_kind": {
+        "beacon": {
+          "samples": 2834,
+          "mean_linear": 12423.95974,
+          "mean_db": 22.61305914
+        },
+        "control": {
+          "samples": 5832,
+          "mean_linear": 11344.50988,
+          "mean_db": 22.18999099
+        },
+        "data": {
+          "samples": 6059,
+          "mean_linear": 1301.748876,
+          "mean_db": 18.00195441
+        },
+        "management": {
+          "samples": 287,
+          "mean_linear": 4024.178989,
+          "mean_db": 16.93173303
+        }
+      },
+      "data_db_p05": 13.17908105,
+      "data_db_p50": 15.18706207,
+      "data_db_p95": 39.227144,
+      "data_retry_frames": 92,
+      "data_sources": 48,
+      "source_mean_db_min": 15.11036912,
+      "source_mean_db_p50": 18.58967439,
+      "source_mean_db_max": 25.88462779
+    },
+    {
+      "channel": 1,
+      "wards": [
+        2,
+        5,
+        8,
+        11
+      ],
+      "stations": 40,
+      "aps": 9,
+      "generated": 1280,
+      "received": 1280,
+      "rx_sinr_samples": 16891,
+      "mean_rx_sinr_linear": 8120.792572,
+      "by_kind": {
+        "beacon": {
+          "samples": 3549,
+          "mean_linear": 13672.15596,
+          "mean_db": 23.87297845
+        },
+        "control": {
+          "samples": 6523,
+          "mean_linear": 12098.2269,
+          "mean_db": 22.8451784
+        },
+        "data": {
+          "samples": 6543,
+          "mean_linear": 1307.059902,
+          "mean_db": 17.69664969
+        },
+        "management": {
+          "samples": 276,
+          "mean_linear": 4264.488573,
+          "mean_db": 18.70333081
+        }
+      },
+      "data_db_p05": 12.76771036,
+      "data_db_p50": 15.15285624,
+      "data_db_p95": 39.227144,
+      "data_retry_frames": 72,
+      "data_sources": 48,
+      "source_mean_db_min": 14.80124263,
+      "source_mean_db_p50": 18.31017635,
+      "source_mean_db_max": 31.52209267
+    },
+    {
+      "channel": 2,
+      "wards": [
+        3,
+        6,
+        9
+      ],
+      "stations": 30,
+      "aps": 6,
+      "generated": 960,
+      "received": 959,
+      "rx_sinr_samples": 10386,
+      "mean_rx_sinr_linear": 8044.088044,
+      "by_kind": {
+        "beacon": {
+          "samples": 1957,
+          "mean_linear": 13453.79447,
+          "mean_db": 23.15870281
+        },
+        "control": {
+          "samples": 4023,
+          "mean_linear": 12516.80152,
+          "mean_db": 23.08892816
+        },
+        "data": {
+          "samples": 4191,
+          "mean_linear": 1400.918297,
+          "mean_db": 18.36481524
+        },
+        "management": {
+          "samples": 215,
+          "mean_linear": 4606.890823,
+          "mean_db": 19.02720078
+        }
+      },
+      "data_db_p05": 13.17908105,
+      "data_db_p50": 15.42708339,
+      "data_db_p95": 39.227144,
+      "data_retry_frames": 46,
+      "data_sources": 36,
+      "source_mean_db_min": 15.10629007,
+      "source_mean_db_p50": 18.81275329,
+      "source_mean_db_max": 26.99733384
+    }
+  ],
+  "python_matched_mean_sinr_linear": 148.75973543983733
+}

@@ -1,0 +1,22 @@
+{
+  "deleted_tracked_output_count": 2748,
+  "archives": [
+    {
+      "path": "/home/ideapad/Documents/Hospital_RIS_archives/historical-outputs-20261211.tar.zst",
+      "bytes": 333034015,
+      "integrity": "pass",
+      "archived_member_count": 3042,
+      "deleted_output_files_covered": 2748,
+      "coverage_fraction": 1.0
+    },
+    {
+      "path": "/home/ideapad/Documents/CNNP/PROJECT.zip",
+      "bytes": 545257544,
+      "archive_directory": "readable",
+      "archived_member_count": 3090,
+      "deleted_output_files_covered": 2748,
+      "coverage_fraction": 1.0,
+      "integrity": "pass"
+    }
+  ]
+}

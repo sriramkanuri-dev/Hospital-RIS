@@ -1,0 +1,52 @@
+
+=== 30s COMBINED WORST CASE (100801-100830) ===
+  random           ret=-141.062 viol= 0 pdr=0.99907 neut= 81.23 (min  75) ho=483.0 ris=1082.0
+  fixed            ret=-80.367 viol= 0 pdr=0.99987 neut=108.63 (min 107) ho= 22.0 ris= 22.0
+  heuristic        ret=-80.434 viol= 0 pdr=0.99989 neut=105.90 (min 103) ho= 22.0 ris=  1.9
+  greedy           ret=-92.436 viol= 0 pdr=0.99987 neut=108.63 (min 107) ho=142.4 ris=143.8
+  dqn              ret=-79.574 viol= 0 pdr=0.99987 neut=108.63 (min 107) ho= 14.7 ris= 11.0
+  ddpg             ret=-80.867 viol= 0 pdr=0.99993 neut=107.72 (min 104) ho= 22.0 ris= 22.0
+  qmix             ret=-80.515 viol= 0 pdr=0.99987 neut=108.63 (min 107) ho= 11.2 ris= 72.7
+  dueling-per-dqn  ret=-81.735 viol= 0 pdr=0.99988 neut=108.63 (min 107) ho= 22.0 ris= 89.9
+  mahdrl-ddm-v4    ret=-79.441 viol= 0 pdr=0.99975 neut=108.42 (min 106) ho= 11.9 ris=  4.2
+
+=== HOLM-BONFERRONI vs MAHDRL-DDM-V4 ===
+  mahdrl_vs_random             diff=+61.620 CI=[+61.545,+61.699] d=+282.11 p_holm=1.49e-08 sig=True
+  mahdrl_vs_fixed              diff= +0.926 CI=[+0.887,+0.966] d= +8.31 p_holm=1.49e-08 sig=True
+  mahdrl_vs_heuristic          diff= +0.993 CI=[+0.826,+1.169] d= +2.05 p_holm=1.49e-08 sig=True
+  mahdrl_vs_greedy             diff=+12.994 CI=[+12.560,+13.428] d=+10.44 p_holm=1.49e-08 sig=True
+  mahdrl_vs_dqn                diff= +0.132 CI=[+0.089,+0.176] d= +1.08 p_holm=5.97e-06 sig=True
+  mahdrl_vs_ddpg               diff= +1.426 CI=[+1.384,+1.466] d=+12.03 p_holm=1.49e-08 sig=True
+  mahdrl_vs_qmix               diff= +1.074 CI=[+1.017,+1.133] d= +6.44 p_holm=1.49e-08 sig=True
+  mahdrl_vs_dueling-per-dqn    diff= +2.294 CI=[+2.238,+2.349] d=+14.61 p_holm=1.49e-08 sig=True
+
+=== 300s MAHDRL-DDM-V4 (100801-100830, 9,900 PATIENT-SEEDS) ===
+{
+  "n_episodes": 90,
+  "mean_return": -783.7077,
+  "std_return": 1.1703,
+  "avg_neutral": 110.0,
+  "min_neutral": 110,
+  "neg_obs": 0,
+  "icu_violations": 0,
+  "icu_pairs": 900,
+  "mean_icu_pdr": 0.999698,
+  "mean_gw_handovers": 12.76,
+  "mean_ris_switches": 5.89,
+  "total_unserved_j": 0.0,
+  "max_ledger_residual_j": 2.2239987629291136e-12,
+  "rf_exposure_max_wm2": 0.2018
+}
+
+=== 11 ROBUSTNESS SCENARIOS (30s, MAHDRL-DDM-V4, 100801-100830) ===
+  stationary                   viol= 0/900 pdr=1.00000 neut=110.00 (min 110, neg=  0)
+  moving_staff                 viol= 0/900 pdr=1.00000 neut=110.00 (min 110, neg=  0)
+  body_shadowing               viol= 0/900 pdr=1.00000 neut=110.00 (min 110, neg=  0)
+  wifi_ble_interference        viol= 0/900 pdr=0.99995 neut=110.00 (min 110, neg=  0)
+  charger_obstruction          viol= 0/900 pdr=1.00000 neut=110.00 (min 110, neg=  0)
+  power_fluctuation            viol= 0/900 pdr=1.00000 neut=110.00 (min 110, neg=  0)
+  gateway_failure              viol= 0/900 pdr=1.00000 neut=110.00 (min 110, neg=  0)
+  network_congestion           viol= 0/900 pdr=1.00000 neut=110.00 (min 110, neg=  0)
+  changing_positions           viol= 0/900 pdr=1.00000 neut=110.00 (min 110, neg=  0)
+  battery_depletion            viol= 0/900 pdr=1.00000 neut=110.00 (min 110, neg=  0)
+  combined_worst_case          viol= 0/900 pdr=0.99975 neut=108.42 (min 106, neg=142)

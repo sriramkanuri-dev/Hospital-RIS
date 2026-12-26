@@ -1,0 +1,22 @@
+{
+  "label": "test.sh",
+  "command": [
+    "NS-3 Simulation/scripts/test.sh"
+  ],
+  "exit_code": 0,
+  "wall_s": 8.05161399699864,
+  "cpu_user_s": 11.632111,
+  "cpu_system_s": 8.718655,
+  "cpu_total_s": 20.350766,
+  "mean_cpu_percent_one_core": 252.75387031204,
+  "mean_cores_busy": 2.5275387031203995,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 228.45703125,
+  "peak_sampled_tree_rss_mib": 275.21875,
+  "peak_sampled_cpu_percent_one_core": 852.3251203324371,
+  "max_processes": 4,
+  "sample_interval_s": 0.2,
+  "sample_count": 38,
+  "finished_at": "2026-12-12T05:03:40+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

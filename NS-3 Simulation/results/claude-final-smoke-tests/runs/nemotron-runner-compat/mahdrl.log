@@ -1,0 +1,10 @@
+{
+  "output": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/claude-final-smoke-tests/runs/nemotron-runner-compat/mahdrl-seed8811.json",
+  "pdr": 0.9991477272727273,
+  "weighted_aoi_s": 0.1281698174689409,
+  "mean_aoi_s": 0.12852065430494009,
+  "maximum_aoi_s": 0.5,
+  "control_ticks": 24,
+  "net_energy_j": -1.519114989602321,
+  "conservation_residual_j": -2.220446049250313e-14
+}

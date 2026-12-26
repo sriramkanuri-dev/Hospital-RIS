@@ -1,0 +1,1 @@
+["--input=/tmp/tmpgarbmv0p/geometry-2.txt", "--profile=pi4", "--seed=1603", "--duration=8.0", "--interval=0.25", "--bytes=128", "--powerDbm=16.989700043360187", "--mode=offline", "--staggerFraction=0.9"]

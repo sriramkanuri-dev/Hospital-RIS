@@ -1,0 +1,56 @@
+[Phase 1] Fair 5 Hz retraining: 15 runs x 150 ep (1500 ICU + 3000 norm = 4500 pkts/ep)...
+  trained dqn              s0 mean20= -88.42 icu=1500 norm=3000 (282.9s)
+  trained dqn              s2 mean20= -87.47 icu=1500 norm=3000 (287.5s)
+  trained dqn              s1 mean20= -87.29 icu=1500 norm=3000 (302.1s)
+  trained ddpg             s0 mean20= -81.73 icu=1500 norm=3000 (337.0s)
+  trained qmix             s2 mean20= -86.78 icu=1500 norm=3000 (337.6s)
+  trained ddpg             s1 mean20= -83.96 icu=1500 norm=3000 (339.4s)
+  trained ddpg             s2 mean20= -81.33 icu=1500 norm=3000 (340.7s)
+  trained dueling-per-dqn  s0 mean20= -91.75 icu=1500 norm=3000 (341.0s)
+  trained qmix             s1 mean20= -87.22 icu=1500 norm=3000 (351.4s)
+  trained qmix             s0 mean20= -87.27 icu=1500 norm=3000 (386.5s)
+  trained dueling-per-dqn  s1 mean20= -89.81 icu=1500 norm=3000 (254.5s)
+  trained dueling-per-dqn  s2 mean20= -90.16 icu=1500 norm=3000 (253.5s)
+  trained mahdrl-ddm-v4    s0 mean20= -91.74 icu=1500 norm=3000 (394.0s)
+  trained mahdrl-ddm-v4    s1 mean20= -94.27 icu=1500 norm=3000 (380.8s)
+  trained mahdrl-ddm-v4    s2 mean20= -92.17 icu=1500 norm=3000 (386.0s)
+
+[Phase 2] Evaluating 19 runs on strictly unseen 99801-99830...
+
+=== EXACT 5 Hz COMBINED WORST CASE (99801-99830) ===
+  random             ret=-144.75 viol= 16/300 pdr=0.9804 neut= 74.5/110 (min  62) ho=491.7 ris=1058.6 pkts=1500+3000
+  fixed              ret= -82.45 viol= 12/300 pdr=0.9900 neut=107.9/110 (min 105) ho= 22.0 ris= 22.0 pkts=1500+3000
+  heuristic          ret= -81.78 viol=  4/300 pdr=0.9909 neut=102.6/110 (min  98) ho= 19.7 ris=  1.9 pkts=1500+3000
+  greedy             ret= -94.31 viol=  9/300 pdr=0.9904 neut=107.9/110 (min 105) ho=142.8 ris=144.3 pkts=1500+3000
+  dqn                ret= -81.46 viol= 28/900 pdr=0.9905 neut=107.8/110 (min 105) ho= 14.7 ris= 11.0 pkts=1500+3000
+  ddpg               ret= -81.49 viol=  3/900 pdr=0.9957 neut=106.9/110 (min 103) ho= 22.0 ris= 22.0 pkts=1500+3000
+  qmix               ret= -82.42 viol= 31/900 pdr=0.9908 neut=107.9/110 (min 105) ho= 11.2 ris= 72.0 pkts=1500+3000
+  dueling-per-dqn    ret= -83.67 viol= 30/900 pdr=0.9902 neut=107.9/110 (min 105) ho= 22.0 ris= 89.1 pkts=1500+3000
+  mahdrl-ddm-v4      ret= -81.90 viol= 10/900 pdr=0.9892 neut=106.7/110 (min 103) ho= 13.4 ris= 15.2 pkts=1500+3000
+
+[Phase 3] Evaluating 33 scenario runs (all 3 seeds)...
+  stationary               ret= -76.63 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  moving_staff             ret= -76.74 viol=  0/900 pdr=0.9995 neut=110.0/110 (min 110)
+  body_shadowing           ret= -76.75 viol=  0/900 pdr=0.9995 neut=110.0/110 (min 110)
+  wifi_ble_interference    ret= -77.70 viol=  0/900 pdr=0.9955 neut=110.0/110 (min 110)
+  charger_obstruction      ret= -77.65 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  power_fluctuation        ret= -76.67 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  gateway_failure          ret= -77.64 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  network_congestion       ret= -76.63 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  changing_positions       ret= -76.96 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  battery_depletion        ret= -76.90 viol=  0/900 pdr=1.0000 neut=110.0/110 (min 110)
+  combined_worst_case      ret= -81.90 viol= 10/900 pdr=0.9892 neut=106.7/110 (min 103)
+
+[Phase 4] Evaluating 10 ablation configs...
+  single_ris                       ret= -80.86 viol=  2/300 pdr=0.9960 neut=106.1/110
+  dqn_without_ddpg                 ret= -81.24 viol= 11/300 pdr=0.9903 neut=107.9/110
+  ddpg_without_adaptive_discrete   ret= -81.83 viol=  1/300 pdr=0.9963 neut=106.1/110
+  full_mahdrl_ddm_v4               ret= -80.85 viol=  2/300 pdr=0.9961 neut=106.1/110
+  fixed_ris                        ret= -80.64 viol=  2/300 pdr=0.9960 neut=106.1/110
+  hybrid_without_qmix              ret= -80.85 viol=  2/300 pdr=0.9961 neut=106.1/110
+  without_lagrangian               ret= -80.85 viol=  2/300 pdr=0.9961 neut=106.1/110
+  without_energy_projection        ret= -88.83 viol=  2/300 pdr=0.9964 neut=  0.0/110
+  fixed_charging                   ret= -80.65 viol=  2/300 pdr=0.9960 neut=107.1/110
+  no_gateway_redundancy            ret=-534.52 viol=300/300 pdr=0.7855 neut=104.1/110
+
+ALL 4 PHASES COMPLETE in 1048.6s -> /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/outputs/mahdrl-5hz-final-20261225

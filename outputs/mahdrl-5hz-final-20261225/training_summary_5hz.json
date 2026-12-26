@@ -1,0 +1,242 @@
+[
+  {
+    "algo": "dqn",
+    "seed": 0,
+    "episodes": 150,
+    "elapsed_s": 282.94,
+    "mean_last_20": -88.4173,
+    "best_ep_reward": -86.181,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "dqn_loss": 0.300078,
+      "dqn_grad_norm": 1.698978
+    }
+  },
+  {
+    "algo": "dqn",
+    "seed": 2,
+    "episodes": 150,
+    "elapsed_s": 287.53,
+    "mean_last_20": -87.4659,
+    "best_ep_reward": -84.4019,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "dqn_loss": 0.306616,
+      "dqn_grad_norm": 2.217419
+    }
+  },
+  {
+    "algo": "dqn",
+    "seed": 1,
+    "episodes": 150,
+    "elapsed_s": 302.07,
+    "mean_last_20": -87.2859,
+    "best_ep_reward": -84.2399,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "dqn_loss": 0.297403,
+      "dqn_grad_norm": 2.025679
+    }
+  },
+  {
+    "algo": "ddpg",
+    "seed": 0,
+    "episodes": 150,
+    "elapsed_s": 337.02,
+    "mean_last_20": -81.7308,
+    "best_ep_reward": -81.0589,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "ddpg_critic_loss": 0.043283,
+      "ddpg_actor_loss": 20.278025,
+      "ddpg_critic_grad_norm": 11.981651,
+      "ddpg_actor_grad_norm": 0.274427
+    }
+  },
+  {
+    "algo": "qmix",
+    "seed": 2,
+    "episodes": 150,
+    "elapsed_s": 337.58,
+    "mean_last_20": -86.778,
+    "best_ep_reward": -84.884,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "dqn_loss": 0.008653,
+      "dqn_grad_norm": 2.638122
+    }
+  },
+  {
+    "algo": "ddpg",
+    "seed": 1,
+    "episodes": 150,
+    "elapsed_s": 339.45,
+    "mean_last_20": -83.9606,
+    "best_ep_reward": -81.5436,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "ddpg_critic_loss": 0.039524,
+      "ddpg_actor_loss": 21.299806,
+      "ddpg_critic_grad_norm": 8.542991,
+      "ddpg_actor_grad_norm": 0.101703
+    }
+  },
+  {
+    "algo": "ddpg",
+    "seed": 2,
+    "episodes": 150,
+    "elapsed_s": 340.66,
+    "mean_last_20": -81.3304,
+    "best_ep_reward": -80.4203,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "ddpg_critic_loss": 0.047671,
+      "ddpg_actor_loss": 19.998127,
+      "ddpg_critic_grad_norm": 9.788291,
+      "ddpg_actor_grad_norm": 0.321227
+    }
+  },
+  {
+    "algo": "dueling-per-dqn",
+    "seed": 0,
+    "episodes": 150,
+    "elapsed_s": 340.98,
+    "mean_last_20": -91.7537,
+    "best_ep_reward": -89.1724,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "dqn_loss": 0.017821,
+      "dqn_grad_norm": 1.859954
+    }
+  },
+  {
+    "algo": "qmix",
+    "seed": 1,
+    "episodes": 150,
+    "elapsed_s": 351.43,
+    "mean_last_20": -87.2244,
+    "best_ep_reward": -85.4216,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "dqn_loss": 0.007812,
+      "dqn_grad_norm": 2.004719
+    }
+  },
+  {
+    "algo": "qmix",
+    "seed": 0,
+    "episodes": 150,
+    "elapsed_s": 386.46,
+    "mean_last_20": -87.2704,
+    "best_ep_reward": -84.4372,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "dqn_loss": 0.009486,
+      "dqn_grad_norm": 1.972129
+    }
+  },
+  {
+    "algo": "dueling-per-dqn",
+    "seed": 1,
+    "episodes": 150,
+    "elapsed_s": 254.54,
+    "mean_last_20": -89.8075,
+    "best_ep_reward": -88.2255,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "dqn_loss": 0.017359,
+      "dqn_grad_norm": 2.932401
+    }
+  },
+  {
+    "algo": "dueling-per-dqn",
+    "seed": 2,
+    "episodes": 150,
+    "elapsed_s": 253.51,
+    "mean_last_20": -90.1611,
+    "best_ep_reward": -87.7821,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "dqn_loss": 0.016764,
+      "dqn_grad_norm": 2.4318
+    }
+  },
+  {
+    "algo": "mahdrl-ddm-v4",
+    "seed": 0,
+    "episodes": 150,
+    "elapsed_s": 394.01,
+    "mean_last_20": -91.7364,
+    "best_ep_reward": -90.0809,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "dqn_loss": 0.005817,
+      "ddpg_critic_loss": 0.000184,
+      "ddpg_actor_loss": 1.334395,
+      "dqn_grad_norm": 0.168927,
+      "mixer_grad_norm": 0.770864,
+      "ddpg_critic_grad_norm": 0.040873,
+      "ddpg_critic_grad_norm_post_clip": 0.040873,
+      "ddpg_actor_grad_norm": 0.006656,
+      "lambda_icu": 0.73318,
+      "lambda_energy": 5.0
+    }
+  },
+  {
+    "algo": "mahdrl-ddm-v4",
+    "seed": 1,
+    "episodes": 150,
+    "elapsed_s": 380.81,
+    "mean_last_20": -94.271,
+    "best_ep_reward": -92.3158,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "dqn_loss": 0.013865,
+      "ddpg_critic_loss": 0.00013,
+      "ddpg_actor_loss": 1.437184,
+      "dqn_grad_norm": 0.261087,
+      "mixer_grad_norm": 1.937033,
+      "ddpg_critic_grad_norm": 0.020664,
+      "ddpg_critic_grad_norm_post_clip": 0.020664,
+      "ddpg_actor_grad_norm": 0.006564,
+      "lambda_icu": 1.433951,
+      "lambda_energy": 5.0
+    }
+  },
+  {
+    "algo": "mahdrl-ddm-v4",
+    "seed": 2,
+    "episodes": 150,
+    "elapsed_s": 385.98,
+    "mean_last_20": -92.1715,
+    "best_ep_reward": -90.619,
+    "icu_gen_last_ep": 1500,
+    "norm_gen_last_ep": 3000,
+    "last_metrics": {
+      "dqn_loss": 0.016393,
+      "ddpg_critic_loss": 0.00017,
+      "ddpg_actor_loss": 1.964531,
+      "dqn_grad_norm": 0.922427,
+      "mixer_grad_norm": 2.929067,
+      "ddpg_critic_grad_norm": 0.029173,
+      "ddpg_critic_grad_norm_post_clip": 0.029173,
+      "ddpg_actor_grad_norm": 0.01924,
+      "lambda_icu": 0.837766,
+      "lambda_energy": 5.0
+    }
+  }
+]

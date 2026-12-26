@@ -1,0 +1,12 @@
+wrote outputs/mahdrl-consolidation-20261225/post/FINAL_VALIDATION.json (387.12 s)
+Source: outputs/mahdrl-consolidation-20261225/post/FINAL_VALIDATION.json | Seeds: 100801-100830
+Controller            Return   ICU viol   ICU PDR     Neutral   HO/ep RIS sw/ep
+random              -141.062    0/300    0.999067   81.23/110  483.00   1082.00
+fixed                -80.367    0/300    0.999867  108.63/110   22.00     22.00
+heuristic            -80.434    0/300    0.999889  105.90/110   21.97      1.93
+greedy               -92.436    0/300    0.999867  108.63/110  142.40    143.80
+dqn                  -79.574    0/900    0.999874  108.63/110   14.67     11.00
+ddpg                 -80.867    0/900    0.999926  107.72/110   22.00     22.00
+qmix                 -80.515    0/900    0.999867  108.63/110   11.20     72.73
+dueling-per-dqn      -81.735    0/900    0.999881  108.63/110   22.00     89.90
+mahdrl-ddm           -79.441    0/900    0.999748  108.42/110   11.94      4.24

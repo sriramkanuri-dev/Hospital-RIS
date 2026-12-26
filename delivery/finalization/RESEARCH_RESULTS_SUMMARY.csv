@@ -1,0 +1,99 @@
+metric,value,condition,n_episodes,source
+mahdrl-ddm-v4: mean return (std),-79.4414 (0.2045),"30 s combined worst case, seeds 100801-100830",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm-v4: ICU AoI violations,0/900,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm-v4: ICU PDR,0.999748,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm-v4: energy-neutral patients mean (min),108.42 (106),30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm-v4: negative-balance patient observations,142/9900,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm-v4: GW handovers / RIS switches per episode,11.94 / 4.24,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+dqn: mean return (std),-79.5738 (0.3923),"30 s combined worst case, seeds 100801-100830",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+dqn: ICU AoI violations,0/900,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+dqn: ICU PDR,0.999874,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+dqn: energy-neutral patients mean (min),108.63 (107),30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+dqn: negative-balance patient observations,123/9900,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+dqn: GW handovers / RIS switches per episode,14.67 / 11.0,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+fixed: mean return (std),-80.3674 (0.1646),"30 s combined worst case, seeds 100801-100830",30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+fixed: ICU AoI violations,0/300,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+fixed: ICU PDR,0.999867,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+fixed: energy-neutral patients mean (min),108.63 (107),30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+fixed: negative-balance patient observations,41/3300,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+fixed: GW handovers / RIS switches per episode,22.0 / 22.0,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+heuristic: mean return (std),-80.4342 (0.4278),"30 s combined worst case, seeds 100801-100830",30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+heuristic: ICU AoI violations,0/300,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+heuristic: ICU PDR,0.999889,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+heuristic: energy-neutral patients mean (min),105.9 (103),30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+heuristic: negative-balance patient observations,123/3300,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+heuristic: GW handovers / RIS switches per episode,21.97 / 1.93,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+qmix: mean return (std),-80.515 (0.3188),"30 s combined worst case, seeds 100801-100830",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+qmix: ICU AoI violations,0/900,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+qmix: ICU PDR,0.999867,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+qmix: energy-neutral patients mean (min),108.63 (107),30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+qmix: negative-balance patient observations,123/9900,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+qmix: GW handovers / RIS switches per episode,11.2 / 72.73,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+ddpg: mean return (std),-80.867 (0.3333),"30 s combined worst case, seeds 100801-100830",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+ddpg: ICU AoI violations,0/900,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+ddpg: ICU PDR,0.999926,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+ddpg: energy-neutral patients mean (min),107.72 (104),30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+ddpg: negative-balance patient observations,205/9900,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+ddpg: GW handovers / RIS switches per episode,22.0 / 22.0,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+dueling-per-dqn: mean return (std),-81.7351 (0.6559),"30 s combined worst case, seeds 100801-100830",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+dueling-per-dqn: ICU AoI violations,0/900,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+dueling-per-dqn: ICU PDR,0.999881,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+dueling-per-dqn: energy-neutral patients mean (min),108.63 (107),30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+dueling-per-dqn: negative-balance patient observations,123/9900,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+dueling-per-dqn: GW handovers / RIS switches per episode,22.0 / 89.9,30 s CWC,90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+greedy: mean return (std),-92.4356 (1.2908),"30 s combined worst case, seeds 100801-100830",30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+greedy: ICU AoI violations,0/300,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+greedy: ICU PDR,0.999867,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+greedy: energy-neutral patients mean (min),108.63 (107),30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+greedy: negative-balance patient observations,41/3300,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+greedy: GW handovers / RIS switches per episode,142.4 / 143.8,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+random: mean return (std),-141.0619 (0.2729),"30 s combined worst case, seeds 100801-100830",30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+random: ICU AoI violations,0/300,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+random: ICU PDR,0.999067,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+random: energy-neutral patients mean (min),81.23 (75),30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+random: negative-balance patient observations,863/3300,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+random: GW handovers / RIS switches per episode,483.0 / 1082.0,30 s CWC,30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+"mahdrl_vs_random: mean diff [95% CI], d, p_holm","61.6205 [61.5452, 61.6989], d=282.114, p_holm=1.49e-08",paired over 30 eval seeds (learned controllers averaged over 3 training seeds),30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+"mahdrl_vs_fixed: mean diff [95% CI], d, p_holm","0.926 [0.8868, 0.9661], d=8.3103, p_holm=1.49e-08",paired over 30 eval seeds (learned controllers averaged over 3 training seeds),30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+"mahdrl_vs_heuristic: mean diff [95% CI], d, p_holm","0.9928 [0.8256, 1.169], d=2.0507, p_holm=1.49e-08",paired over 30 eval seeds (learned controllers averaged over 3 training seeds),30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+"mahdrl_vs_greedy: mean diff [95% CI], d, p_holm","12.9942 [12.5597, 13.4284], d=10.4423, p_holm=1.49e-08",paired over 30 eval seeds (learned controllers averaged over 3 training seeds),30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+"mahdrl_vs_dqn: mean diff [95% CI], d, p_holm","0.1324 [0.0891, 0.1758], d=1.0803, p_holm=5.97e-06",paired over 30 eval seeds (learned controllers averaged over 3 training seeds),30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+"mahdrl_vs_ddpg: mean diff [95% CI], d, p_holm","1.4256 [1.384, 1.4663], d=12.0344, p_holm=1.49e-08",paired over 30 eval seeds (learned controllers averaged over 3 training seeds),30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+"mahdrl_vs_qmix: mean diff [95% CI], d, p_holm","1.0736 [1.0172, 1.1335], d=6.4438, p_holm=1.49e-08",paired over 30 eval seeds (learned controllers averaged over 3 training seeds),30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+"mahdrl_vs_dueling-per-dqn: mean diff [95% CI], d, p_holm","2.2937 [2.2383, 2.3495], d=14.6055, p_holm=1.49e-08",paired over 30 eval seeds (learned controllers averaged over 3 training seeds),30,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: n_episodes,90,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: mean_return,-783.7077,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: std_return,1.1703,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: avg_neutral,110.0,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: min_neutral,110,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: neg_obs,0,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: icu_violations,0,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: icu_pairs,900,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: mean_icu_pdr,0.999698,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: mean_gw_handovers,12.76,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: mean_ris_switches,5.89,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: total_unserved_j,0.0,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: max_ledger_residual_j,2.2239987629291136e-12,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+mahdrl-ddm 300 s: rf_exposure_max_wm2,0.2018,"300 s combined worst case, 3 training seeds x 30 eval seeds",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness combined_worst_case: return / ICU viol / ICU PDR / neutral mean (min),-79.4414 / 0/900 / 0.999748 / 108.42 (106),"30 s, MAHDRL-DDM",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness stationary: return / ICU viol / ICU PDR / neutral mean (min),-75.8223 / 0/900 / 1.0 / 110.0 (110),"30 s, MAHDRL-DDM",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness moving_staff: return / ICU viol / ICU PDR / neutral mean (min),-76.0268 / 0/900 / 1.0 / 110.0 (110),"30 s, MAHDRL-DDM",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness body_shadowing: return / ICU viol / ICU PDR / neutral mean (min),-76.0734 / 0/900 / 1.0 / 110.0 (110),"30 s, MAHDRL-DDM",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness wifi_ble_interference: return / ICU viol / ICU PDR / neutral mean (min),-76.5035 / 0/900 / 0.999948 / 110.0 (110),"30 s, MAHDRL-DDM",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness charger_obstruction: return / ICU viol / ICU PDR / neutral mean (min),-76.6225 / 0/900 / 1.0 / 110.0 (110),"30 s, MAHDRL-DDM",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness power_fluctuation: return / ICU viol / ICU PDR / neutral mean (min),-75.8515 / 0/900 / 1.0 / 110.0 (110),"30 s, MAHDRL-DDM",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness gateway_failure: return / ICU viol / ICU PDR / neutral mean (min),-76.9007 / 0/900 / 1.0 / 110.0 (110),"30 s, MAHDRL-DDM",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness network_congestion: return / ICU viol / ICU PDR / neutral mean (min),-75.8516 / 0/900 / 1.0 / 110.0 (110),"30 s, MAHDRL-DDM",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness changing_positions: return / ICU viol / ICU PDR / neutral mean (min),-76.0419 / 0/900 / 1.0 / 110.0 (110),"30 s, MAHDRL-DDM",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+robustness battery_depletion: return / ICU viol / ICU PDR / neutral mean (min),-75.9463 / 0/900 / 1.0 / 110.0 (110),"30 s, MAHDRL-DDM",90,outputs/mahdrl-final-gap0093-20261225/FINAL_VALIDATION_100801.json
+ablation single_ris: return / ICU viol / ICU PDR / neutral,-80.859 / 2/300 / 0.995978 / 106.1,"historical inference-time ablation, training seed 0, seeds 99801-99830, 30 s CWC",30,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json
+ablation dqn_without_ddpg: return / ICU viol / ICU PDR / neutral,-81.2443 / 11/300 / 0.990289 / 107.9,"historical inference-time ablation, training seed 0, seeds 99801-99830, 30 s CWC",30,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json
+ablation ddpg_without_adaptive_discrete: return / ICU viol / ICU PDR / neutral,-81.832 / 1/300 / 0.996267 / 106.13,"historical inference-time ablation, training seed 0, seeds 99801-99830, 30 s CWC",30,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json
+ablation full_mahdrl_ddm_v4: return / ICU viol / ICU PDR / neutral,-80.8518 / 2/300 / 0.996067 / 106.1,"historical inference-time ablation, training seed 0, seeds 99801-99830, 30 s CWC",30,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json
+ablation fixed_ris: return / ICU viol / ICU PDR / neutral,-80.6392 / 2/300 / 0.995978 / 106.07,"historical inference-time ablation, training seed 0, seeds 99801-99830, 30 s CWC",30,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json
+ablation hybrid_without_qmix: return / ICU viol / ICU PDR / neutral,-80.8518 / 2/300 / 0.996067 / 106.1,"historical inference-time ablation, training seed 0, seeds 99801-99830, 30 s CWC",30,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json
+ablation without_lagrangian: return / ICU viol / ICU PDR / neutral,-80.8518 / 2/300 / 0.996067 / 106.1,"historical inference-time ablation, training seed 0, seeds 99801-99830, 30 s CWC",30,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json
+ablation without_energy_projection: return / ICU viol / ICU PDR / neutral,-88.8269 / 2/300 / 0.996355 / 0.0,"historical inference-time ablation, training seed 0, seeds 99801-99830, 30 s CWC",30,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json
+ablation fixed_charging: return / ICU viol / ICU PDR / neutral,-80.6482 / 2/300 / 0.996022 / 107.13,"historical inference-time ablation, training seed 0, seeds 99801-99830, 30 s CWC",30,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json
+ablation no_gateway_redundancy: return / ICU viol / ICU PDR / neutral,-534.5153 / 300/300 / 0.785533 / 104.1,"historical inference-time ablation, training seed 0, seeds 99801-99830, 30 s CWC",30,outputs/mahdrl-5hz-final-20261225/ablation_99801_99830.json
+"physical bound: energy-neutral patients at constant duty 0.90, TX -8 dBm",108.83/110,"30 s CWC, seeds 100601-100630",30,outputs/mahdrl-final-precision-20261225/DIAGNOSIS_100601.json

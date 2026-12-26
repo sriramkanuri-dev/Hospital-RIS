@@ -1,0 +1,4 @@
+seed,n_episodes,icu_generated_per_ep,norm_generated_per_ep,mean_return,std_return,icu_violations,icu_pairs,icu_violation_rate_pct,mean_icu_pdr,mean_all_neutral,min_all_neutral,mean_gw_handovers,mean_ris_switches,mean_duty,mean_tx_dbm,max_tx_dbm,rf_exposure_max_wm2,all_rf_compliant,max_ledger_residual_j,all_conservation_ok
+s0,30,1500,3000,-80.6428,0.5219,1,300,0.333,0.996356,107.4,104,11.0,11.27,0.825,1.681,4.0,0.1904,True,3.126388037344441e-13,True
+s1,30,1500,3000,-81.3827,0.8599,2,300,0.667,0.991111,107.47,104,12.47,11.47,0.839,1.686,4.0,0.1904,True,2.7711166694643907e-13,True
+s2,30,1500,3000,-81.3464,1.0584,3,300,1.0,0.994889,107.47,104,16.2,21.87,0.8847,1.04,4.0,0.1904,True,2.913225216616411e-13,True

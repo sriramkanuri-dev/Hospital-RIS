@@ -1,0 +1,113 @@
+{
+  "scenario": "selected-config",
+  "propagation": "reflected",
+  "ris_code": -1,
+  "ris_objective": "minimax",
+  "seed": 1603,
+  "duration_s": 8.0,
+  "interval_s": 0.25,
+  "realtime": false,
+  "profile": "pi4",
+  "channels": 3,
+  "selected_codes": {
+    "1": 7,
+    "2": 7,
+    "3": 7,
+    "4": 7,
+    "5": 7,
+    "6": 7,
+    "7": 7,
+    "8": 7,
+    "9": 7,
+    "10": 7,
+    "11": 7
+  },
+  "stations": 110,
+  "aps": 23,
+  "generated": 3520,
+  "received": 3518,
+  "pdr": 0.9994318181818181,
+  "goodput_bps": 436658.4242,
+  "mean_aoi_s": 0.1284856049,
+  "mean_delay_s": 0.0006859672774598635,
+  "mac_failed_data_attempts": 519,
+  "mac_final_data_failures": 24,
+  "per_channel": [
+    {
+      "ns3_version": "3.44",
+      "profile": "pi4",
+      "stations": 40,
+      "aps": 8,
+      "generated": 1280,
+      "received": 1279,
+      "pdr": 0.99921875,
+      "goodput_bps": 158751.0303,
+      "mean_aoi_s": 0.1285088186,
+      "mean_delay_s": 0.0006799272471,
+      "mac_failed_data_attempts": 200,
+      "mac_final_data_failures": 10,
+      "packet_events_csv": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/packet-events/selected-config-reflected-code-1-seed1603-channel0.csv",
+      "channel": 0,
+      "wards": [
+        1,
+        4,
+        7,
+        10
+      ]
+    },
+    {
+      "ns3_version": "3.44",
+      "profile": "pi4",
+      "stations": 40,
+      "aps": 9,
+      "generated": 1280,
+      "received": 1280,
+      "pdr": 1,
+      "goodput_bps": 158875.1515,
+      "mean_aoi_s": 0.1284260246,
+      "mean_delay_s": 0.000690433968,
+      "mac_failed_data_attempts": 174,
+      "mac_final_data_failures": 8,
+      "packet_events_csv": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/packet-events/selected-config-reflected-code-1-seed1603-channel1.csv",
+      "channel": 1,
+      "wards": [
+        2,
+        5,
+        8,
+        11
+      ]
+    },
+    {
+      "ns3_version": "3.44",
+      "profile": "pi4",
+      "stations": 30,
+      "aps": 6,
+      "generated": 960,
+      "received": 959,
+      "pdr": 0.9989583333,
+      "goodput_bps": 119032.2424,
+      "mean_aoi_s": 0.1285340937,
+      "mean_delay_s": 0.0006880609531,
+      "mac_failed_data_attempts": 145,
+      "mac_final_data_failures": 6,
+      "packet_events_csv": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/packet-events/selected-config-reflected-code-1-seed1603-channel2.csv",
+      "channel": 2,
+      "wards": [
+        3,
+        6,
+        9
+      ]
+    }
+  ],
+  "mode": "ns3",
+  "evidence": "ns-3 3.44 packet-level simulation",
+  "config": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/config/hospital_v2_selected.json",
+  "controller_effect": "No live controller feedback: AP mapping/channel plan/RIS code are fixed before the packet run.",
+  "energy_model": "Computed separately by Python mode with the same config/seed; not coupled to ns-3 packet callbacks.",
+  "paired_python_energy_ledger": {
+    "mean_rf_received_w": 3.6704910968994517e-07,
+    "mean_dc_harvested_w": 2.6546671465778843e-11,
+    "net_battery_energy_j": -0.5135222747611756,
+    "battery_survivors": 110
+  }
+}

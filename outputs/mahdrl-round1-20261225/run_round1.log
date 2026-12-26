@@ -1,0 +1,37 @@
+=== ROUND 1 PHASE 1: Retrain ONLY mahdrl-ddm-v4 (3 seeds x 150 eps) ===
+[ROUND1 TRAIN DONE] mahdrl-ddm-v4-s2 final10=-101.32 wall=196.14s
+[ROUND1 TRAIN DONE] mahdrl-ddm-v4-s0 final10=-101.77 wall=199.93s
+[ROUND1 TRAIN DONE] mahdrl-ddm-v4-s1 final10=-99.57 wall=200.88s
+=== ROUND 1 PHASE 2: ALL 9 controllers on fresh independent seeds 99101-99130 ===
+[ROUND1 EVAL random          ] ret=-153.92 viol=30/300 (10.0%) pdr=0.9770 neut=38.3/110 ho=493.4
+[ROUND1 EVAL fixed           ] ret= -91.12 viol=16/300 ( 5.3%) pdr=0.9828 neut=76.0/110 ho=22.0
+[ROUND1 EVAL heuristic       ] ret= -89.90 viol= 7/300 ( 2.3%) pdr=0.9894 neut=61.1/110 ho=22.5
+[ROUND1 EVAL greedy          ] ret=-101.99 viol= 7/300 ( 2.3%) pdr=0.9867 neut=76.0/110 ho=142.7
+[ROUND1 EVAL dqn             ] ret= -89.08 viol=21/900 ( 2.3%) pdr=0.9903 neut=76.0/110 ho=11.3 duty=0.900 tx=+0.00dBm
+[ROUND1 EVAL ddpg            ] ret= -93.49 viol=52/900 ( 5.8%) pdr=0.9808 neut=58.6/110 ho=22.0 duty=0.709 tx=-0.83dBm
+[ROUND1 EVAL qmix            ] ret= -92.14 viol=28/900 ( 3.1%) pdr=0.9879 neut=76.1/110 ho=18.4 duty=0.900 tx=+0.00dBm
+[ROUND1 EVAL dueling-per-dqn ] ret= -92.11 viol=25/900 ( 2.8%) pdr=0.9903 neut=76.0/110 ho=11.3 duty=0.900 tx=+0.00dBm
+[ROUND1 EVAL mahdrl-ddm-v4   ] ret= -95.22 viol= 5/900 ( 0.6%) pdr=0.9911 neut=62.8/110 ho=19.3 duty=0.755 tx=-0.59dBm
+=== ROUND 1 PHASE 3: Parallel 11-scenario robustness (99101-99130) ===
+[ROUND1 SCEN battery_depletion     ] fixed= -82.59 heur= -84.97 ddm= -89.21 pdr=1.0000 neut=62.0
+[ROUND1 SCEN changing_positions    ] fixed= -82.71 heur= -86.44 ddm= -88.19 pdr=1.0000 neut=78.0
+[ROUND1 SCEN gateway_failure       ] fixed= -85.74 heur= -84.96 ddm= -89.72 pdr=0.9933 neut=80.0
+[ROUND1 SCEN power_fluctuation     ] fixed= -83.49 heur= -86.72 ddm= -88.61 pdr=1.0000 neut=56.0
+[ROUND1 SCEN network_congestion    ] fixed= -82.59 heur= -85.60 ddm= -88.19 pdr=1.0000 neut=62.0
+[ROUND1 SCEN moving_staff          ] fixed= -82.63 heur= -85.40 ddm= -88.76 pdr=0.9999 neut=62.0
+[ROUND1 SCEN stationary            ] fixed= -82.59 heur= -85.78 ddm= -88.11 pdr=1.0000 neut=62.0
+[ROUND1 SCEN charger_obstruction   ] fixed= -84.65 heur= -87.75 ddm= -89.53 pdr=1.0000 neut=44.2
+[ROUND1 SCEN wifi_ble_interference ] fixed= -83.08 heur= -85.43 ddm= -91.81 pdr=0.9993 neut=62.0
+[ROUND1 SCEN body_shadowing        ] fixed= -82.62 heur= -84.79 ddm= -88.81 pdr=0.9999 neut=62.0
+[ROUND1 SCEN combined_worst_case   ] fixed= -91.12 heur= -89.90 ddm= -95.86 pdr=0.9893 neut=63.8
+=== ROUND 1 PHASE 4: Parallel 9-configuration ablation (99101-99130) ===
+[ROUND1 ABL  dqn_without_ddpg              ] ret= -98.11 viol= 17/300 pdr=0.9828 neut=76.0/110
+[ROUND1 ABL  ddpg_without_adaptive_discrete] ret= -90.83 viol=  3/300 pdr=0.9891 neut=63.6/110
+[ROUND1 ABL  without_energy_projection     ] ret= -99.27 viol=  1/300 pdr=0.9892 neut=40.9/110
+[ROUND1 ABL  fixed_ris                     ] ret= -90.00 viol=  3/300 pdr=0.9892 neut=63.8/110
+[ROUND1 ABL  hybrid_without_qmix           ] ret= -95.86 viol=  1/300 pdr=0.9893 neut=63.8/110
+[ROUND1 ABL  no_gateway_redundancy         ] ret=-601.32 viol=300/300 pdr=0.7861 neut=59.6/110
+[ROUND1 ABL  fixed_charging                ] ret= -96.50 viol=  1/300 pdr=0.9893 neut=72.3/110
+[ROUND1 ABL  single_ris                    ] ret= -95.85 viol=  1/300 pdr=0.9893 neut=63.8/110
+[ROUND1 ABL  full_mahdrl_ddm_v4            ] ret= -95.86 viol=  1/300 pdr=0.9893 neut=63.8/110
+=== ROUND 1 ALL DONE in 1066.6s ===

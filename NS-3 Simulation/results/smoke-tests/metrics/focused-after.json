@@ -1,0 +1,30 @@
+{
+  "label": "focused-after",
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-p",
+    "no:cacheprovider",
+    "-rA",
+    "-q",
+    "NS-3 Simulation/tests",
+    "--junitxml=NS-3 Simulation/results/smoke-tests/logs/focused-after.xml"
+  ],
+  "exit_code": 0,
+  "wall_s": 6.145728905001306,
+  "cpu_user_s": 8.636423,
+  "cpu_system_s": 6.189236,
+  "cpu_total_s": 14.825659000000002,
+  "mean_cpu_percent_one_core": 241.23516069729487,
+  "mean_cores_busy": 2.412351606972949,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 228.8359375,
+  "peak_sampled_tree_rss_mib": 269.35546875,
+  "peak_sampled_cpu_percent_one_core": 861.6276568910981,
+  "max_processes": 2,
+  "sample_interval_s": 0.2,
+  "sample_count": 29,
+  "finished_at": "2026-12-12T05:10:33+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

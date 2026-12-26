@@ -1,0 +1,2 @@
+Wrote 3 PNG plots from 3 measured closed-loop runs
+[measure] run_closed_loop_seeds.sh: exit=0 wall=18.30s cpu=32.31s peakRSS=130.2MiB

@@ -1,0 +1,66 @@
+# Hospital-RIS / MAHDRL unified-final repository rules.
+# Preserves all essential source code, trained checkpoints (final, 10,000-update,
+# 500-update, and curated references), frozen research evidence, SVG graphs,
+# Word documents, ns-3 sources/patches/results, and hardware/Renode verification.
+# Excludes virtual environments, SDK/toolchain downloads, caches, temporary files,
+# local run directories, and credentials.
+
+# ---- Python environments, caches and packaging -------------------------
+.venv/
+.venv-windows/
+.venv.*/
+venv/
+.project-python/
+.uv-cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Credentials, agent state and local run pointers -------------------
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+.codex/
+.agents/
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+*.token
+/.dynamic-icu-run
+/.dynamic-icu-*-run
+/.sequential-completion-run
+/.reproduce-*/
+
+# ---- SDK and toolchain downloads ---------------------------------------
+toolchains/
+PHYSICAL_HARDWARE_VERIFICATION/toolchains/
+*.AppImage
+*.tar.xz
+*.tar.bz2
+
+# ---- Local training runs and reproduction scratch ----------------------
+/runs/
+/reproduction-outputs/
+/outputs/**/tests/project-tmp/
+/outputs/**/tests/ns3-tmp/
+/outputs/**/__pycache__/
+
+# ---- CMake / compiled scratch artifacts --------------------------------
+cmake-cache/
+*.o
+*.so
+*.a
+*.exe
+*.dll
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db

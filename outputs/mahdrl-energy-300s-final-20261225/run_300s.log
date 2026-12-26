@@ -1,0 +1,81 @@
+[Phase A] 300s CWC (19 tasks x 30 seeds, 100301-100330)...
+  done cwc greedy           s0 min_n=109/110 viol=0
+  done cwc qmix             s0 min_n=109/110 viol=0
+  done cwc dqn              s0 min_n=109/110 viol=0
+  done cwc dqn              s2 min_n=109/110 viol=0
+  done cwc ddpg             s2 min_n=109/110 viol=0
+  done cwc ddpg             s1 min_n=107/110 viol=0
+  done cwc fixed            s0 min_n=109/110 viol=0
+  done cwc heuristic        s0 min_n=108/110 viol=0
+  done cwc dqn              s1 min_n=109/110 viol=0
+  done cwc ddpg             s0 min_n=109/110 viol=0
+  done cwc random           s0 min_n=99/110 viol=0
+  done cwc qmix             s1 min_n=109/110 viol=0
+  done cwc qmix             s2 min_n=109/110 viol=0
+  done cwc dueling-per-dqn  s0 min_n=109/110 viol=0
+  done cwc dueling-per-dqn  s1 min_n=109/110 viol=0
+  done cwc dueling-per-dqn  s2 min_n=109/110 viol=0
+  done cwc mahdrl-ddm-v4    s0 min_n=109/110 viol=0
+  done cwc mahdrl-ddm-v4    s2 min_n=109/110 viol=0
+  done cwc mahdrl-ddm-v4    s1 min_n=109/110 viol=0
+
+[Phase B] 300s 11 Scenarios (33 tasks x 30 seeds)...
+  done sc  moving_staff           s0 min_n=110/110 viol=0
+  done sc  wifi_ble_interference  s2 min_n=110/110 viol=0
+  done sc  body_shadowing         s2 min_n=110/110 viol=0
+  done sc  body_shadowing         s1 min_n=110/110 viol=0
+  done sc  stationary             s0 min_n=110/110 viol=0
+  done sc  stationary             s1 min_n=110/110 viol=0
+  done sc  stationary             s2 min_n=110/110 viol=0
+  done sc  wifi_ble_interference  s1 min_n=110/110 viol=0
+  done sc  moving_staff           s1 min_n=110/110 viol=0
+  done sc  body_shadowing         s0 min_n=110/110 viol=0
+  done sc  moving_staff           s2 min_n=110/110 viol=0
+  done sc  wifi_ble_interference  s0 min_n=110/110 viol=0
+  done sc  power_fluctuation      s0 min_n=110/110 viol=0
+  done sc  charger_obstruction    s0 min_n=110/110 viol=0
+  done sc  charger_obstruction    s2 min_n=110/110 viol=0
+  done sc  charger_obstruction    s1 min_n=110/110 viol=0
+  done sc  power_fluctuation      s2 min_n=110/110 viol=0
+  done sc  gateway_failure        s0 min_n=110/110 viol=0
+  done sc  power_fluctuation      s1 min_n=110/110 viol=0
+  done sc  gateway_failure        s1 min_n=110/110 viol=0
+  done sc  changing_positions     s0 min_n=110/110 viol=0
+  done sc  gateway_failure        s2 min_n=110/110 viol=0
+  done sc  network_congestion     s0 min_n=110/110 viol=0
+  done sc  changing_positions     s1 min_n=110/110 viol=0
+  done sc  network_congestion     s1 min_n=110/110 viol=0
+  done sc  network_congestion     s2 min_n=110/110 viol=0
+  done sc  battery_depletion      s0 min_n=110/110 viol=0
+  done sc  changing_positions     s2 min_n=110/110 viol=0
+  done sc  battery_depletion      s1 min_n=110/110 viol=0
+  done sc  battery_depletion      s2 min_n=110/110 viol=0
+  done sc  combined_worst_case    s1 min_n=109/110 viol=0
+  done sc  combined_worst_case    s0 min_n=109/110 viol=0
+  done sc  combined_worst_case    s2 min_n=109/110 viol=0
+
+=== 300s CWC SUMMARY (100301-100330) ===
+  random             ret=-1411.60 neut=102.53 (min  99) neg= 224 viol=  0 pdr=0.99922
+  fixed              ret= -783.25 neut=109.97 (min 109) neg=   1 viol=  0 pdr=0.99987
+  heuristic          ret= -802.46 neut=109.20 (min 108) neg=  24 viol=  0 pdr=0.99983
+  greedy             ret= -879.94 neut=109.97 (min 109) neg=   1 viol=  0 pdr=0.99986
+  dqn                ret= -782.45 neut=109.97 (min 109) neg=   3 viol=  0 pdr=0.99986
+  ddpg               ret= -787.89 neut=109.56 (min 107) neg=  40 viol=  0 pdr=0.99998
+  qmix               ret= -792.45 neut=109.97 (min 109) neg=   3 viol=  0 pdr=0.99987
+  dueling-per-dqn    ret= -793.35 neut=109.97 (min 109) neg=   3 viol=  0 pdr=0.99987
+  mahdrl-ddm-v4      ret= -789.43 neut=109.90 (min 109) neg=   9 viol=  0 pdr=0.99983
+
+=== 300s 11-SCENARIO SUMMARY (ALL 3 SEEDS, 108,900 PATIENT-SEEDS) ===
+  stationary               min_n=110/110 avg_n=110.00 neg=  0 viol= 0 pdr=1.00000
+  moving_staff             min_n=110/110 avg_n=110.00 neg=  0 viol= 0 pdr=1.00000
+  body_shadowing           min_n=110/110 avg_n=110.00 neg=  0 viol= 0 pdr=1.00000
+  wifi_ble_interference    min_n=110/110 avg_n=110.00 neg=  0 viol= 0 pdr=0.99995
+  charger_obstruction      min_n=110/110 avg_n=110.00 neg=  0 viol= 0 pdr=1.00000
+  power_fluctuation        min_n=110/110 avg_n=110.00 neg=  0 viol= 0 pdr=1.00000
+  gateway_failure          min_n=110/110 avg_n=110.00 neg=  0 viol= 0 pdr=1.00000
+  network_congestion       min_n=110/110 avg_n=110.00 neg=  0 viol= 0 pdr=1.00000
+  changing_positions       min_n=110/110 avg_n=110.00 neg=  0 viol= 0 pdr=1.00000
+  battery_depletion        min_n=110/110 avg_n=110.00 neg=  0 viol= 0 pdr=1.00000
+  combined_worst_case      min_n=109/110 avg_n=109.90 neg=  9 viol= 0 pdr=0.99983
+
+DONE in 2621.0s

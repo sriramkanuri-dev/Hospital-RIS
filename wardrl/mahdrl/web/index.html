@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAHDRL — Unified Hospital Monitoring Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>MAHDRL: RIS-Assisted Hospital Monitoring</h1>
+      <p class="subtitle">Multi-Agent Hybrid Deep Reinforcement Learning &middot; 11 Wards &middot; 110 Patients &middot; 23 BLE Gateways (3 ICU) &middot; 55 RF Chargers &middot; 2&times;512 Passive RIS</p>
+    </div>
+    <div class="badges" id="provenance-badges">
+      <span class="badge sim">SIMULATION</span>
+      <span class="badge emu">EMULATION: ZEPHYR/RENODE</span>
+      <span class="badge nv">HARDWARE: NOT VERIFIED</span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <label>Controller
+      <select id="ctrl-select"></select>
+    </label>
+    <label>Scenario
+      <select id="scen-select"></select>
+    </label>
+    <label>Eval Seed
+      <input id="seed-input" type="number" value="100801" />
+    </label>
+    <label>Duration (s)
+      <input id="dur-input" type="number" value="30" min="5" max="300" />
+    </label>
+    <button id="btn-apply">Load</button>
+    <button id="btn-play" class="primary">Play</button>
+    <button id="btn-pause">Pause</button>
+    <button id="btn-step">Step</button>
+    <button id="btn-reset">Reset</button>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><span class="k">Time / Step</span><span class="v" id="kpi-time">0.00 s (0)</span></div>
+    <div class="kpi"><span class="k">Episode Return</span><span class="v" id="kpi-ret">0.000</span></div>
+    <div class="kpi"><span class="k">ICU AoI Violations</span><span class="v ok" id="kpi-viol">0</span></div>
+    <div class="kpi"><span class="k">ICU PDR</span><span class="v" id="kpi-pdr">100.000%</span></div>
+    <div class="kpi"><span class="k">Energy-Neutral</span><span class="v" id="kpi-neut">0 / 110</span></div>
+    <div class="kpi"><span class="k">GW HO / RIS Sw</span><span class="v" id="kpi-sw">0 / 0</span></div>
+  </section>
+
+  <main class="grid">
+    <section class="card wide">
+      <h2>Live Trace-Driven Hospital Floor Plan (5 Hz ICU / 1 Hz Normal)</h2>
+      <canvas id="hospital-canvas" width="1100" height="470"></canvas>
+      <div class="legend">
+        <span><i class="dot pat-ok"></i> Patient Neutral &amp; AoI OK</span>
+        <span><i class="dot pat-neg"></i> Patient Energy Deficit</span>
+        <span><i class="dot pat-viol"></i> ICU AoI &gt; 500 ms</span>
+        <span><i class="dot gw"></i> BLE Gateway (GW_PRI/BAK/AUX)</span>
+        <span><i class="dot chg"></i> RF Charger (5/ward, z=1.75 m)</span>
+        <span><i class="dot ris"></i> Passive RIS Panel (512 elem)</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Final Unseen Validation (Seeds 100801–100830, 30 s)</h2>
+      <div class="table-wrap">
+        <table id="results-table">
+          <thead>
+            <tr>
+              <th>Controller</th><th>Return</th><th>Viol</th><th>PDR</th><th>Neut (Min)</th><th>HO</th><th>RIS</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sustained 300 s (9,900 Patient-Seeds) &amp; Limitations</h2>
+      <div id="sustained-box" class="summary-box">Loading verified results...</div>
+      <div class="limits-box" id="limits-box"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

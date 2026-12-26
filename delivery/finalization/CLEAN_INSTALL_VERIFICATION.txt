@@ -1,0 +1,30 @@
+MAHDRL clean installation verification (2026-12-26T06:09:07+0530)
+Package: delivery/final-packages/MAHDRL_Complete_Project.tar.gz, extracted into an empty scratch folder outside the project.
+
+ 1. Archive integrity                          PASS          tar -tzf reads the whole archive
+ 2. Package checksums                          PASS          sha256sum -c PACKAGE_SHA256SUMS: 9,372/9,372 files OK
+ 3. Installation on CachyOS                    PARTIAL       extracted and run; scripts/setup_linux.sh not run (uv not installed, needs network)
+ 4. Dependency resolution                      PARTIAL       pinned versions match requirements.lock.txt except optional ns-3 bindings (cppyy, ns3); no fresh resolve
+ 5. CLI startup                                PASS          scripts/mahdrl doctor exit 0, status OK
+ 6. Checkpoint loading                         PASS          22/22 indexed checkpoints load from the extracted files, SHA-256 equal
+ 7. Exact hospital topology                    PASS          doctor: 11 wards, 110 patients (10 ICU), 23 gateways (3 ICU), 55 chargers, 2x512 RIS, 5/1 Hz
+ 8. Simulation execution                       PASS          7 episodes via mahdrl simulate (30 s and 300 s, 3 controllers, 2 scenarios)
+ 9. Evaluation execution                       PASS          mahdrl evaluate, seeds 100801-100803, fixed + mahdrl-ddm, exit 0
+10. Plot generation                            PASS          mahdrl plot: 4 files
+11. Report generation                          PASS          mahdrl report: RESULTS_REPORT.md
+12. Website startup                            PASS          uvicorn from the extracted package (port 8511; 8510 was in use): 8/8 endpoints and assets 200
+13. Animation functionality                    PASS          POST /api/reset then /api/step advance the episode (step 0 -> 1); frame data returned
+14. Regression tests (345)                     PASS          345 passed, 0 failed in the extracted package
+15. Packaging and documentation checks         PASS          docs/ (2 DOCX, 2 PDF, technical documentation) and 17 figures present; README links re-checked at F13
+16. Frozen episode reproduction                PASS          7/7 recorded episodes reproduced
+17. Numerical equivalence                      PASS          266/266 fields equal (return rounded to 4 decimals)
+18. Document availability                      PASS          both documents in DOCX and PDF; technical documentation
+19. Figure availability                        PASS          figures/fig01-fig17 with data CSVs and FIGURE_INDEX.csv
+20. Historical reproduction paths              PASS          scripts/reproduce_all_results.py dry run lists commands (exit 0); historical outputs are in package C (36,622 files, decompresses)
+
+Installation note: scripts/setup_linux.sh was not run. It installs the pinned packages with `uv` from the network, and `uv` is not
+installed on this laptop. Instead the extracted package was run with the project's existing pinned environment (linked as .venv);
+every import resolved inside the extracted folder, and all pinned package versions match requirements.lock.txt except the optional
+ns-3 Python bindings (cppyy, cppyy-backend, cppyy-cling, CPyCppyy, ns3), which are not installed and are not needed by the CLI,
+the website or the regression suite. A networked install on a fresh machine therefore remains NOT VERIFIED.
+Only CachyOS Linux was tested.

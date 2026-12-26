@@ -1,0 +1,2 @@
+SIGTERM: runner exit=143; ns-3 children [189579 189580 189581 ] still alive after 1 s: 0
+SIGKILL: runner exit=137; ns-3 children [189607 189608 189609 ] still alive after 1 s: 0

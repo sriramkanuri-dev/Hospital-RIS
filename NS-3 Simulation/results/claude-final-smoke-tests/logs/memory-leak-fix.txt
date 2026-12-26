@@ -1,0 +1,3 @@
+before-fix RSS MiB every 3 ticks: [51, 61, 74, 87, 103, 117, 131, 146, 160, 174]  growth after warm-up 4.771 MiB/tick
+after-fix RSS MiB every 3 ticks: [51, 54, 55, 55, 56, 55, 56, 56, 56, 56]  growth after warm-up 0.038 MiB/tick
+identical results: True 0.9999318181818182 0.9999318181818182

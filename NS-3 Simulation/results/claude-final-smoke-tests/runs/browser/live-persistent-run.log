@@ -1,0 +1,2 @@
+{"controller": "fixed", "seed": 9401, "pdr": 0.9999431818181819, "priority_weighted_aoi_s": 0.12562321911451144, "ticks": 120, "wall_s": 54.27467625399004, "simulated_s_per_wall_s": 2.2109758782979037, "battery_final_min_j": 31.836264535560673, "residual_j": -4.632738637155853e-12}
+live persistent runner exit 0

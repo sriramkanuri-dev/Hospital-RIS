@@ -1,0 +1,36 @@
+category_no,category,figure,status
+1,Hospital topology,fig01_hospital_topology,available
+2,Hybrid MAHDRL architecture,fig02_mahdrl_architecture,available (diagram from code)
+3,Training reward convergence,fig03_training_reward (a),available
+4,Training-seed comparison,fig03_training_reward (b),available
+5,Actor loss,fig04_training_losses (a),available
+6,Critic loss,fig04_training_losses (b),available
+7,DQN loss,fig04_training_losses (c),available
+8,QMIX loss,fig04_training_losses (d),available: QMIX logs its mixer TD loss as dqn_loss; there is no separate field
+9,Training stability,fig05_training_stability,"available (gradient norms, Lagrange multipliers)"
+10,Nine-controller reward comparison,fig06_controller_comparison (a),available
+11,Confidence intervals,"fig06_controller_comparison (a, b)",available
+12,Statistical significance,fig06_controller_comparison (b),available (Holm-adjusted paired Wilcoxon)
+13,Mean AoI,fig07_communication_30s (a),available
+14,Peak AoI,fig07_communication_30s (b); fig08,available
+15,ICU AoI threshold violations,fig07 note; fig08 (a); fig13 (b); fig14 (b),available (0 for all final controllers)
+16,Packet delivery ratio,"fig08 (b, c); fig13 (b)",available
+17,Packet loss,fig07_communication_30s (c),"available (generated - received, re-run counters)"
+18,Packet retransmissions,fig07_communication_30s (d); fig15,available (re-run counters)
+19,Gateway handovers,fig09_ris_gateway (a),available
+20,Gateway failover,fig10_sinr_failover_trace (c),"available (trace, seed 100801)"
+21,Multi-gateway reception diversity,fig09_ris_gateway (c),available (historical ablation)
+22,RIS switching,fig09_ris_gateway (b); fig10 (c),available
+23,SINR and channel quality,"fig10_sinr_failover_trace (a, b)","available (trace, seed 100801)"
+24,Incident RF power,fig11_energy_harvesting (a),"available (trace, seed 100801)"
+25,Harvested DC power,fig11_energy_harvesting (a),"available (trace, seed 100801)"
+26,Sensor energy consumption,fig11_energy_harvesting (a),"available (trace, seed 100801)"
+27,Battery state,fig11_energy_harvesting (c),"available (trace, 300 s, seed 100801)"
+28,Patient-wise energy neutrality,fig11_energy_harvesting (b),available
+29,Short-duration and sustained energy balance,"fig12_energy_neutrality_exposure (a, b)",available
+30,Modelled RF exposure,fig12_energy_neutrality_exposure (c),"available (model, not a measurement)"
+31,Robustness scenarios,fig13_robustness,available (11 scenarios)
+32,Ablation experiments,fig14_ablation,available (historical inference-time ablation; not re-run on final code)
+33,Independent simulation comparison,fig15_independent_simulation_crosscheck,"available (stage C BLE model, not the final ble_link_v4)"
+34,Software verification,"PROFESSOR report table (tests, equivalence, firmware)","table, not a graph"
+35,Website and animation screenshots,fig16_website_playback; fig17_website_validation_panel,available

@@ -1,0 +1,48 @@
+=== PHASE 1: Training 15 runs (5 algos x 3 seeds) ===
+[TRAIN DONE] v4-dqn-s2 final10=-97.93 wall=183.14s
+[TRAIN DONE] v4-dqn-s0 final10=-101.06 wall=184.72s
+[TRAIN DONE] v4-dqn-s1 final10=-97.94 wall=185.09s
+[TRAIN DONE] v4-ddpg-s0 final10=-94.13 wall=189.76s
+[TRAIN DONE] v4-ddpg-s2 final10=-92.95 wall=190.9s
+[TRAIN DONE] v4-ddpg-s1 final10=-95.11 wall=193.44s
+[TRAIN DONE] v4-dueling-per-dqn-s0 final10=-104.45 wall=180.8s
+[TRAIN DONE] v4-dueling-per-dqn-s1 final10=-100.32 wall=180.73s
+[TRAIN DONE] v4-qmix-s1 final10=-98.54 wall=188.17s
+[TRAIN DONE] v4-dueling-per-dqn-s2 final10=-100.26 wall=179.96s
+[TRAIN DONE] v4-qmix-s0 final10=-98.67 wall=190.51s
+[TRAIN DONE] v4-qmix-s2 final10=-102.23 wall=190.82s
+[TRAIN DONE] v4-mahdrl-ddm-v4-s1 final10=-107.75 wall=199.29s
+[TRAIN DONE] v4-mahdrl-ddm-v4-s0 final10=-105.63 wall=206.88s
+[TRAIN DONE] v4-mahdrl-ddm-v4-s2 final10=-105.74 wall=205.04s
+=== PHASE 2: 30-seed unseen evaluation on combined_worst_case (98001-98030) ===
+[EVAL random          ] ret=-160.09 viol= 58/300 pdr=0.9638 neut=27.2/110 ho=493.4
+[EVAL fixed           ] ret= -93.19 viol= 20/300 pdr=0.9760 neut=75.1/110 ho=22.0
+[EVAL heuristic       ] ret= -92.70 viol= 15/300 pdr=0.9814 neut=53.1/110 ho=20.9
+[EVAL greedy          ] ret=-105.14 viol= 23/300 pdr=0.9792 neut=75.1/110 ho=146.1
+[EVAL dqn             ] ret= -92.32 viol= 64/900 pdr=0.9807 neut=75.0/110 ho=14.7
+[EVAL ddpg            ] ret= -93.87 viol= 33/900 pdr=0.9810 neut=61.0/110 ho=22.0
+[EVAL qmix            ] ret= -95.05 viol= 65/900 pdr=0.9808 neut=75.1/110 ho=17.8
+[EVAL dueling-per-dqn ] ret= -94.88 viol= 71/900 pdr=0.9806 neut=75.0/110 ho=18.7
+[EVAL mahdrl-ddm-v4   ] ret=-101.04 viol= 20/900 pdr=0.9864 neut=38.8/110 ho=22.5
+=== PHASE 3: Cross-scenario robustness (all 11 scenarios, n=30 unseen seeds) ===
+[SCEN stationary            ] fixed= -82.69 heur= -86.14 ddm= -95.02
+[SCEN moving_staff          ] fixed= -82.74 heur= -85.71 ddm= -95.55
+[SCEN body_shadowing        ] fixed= -82.76 heur= -85.16 ddm= -95.62
+[SCEN wifi_ble_interference ] fixed= -83.77 heur= -86.44 ddm= -94.93
+[SCEN charger_obstruction   ] fixed= -84.78 heur= -88.41 ddm= -96.12
+[SCEN power_fluctuation     ] fixed= -83.64 heur= -87.46 ddm= -95.42
+[SCEN gateway_failure       ] fixed= -85.85 heur= -85.47 ddm= -96.25
+[SCEN network_congestion    ] fixed= -82.69 heur= -86.03 ddm= -95.08
+[SCEN changing_positions    ] fixed= -82.76 heur= -87.14 ddm= -94.88
+[SCEN battery_depletion     ] fixed= -82.69 heur= -85.21 ddm= -98.53
+[SCEN combined_worst_case   ] fixed= -93.19 heur= -92.70 ddm=-101.26
+=== PHASE 4: 8-configuration Ablation Study on combined_worst_case (98001-98030) ===
+[ABL  full_mahdrl_ddm_v4            ] ret=-101.26 viol=  6/300 pdr=0.9920 neut=30.5/110
+[ABL  dqn_without_ddpg              ] ret=-100.22 viol= 27/300 pdr=0.9827 neut=75.1/110
+[ABL  ddpg_without_adaptive_discrete] ret= -96.84 viol=  3/300 pdr=0.9853 neut=30.1/110
+[ABL  hybrid_without_qmix           ] ret=-101.26 viol=  6/300 pdr=0.9920 neut=30.5/110
+[ABL  single_ris                    ] ret=-101.26 viol=  6/300 pdr=0.9920 neut=30.5/110
+[ABL  fixed_ris                     ] ret= -95.62 viol=  7/300 pdr=0.9921 neut=30.3/110
+[ABL  fixed_charging                ] ret= -97.03 viol=  5/300 pdr=0.9921 neut=70.6/110
+[ABL  no_gateway_redundancy         ] ret=-588.08 viol=300/300 pdr=0.7853 neut=23.5/110
+=== ALL DONE in 2649.0s ===

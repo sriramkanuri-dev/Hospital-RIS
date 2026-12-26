@@ -1,0 +1,32 @@
+{
+  "label": "python-equal-seed2801",
+  "command": [
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/scripts/run.sh",
+    "--mode",
+    "python",
+    "--controller",
+    "equal",
+    "--seed",
+    "2801",
+    "--duration",
+    "4",
+    "--output",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/claude-final-smoke-tests/runs/modes/python-equal-seed2801.json"
+  ],
+  "exit_code": 0,
+  "wall_s": 1.7050974169978872,
+  "cpu_user_s": 2.026706,
+  "cpu_system_s": 0.974186,
+  "cpu_total_s": 3.000892,
+  "mean_cpu_percent_one_core": 175.9953402125011,
+  "mean_cores_busy": 1.759953402125011,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 48.26171875,
+  "peak_sampled_tree_rss_mib": 48.13671875,
+  "peak_sampled_cpu_percent_one_core": 446.3899558086761,
+  "max_processes": 1,
+  "sample_interval_s": 0.2,
+  "sample_count": 8,
+  "finished_at": "2026-12-12T08:49:10+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

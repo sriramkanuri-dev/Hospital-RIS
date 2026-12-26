@@ -1,0 +1,24 @@
+{
+  "label": "website_smoke.sh",
+  "command": [
+    "env",
+    "SMOKE_DIR=/tmp/claude-1000/s/423073581011/scratchpad/sandbox-after/NS-3 Simulation/results/smoke-website",
+    "NS-3 Simulation/scripts/website_smoke.sh"
+  ],
+  "exit_code": 0,
+  "wall_s": 3.813377754006069,
+  "cpu_user_s": 2.061659,
+  "cpu_system_s": 1.6760359999999999,
+  "cpu_total_s": 3.737695,
+  "mean_cpu_percent_one_core": 98.01533551386137,
+  "mean_cores_busy": 0.9801533551386138,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 81.61328125,
+  "peak_sampled_tree_rss_mib": 109.0859375,
+  "peak_sampled_cpu_percent_one_core": 733.316943783008,
+  "max_processes": 3,
+  "sample_interval_s": 0.2,
+  "sample_count": 18,
+  "finished_at": "2026-12-12T05:04:15+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

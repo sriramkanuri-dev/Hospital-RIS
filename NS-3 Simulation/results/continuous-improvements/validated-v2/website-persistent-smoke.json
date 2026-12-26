@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "both_sites_served": true,
+    "existing_website_controls_passed": true,
+    "persistent_ns3_source": true,
+    "actual_packet_telemetry": true,
+    "channel_group_scope_is_explicit": true,
+    "actual_ns3_animation_events": true,
+    "live_patient_age_and_sinr": true,
+    "control_api_tested": true,
+    "browser_rendering": "not available; HTTP/API and JavaScript-serving checks executed"
+  },
+  "packet_replay": {
+    "source": "live persistent ns-3 packet events",
+    "clock_s": 8.0,
+    "generated": 960,
+    "received": 958,
+    "pdr": 0.997916666667,
+    "goodput_bps": 0.0,
+    "controller": "fixed",
+    "epoch": null,
+    "mean_rx_sinr_linear": 2861.84726547,
+    "rx_sinr_samples": null,
+    "mac_failed_data_attempts": null,
+    "mac_final_data_failures": null,
+    "channel_group": 2,
+    "channel_groups": 3,
+    "telemetry_scope": "current channel group; independent groups execute sequentially"
+  },
+  "live_file": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/website-persistent-ns3-live.json",
+  "simulation_result": "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/continuous-improvements/validated-v2/website-persistent-ns3.json",
+  "browser_available": null,
+  "evidence_boundary": "Actual ns-3 packet telemetry; RF/energy remains labeled separate modeled data."
+}

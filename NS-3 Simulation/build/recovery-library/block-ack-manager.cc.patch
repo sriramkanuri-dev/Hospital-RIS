@@ -1,0 +1,27 @@
+--- /home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/vendor/ns-3.44-src/src/wifi/model/block-ack-manager.cc
++++ /home/ideapad/Documents/CNNP/PROJECT/outputs/final-research/sequential-completion-20261220T145802Z/task4/private-wifi/source/block-ack-manager.cc
+@@ -24,6 +24,9 @@
+ 
+ namespace ns3
+ {
++static uint64_t hospitalPendingUnblocks=0;
++extern "C" uint64_t hospital_pending_ba_unblock_count() {return hospitalPendingUnblocks;}
++
+ 
+ NS_LOG_COMPONENT_DEFINE("BlockAckManager");
+ 
+@@ -223,7 +226,14 @@
+     if (auto it = GetOriginatorBaAgreement(recipient, tid, gcrGroupAddr);
+         it != m_originatorAgreements.end())
+     {
++        const bool pending = it->second.first.IsPending();
+         m_originatorAgreements.erase(it);
++        // Teardown may race with ADDBA setup. Release its queue block even
++        // though no response timeout can find the erased agreement afterwards.
++        if (!gcrGroupAddr.has_value() && !m_unblockPackets.IsNull()) {
++            m_unblockPackets(recipient, tid);
++            if (pending) ++hospitalPendingUnblocks;
++        }
+     }
+ }
+ 

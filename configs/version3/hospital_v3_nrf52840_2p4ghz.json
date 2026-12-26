@@ -1,0 +1,73 @@
+{
+  "version": "3.0-experimental",
+  "name": "hospital_v3_nrf52840_2p4ghz",
+  "evidence_class": "datasheet_based_python_protocol_simulation",
+  "ns3_native_lr_wpan_available": false,
+  "topology": {
+    "n_wards": 11,
+    "beds_per_ward": 10,
+    "total_patients": 110,
+    "icu_ward_index": 10,
+    "icu_patient_ids": [101, 110],
+    "icu_gateways": 3,
+    "normal_gateways_per_ward": 2
+  },
+  "radio": {
+    "selected_protocol": "BLE_5_3_nRF52840_class",
+    "alternative_protocol": "IEEE_802_15_4_OQPSK_250kbps",
+    "frequency_hz": 2400000000.0,
+    "wavelength_m": 0.125,
+    "tx_power_dbm": 0.0,
+    "tx_power_cap_dbm": 17.0,
+    "supply_voltage_v": 3.0,
+    "tx_current_ma": 4.8,
+    "rx_current_ma": 4.6,
+    "sleep_current_ua": 1.5,
+    "wake_current_ma": 2.0,
+    "wake_duration_ms": 1.5,
+    "phy_rate_bps": 1000000.0,
+    "packet_bytes": 64,
+    "conn_interval_ms": 50.0,
+    "max_retries": 3,
+    "sensor_afe_power_uw": 85.0,
+    "mcu_active_avg_uw": 25.0,
+    "datasheet_sources": [
+      "Nordic Semiconductor nRF52840 Product Specification v1.8 (3.0 V DC-DC, 0 dBm TX 4.8 mA, RX 4.6 mA, System ON idle 1.5 uA)",
+      "Maxim MAX30003-class ultra-low-power ECG AFE typical (~85 uW @ 1.8-3.0 V)"
+    ]
+  },
+  "ris": {
+    "ward11_panels": 2,
+    "elements_per_panel": 512,
+    "phase_bits": 2,
+    "element_spacing_m": 0.0625,
+    "reflection_coeff": 0.8,
+    "operating_frequency_hz": 2400000000.0,
+    "codebook_size": 4
+  },
+  "rf_charging": {
+    "frequency_hz": 2400000000.0,
+    "eirp_w": 4.0,
+    "charger_distance_m": 1.0,
+    "rx_antenna_gain_dbi": 3.0,
+    "max_duty_cycle": 0.9,
+    "rectenna_efficiency": 0.75,
+    "pmu_efficiency": 0.9,
+    "power_density_wm2": 0.3183,
+    "icnirp_public_limit_wm2": 10.0,
+    "regulatory_compliance": "WPC India G.S.R. 45(E) (<=4 W EIRP @ 2.4 GHz) & DoT/ICNIRP (<=10 W/m^2)",
+    "coexistence_mode": "frequency_orthogonal_or_time_slotted_10pct_comm"
+  },
+  "workload": {
+    "icu_sampling_hz": 5.0,
+    "normal_sampling_hz": 1.0,
+    "icu_peak_aoi_limit_s": 0.5,
+    "episode_duration_s": 60.0,
+    "step_dt_s": 0.25
+  },
+  "battery": {
+    "initial_j": 50.0,
+    "capacity_j": 50.0,
+    "leakage_uw": 1.0
+  }
+}

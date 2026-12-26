@@ -1,0 +1,234 @@
+[
+ {
+  "manifest": "NS-3 Simulation/build/canonical-task10/SHA256SUMS",
+  "entries": 17,
+  "ok": 17,
+  "stale-shared-reference": 0,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "PHYSICAL_HARDWARE_VERIFICATION/BUILD_SHA256SUMS",
+  "entries": 10,
+  "ok": 10,
+  "stale-shared-reference": 0,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "PHYSICAL_HARDWARE_VERIFICATION/SHA256SUMS",
+  "entries": 7,
+  "ok": 7,
+  "stale-shared-reference": 0,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "archive/pre-consolidation-20261225/SHA256SUMS",
+  "entries": 6,
+  "ok": 6,
+  "stale-shared-reference": 0,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "delivery/DELIVERY_SHA256SUMS",
+  "entries": 11,
+  "ok": 11,
+  "stale-shared-reference": 0,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/final-research/remaining-issues-resolution/task9-icu-mbb-20261220T233936Z/SHA256SUMS-task9.txt",
+  "entries": 8,
+  "ok": 6,
+  "stale-shared-reference": 2,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/final-research/remaining-issues-resolution/task9-icu-mbb-20261220T233936Z/baseline-snapshot/SHA256SUMS",
+  "entries": 4,
+  "ok": 2,
+  "stale-shared-reference": 0,
+  "stage-local-changed": 0,
+  "missing": 2
+ },
+ {
+  "manifest": "outputs/mahdrl-5hz-final-20261225/SHA256SUMS",
+  "entries": 10,
+  "ok": 5,
+  "stale-shared-reference": 5,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-consolidation-20261225/post_consolidation_SHA256SUMS",
+  "entries": 36571,
+  "ok": 36532,
+  "stale-shared-reference": 0,
+  "stage-local-changed": 0,
+  "missing": 39
+ },
+ {
+  "manifest": "outputs/mahdrl-consolidation-20261225/pre_consolidation_SHA256SUMS",
+  "entries": 36527,
+  "ok": 36483,
+  "stale-shared-reference": 5,
+  "stage-local-changed": 0,
+  "missing": 39
+ },
+ {
+  "manifest": "outputs/mahdrl-constrained-final-20261225/SHA256SUMS",
+  "entries": 11,
+  "ok": 5,
+  "stale-shared-reference": 6,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-energy-300s-final-20261225/SHA256SUMS",
+  "entries": 10,
+  "ok": 7,
+  "stale-shared-reference": 3,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-energy-neutrality-final-20261225/SHA256SUMS",
+  "entries": 9,
+  "ok": 5,
+  "stale-shared-reference": 3,
+  "stage-local-changed": 1,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-final-5hz-optimization-20261225/SHA256SUMS",
+  "entries": 10,
+  "ok": 3,
+  "stale-shared-reference": 7,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-final-corr-20261225/SHA256SUMS",
+  "entries": 6,
+  "ok": 3,
+  "stale-shared-reference": 3,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-final-gap0093-20261225/SHA256SUMS",
+  "entries": 16,
+  "ok": 16,
+  "stale-shared-reference": 0,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-final-gate-20261225/SHA256SUMS",
+  "entries": 8,
+  "ok": 4,
+  "stale-shared-reference": 4,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-final-precision-20261225/SHA256SUMS",
+  "entries": 16,
+  "ok": 11,
+  "stale-shared-reference": 5,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-icu-aoi-final-20261225/SHA256SUMS",
+  "entries": 9,
+  "ok": 6,
+  "stale-shared-reference": 3,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-icu-aoi-gateway-correction-20261225/SHA256SUMS",
+  "entries": 12,
+  "ok": 8,
+  "stale-shared-reference": 4,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-issue03-approved-20261225/SHA256SUMS",
+  "entries": 12,
+  "ok": 8,
+  "stale-shared-reference": 4,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-issue04-final-20261225/SHA256SUMS",
+  "entries": 13,
+  "ok": 8,
+  "stale-shared-reference": 5,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-precision-final-20261225/SHA256SUMS",
+  "entries": 10,
+  "ok": 4,
+  "stale-shared-reference": 6,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-round1-20261225/SHA256SUMS",
+  "entries": 7,
+  "ok": 5,
+  "stale-shared-reference": 2,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-round2-20261225/SHA256SUMS",
+  "entries": 7,
+  "ok": 5,
+  "stale-shared-reference": 2,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/mahdrl-system-audit-20261225/SHA256SUMS",
+  "entries": 13,
+  "ok": 11,
+  "stale-shared-reference": 2,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/task1-ba-debug-20261224/pre-fix-backup/SHA256SUMS",
+  "entries": 17,
+  "ok": 14,
+  "stale-shared-reference": 3,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/version3-20261225/BASELINE_V1_V2_SHA256SUMS",
+  "entries": 5,
+  "ok": 5,
+  "stale-shared-reference": 0,
+  "stage-local-changed": 0,
+  "missing": 0
+ },
+ {
+  "manifest": "outputs/version4-20261225/original_task387_snapshot/SHA256SUMS",
+  "entries": 6,
+  "ok": 6,
+  "stale-shared-reference": 0,
+  "stage-local-changed": 0,
+  "missing": 0
+ }
+]

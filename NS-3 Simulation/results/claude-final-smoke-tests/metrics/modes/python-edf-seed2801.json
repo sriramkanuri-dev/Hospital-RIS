@@ -1,0 +1,32 @@
+{
+  "label": "python-edf-seed2801",
+  "command": [
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/scripts/run.sh",
+    "--mode",
+    "python",
+    "--controller",
+    "edf",
+    "--seed",
+    "2801",
+    "--duration",
+    "4",
+    "--output",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/claude-final-smoke-tests/runs/modes/python-edf-seed2801.json"
+  ],
+  "exit_code": 0,
+  "wall_s": 2.070043113999418,
+  "cpu_user_s": 2.312169,
+  "cpu_system_s": 0.806419,
+  "cpu_total_s": 3.118588,
+  "mean_cpu_percent_one_core": 150.653287311236,
+  "mean_cores_busy": 1.5065328731123602,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 48.62890625,
+  "peak_sampled_tree_rss_mib": 48.25390625,
+  "peak_sampled_cpu_percent_one_core": 399.407777541738,
+  "max_processes": 1,
+  "sample_interval_s": 0.2,
+  "sample_count": 9,
+  "finished_at": "2026-12-12T08:49:08+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

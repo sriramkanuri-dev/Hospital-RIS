@@ -1,0 +1,11 @@
+variant,mean_return,icu_violations,icu_pairs,mean_icu_pdr,mean_all_neutral
+full_mahdrl_ddm_v4,-80.8518,2,300,0.996067,106.1
+hybrid_without_qmix,-80.8518,2,300,0.996067,106.1
+without_lagrangian,-80.8518,2,300,0.996067,106.1
+single_ris,-80.859,2,300,0.995978,106.1
+fixed_ris,-80.6392,2,300,0.995978,106.07
+fixed_charging,-80.6482,2,300,0.996022,107.13
+dqn_without_ddpg,-81.2443,11,300,0.990289,107.9
+ddpg_without_adaptive_discrete,-81.832,1,300,0.996267,106.13
+without_energy_projection,-88.8269,2,300,0.996355,0.0
+no_gateway_redundancy,-534.5153,300,300,0.785533,104.1

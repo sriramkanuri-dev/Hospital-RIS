@@ -1,0 +1,8 @@
+{
+  "8501_page": true,
+  "8502_page": true,
+  "live_ns3_source": true,
+  "actual_packet_counts": true,
+  "live_controller_label": true,
+  "separate_energy_label": true
+}

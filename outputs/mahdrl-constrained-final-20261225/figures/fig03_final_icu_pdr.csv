@@ -1,0 +1,10 @@
+controller,icu_pdr
+random,0.979944
+fixed,0.990444
+heuristic,0.989333
+greedy,0.991
+dqn,0.99037
+ddpg,0.995731
+qmix,0.990176
+dueling-per-dqn,0.990389
+mahdrl-ddm-v4,0.995778

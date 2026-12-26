@@ -1,0 +1,1 @@
+{"controller": "heuristic", "seed": 9202, "pdr": 0.9998666539670444, "priority_weighted_aoi_s": 0.12725770191151772, "ticks": 120, "wall_s": 63.105536637987825, "simulated_s_per_wall_s": 1.901576412991998, "battery_final_min_j": 31.839757081980654, "residual_j": -5.023537141823908e-12}

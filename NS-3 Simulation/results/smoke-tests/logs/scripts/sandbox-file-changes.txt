@@ -1,0 +1,28 @@
+unchanged recorded files: 247
+CHANGED recorded files (rewritten by scripts with different bytes):
+  NS-3 Simulation/NS3_Simulation_Complete_User_Guide.docx
+  NS-3 Simulation/graphs/closed-loop-manifest.json
+  NS-3 Simulation/graphs/plot-manifest.json
+  NS-3 Simulation/results/closed-loop-v4/heuristic-seed2701.json
+  NS-3 Simulation/results/closed-loop-v4/heuristic-seed2701.log
+  NS-3 Simulation/results/closed-loop-v4/heuristic-seed2702.json
+  NS-3 Simulation/results/closed-loop-v4/heuristic-seed2702.log
+  NS-3 Simulation/results/closed-loop-v4/heuristic-seed2703.json
+  NS-3 Simulation/results/closed-loop-v4/heuristic-seed2703.log
+  NS-3 Simulation/results/integration-tests.log
+  NS-3 Simulation/results/ns3-event-replay-summary.json
+  NS-3 Simulation/results/ns3-reflected-seed1603.json
+  NS-3 Simulation/results/ns3-run.log
+  NS-3 Simulation/results/packet-events/ns3-summary-seed1603.json
+  NS-3 Simulation/results/python-matched-run.log
+  NS-3 Simulation/results/python-matched-seed1603.json
+  NS-3 Simulation/results/replay-run.log
+  NS-3 Simulation/results/website.sqlite3
+  NS-3 Simulation/results/websites.log
+new files: 5
+  NS-3 Simulation/results/ns3-reflected-seed1603-paired-python-events.jsonl
+  NS-3 Simulation/results/python-matched-seed1603-events.jsonl
+  NS-3 Simulation/results/smoke-website/website-controls-smoke.json
+  NS-3 Simulation/results/smoke-website/website-smoke.log
+  NS-3 Simulation/results/smoke-website/website-smoke.sqlite3
+removed: []

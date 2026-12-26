@@ -1,0 +1,10 @@
+{
+  "8501_page": true,
+  "8502_page": true,
+  "packet_event_source": true,
+  "actual_receptions_replayed": true,
+  "event_metadata": true,
+  "separate_energy_source": true,
+  "dashboard_labels_packet_source": true,
+  "animation_labels_replay": true
+}

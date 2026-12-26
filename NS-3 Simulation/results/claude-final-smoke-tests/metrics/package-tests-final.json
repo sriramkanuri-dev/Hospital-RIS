@@ -1,0 +1,29 @@
+{
+  "label": "package-tests-final",
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "NS-3 Simulation/tests",
+    "--junitxml=NS-3 Simulation/results/claude-final-smoke-tests/logs/package-tests-final.xml"
+  ],
+  "exit_code": 0,
+  "wall_s": 9.912635468994267,
+  "cpu_user_s": 16.736459,
+  "cpu_system_s": 12.044067,
+  "cpu_total_s": 28.780526000000002,
+  "mean_cpu_percent_one_core": 290.3418176732374,
+  "mean_cores_busy": 2.9034181767323743,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 253.62890625,
+  "peak_sampled_tree_rss_mib": 354.78125,
+  "peak_sampled_cpu_percent_one_core": 812.8551263111749,
+  "max_processes": 4,
+  "sample_interval_s": 0.2,
+  "sample_count": 47,
+  "finished_at": "2026-12-12T10:34:09+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

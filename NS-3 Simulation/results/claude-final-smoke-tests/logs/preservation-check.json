@@ -1,0 +1,22 @@
+{
+  "files_before": 1645,
+  "files_after": 1647,
+  "changed": [
+    "NS-3 Simulation/FILE_INDEX.md",
+    "NS-3 Simulation/README.md",
+    "NS-3 Simulation/build/hospital-ns3",
+    "NS-3 Simulation/src/cpp/hospital-ns3.cc",
+    "NS-3 Simulation/src/hospital_ns3/closed_loop.py",
+    "NS-3 Simulation/src/hospital_ns3/ns3_adapter.py",
+    "NS-3 Simulation/src/hospital_ns3/replay.py",
+    "NS-3 Simulation/src/hospital_ns3/website_replay.py",
+    "NS-3 Simulation/tests/test_integrated.py"
+  ],
+  "removed": [],
+  "added": [
+    "NS-3 Simulation/CLAUDE_FINAL_SMOKE_TEST_REPORT.docx",
+    "NS-3 Simulation/src/hospital_ns3/persistent_hospital.py"
+  ],
+  "unexpected": [],
+  "recorded_results_or_checkpoints_changed": []
+}

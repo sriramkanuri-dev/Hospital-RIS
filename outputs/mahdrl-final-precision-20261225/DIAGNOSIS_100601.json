@@ -1,0 +1,258 @@
+{
+  "reward_decomposition_30s": {
+    "fixed": {
+      "ret": -80.3131,
+      "parts": {
+        "aoi": 75.1823,
+        "viol": 0.0,
+        "drop": 0.1942,
+        "ho": 22.0,
+        "ris": 22.0,
+        "energy": 1.1366,
+        "tx": 1.6
+      },
+      "viol": 0,
+      "pdr": 0.999911,
+      "neut": 108.53,
+      "ho": 22.0,
+      "ris": 22.0,
+      "mean_tx_all": 0.0,
+      "mean_tx_norm": 0.0,
+      "mean_tx_icu": NaN,
+      "mean_duty": 0.9,
+      "top_neg_patients": {
+        "P108": 6,
+        "P102": 6,
+        "P104": 6,
+        "P107": 5,
+        "P103": 4,
+        "P110": 4,
+        "P105": 4,
+        "P109": 3,
+        "P106": 3,
+        "P101": 3
+      }
+    },
+    "dqn": {
+      "ret": -79.5235,
+      "parts": {
+        "aoi": 75.1948,
+        "viol": 0.0,
+        "drop": 0.1985,
+        "ho": 14.6667,
+        "ris": 11.0,
+        "energy": 1.1369,
+        "tx": 1.6
+      },
+      "viol": 0,
+      "pdr": 0.999911,
+      "neut": 108.53,
+      "ho": 14.67,
+      "ris": 11.0,
+      "mean_tx_all": 0.0,
+      "mean_tx_norm": 0.0,
+      "mean_tx_icu": NaN,
+      "mean_duty": 0.9,
+      "top_neg_patients": {
+        "P108": 18,
+        "P102": 18,
+        "P104": 18,
+        "P107": 15,
+        "P103": 12,
+        "P110": 12,
+        "P105": 12,
+        "P109": 9,
+        "P106": 9,
+        "P101": 9
+      }
+    },
+    "mahdrl": {
+      "ret": -79.7511,
+      "parts": {
+        "aoi": 75.1722,
+        "viol": 0.0,
+        "drop": 0.2526,
+        "ho": 12.1333,
+        "ris": 4.4333,
+        "energy": 1.3421,
+        "tx": 1.9249
+      },
+      "viol": 0,
+      "pdr": 0.999067,
+      "neut": 108.48,
+      "ho": 12.13,
+      "ris": 4.43,
+      "mean_tx_all": 1.624,
+      "mean_tx_norm": 1.624,
+      "mean_tx_icu": NaN,
+      "mean_duty": 0.8217,
+      "top_neg_patients": {
+        "P108": 18,
+        "P102": 18,
+        "P104": 18,
+        "P107": 15,
+        "P110": 12,
+        "P105": 12,
+        "P103": 11,
+        "P109": 9,
+        "P106": 9,
+        "P101": 9,
+        "P059": 3,
+        "P029": 2
+      }
+    }
+  },
+  "penalty_diff_mahdrl_minus_dqn": {
+    "aoi": -0.0226,
+    "viol": 0.0,
+    "drop": 0.0541,
+    "ho": -2.5334,
+    "ris": -6.5667,
+    "energy": 0.2052,
+    "tx": 0.3249
+  },
+  "violations_300s": [
+    {
+      "ts": 1,
+      "es": 100616,
+      "step": 456,
+      "t_s": 114.25,
+      "viol_pids": [
+        "P107"
+      ],
+      "viol_aoi_s": [
+        0.75
+      ],
+      "window": [
+        {
+          "step": 448,
+          "t_s": 112.25,
+          "ris": 2,
+          "gw_mode": 1,
+          "duty": 0.9,
+          "tx_dbm": -8.0,
+          "obs_sinr_min_db": 14.48,
+          "obs_pri_up": 0,
+          "max_icu_aoi_s": 0.125,
+          "max_icu_pid": "P101"
+        },
+        {
+          "step": 449,
+          "t_s": 112.5,
+          "ris": 2,
+          "gw_mode": 1,
+          "duty": 0.9,
+          "tx_dbm": 4.0,
+          "obs_sinr_min_db": -1.32,
+          "obs_pri_up": 0,
+          "max_icu_aoi_s": 0.25,
+          "max_icu_pid": "P101"
+        },
+        {
+          "step": 450,
+          "t_s": 112.75,
+          "ris": 2,
+          "gw_mode": 1,
+          "duty": 0.9,
+          "tx_dbm": -8.0,
+          "obs_sinr_min_db": 22.49,
+          "obs_pri_up": 0,
+          "max_icu_aoi_s": 0.5,
+          "max_icu_pid": "P102"
+        },
+        {
+          "step": 451,
+          "t_s": 113.0,
+          "ris": 2,
+          "gw_mode": 1,
+          "duty": 0.9,
+          "tx_dbm": 4.0,
+          "obs_sinr_min_db": 1.15,
+          "obs_pri_up": 0,
+          "max_icu_aoi_s": 0.25,
+          "max_icu_pid": "P101"
+        },
+        {
+          "step": 452,
+          "t_s": 113.25,
+          "ris": 2,
+          "gw_mode": 1,
+          "duty": 0.9,
+          "tx_dbm": 4.0,
+          "obs_sinr_min_db": -1.66,
+          "obs_pri_up": 0,
+          "max_icu_aoi_s": 0.125,
+          "max_icu_pid": "P101"
+        },
+        {
+          "step": 453,
+          "t_s": 113.5,
+          "ris": 2,
+          "gw_mode": 1,
+          "duty": 0.9,
+          "tx_dbm": -8.0,
+          "obs_sinr_min_db": 28.14,
+          "obs_pri_up": 0,
+          "max_icu_aoi_s": 0.25,
+          "max_icu_pid": "P101"
+        },
+        {
+          "step": 454,
+          "t_s": 113.75,
+          "ris": 2,
+          "gw_mode": 1,
+          "duty": 0.9,
+          "tx_dbm": 4.0,
+          "obs_sinr_min_db": 2.98,
+          "obs_pri_up": 0,
+          "max_icu_aoi_s": 0.25,
+          "max_icu_pid": "P101"
+        },
+        {
+          "step": 455,
+          "t_s": 114.0,
+          "ris": 2,
+          "gw_mode": 1,
+          "duty": 0.9,
+          "tx_dbm": -8.0,
+          "obs_sinr_min_db": 12.36,
+          "obs_pri_up": 0,
+          "max_icu_aoi_s": 0.5,
+          "max_icu_pid": "P107"
+        },
+        {
+          "step": 456,
+          "t_s": 114.25,
+          "ris": 2,
+          "gw_mode": 1,
+          "duty": 0.9,
+          "tx_dbm": 4.0,
+          "obs_sinr_min_db": 0.73,
+          "obs_pri_up": 0,
+          "max_icu_aoi_s": 0.75,
+          "max_icu_pid": "P107"
+        }
+      ],
+      "ep_icu_violations": 1,
+      "ep_icu_pdr": 0.997267
+    }
+  ],
+  "phys_bound_30s_duty090_tx_m8": {
+    "avg_neutral": 108.83,
+    "min_neutral": 107,
+    "max_neutral": 110,
+    "total_neg_obs": 35,
+    "neg_by_patient": {
+      "P108": 6,
+      "P107": 5,
+      "P110": 4,
+      "P102": 4,
+      "P104": 3,
+      "P103": 3,
+      "P101": 3,
+      "P105": 3,
+      "P106": 2,
+      "P109": 2
+    }
+  }
+}

@@ -1,0 +1,10 @@
+controller,violations,rate_pct
+random,16,5.333
+fixed,12,4.0
+heuristic,4,1.333
+greedy,9,3.0
+dqn,28,3.111
+ddpg,3,0.333
+qmix,31,3.444
+dueling-per-dqn,30,3.333
+mahdrl-ddm-v4,10,1.111

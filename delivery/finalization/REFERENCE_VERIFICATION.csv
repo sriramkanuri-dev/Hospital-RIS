@@ -1,0 +1,17 @@
+ref,identifier,source,title,first_author,n_authors,year,venue,volume,pages,status,note
+1,10.1109/INFCOM.2012.6195689,Crossref,Real-time status: How often should one update?,Sanjit Kaul,3,2012,2012 Proceedings IEEE INFOCOM,,2731-2735,VERIFIED,
+2,10.1109/JSAC.2021.3065072,Crossref,Age of Information: An Introduction and Survey,Roy D. Yates,6,2021,IEEE Journal on Selected Areas in Communications,39,1183-1210,VERIFIED,
+3,10.1109/COMST.2014.2368999,Crossref,Wireless Networks With RF Energy Harvesting: A Contemporary Survey,Xiao Lu,5,2015,IEEE Communications Surveys &amp; Tutorials,17,757-789,VERIFIED,
+4,10.3390/s120911734,Crossref,Overview and Evaluation of Bluetooth Low Energy: An Emerging Low-Power Wireless Technology,Carles Gomez,3,2012,Sensors,12,11734-11753,VERIFIED,
+5,10.1109/TWC.2019.2936025,Crossref,Intelligent Reflecting Surface Enhanced Wireless Network via Joint Active and Passive Beamforming,Qingqing Wu,2,2019,IEEE Transactions on Wireless Communications,18,5394-5409,VERIFIED,
+6,10.1109/ACCESS.2019.2935192,Crossref,Wireless Communications Through Reconfigurable Intelligent Surfaces,Ertugrul Basar,6,2019,IEEE Access,7,116753-116773,VERIFIED,
+7,10.1109/TWC.2020.3024887,Crossref,Wireless Communications With Reconfigurable Intelligent Surface: Path Loss Modeling and Experimental Measurement,Wankai Tang,10,2021,IEEE Transactions on Wireless Communications,20,421-439,VERIFIED,
+8,10.1038/nature14236,Crossref,Human-level control through deep reinforcement learning,Volodymyr Mnih,19,2015,Nature,518,529-533,VERIFIED,
+9,10.1609/aaai.v30i1.10295,Crossref,Deep Reinforcement Learning with Double Q-Learning,Hado Van Hasselt,3,2016,Proceedings of the AAAI Conference on Artificial Intelligence,30,,VERIFIED,
+10,arXiv:1511.06581,arXiv API,Dueling Network Architectures for Deep Reinforcement Learning,Ziyu Wang,6,2015,,,,VERIFIED,venue ICML 2016 not stated in the arXiv record; author review recommended
+11,arXiv:1511.05952,arXiv API,Prioritized Experience Replay,Tom Schaul,4,2015,,,,VERIFIED,arXiv comment: Published at ICLR 2016
+12,arXiv:1509.02971,arXiv API,Continuous control with deep reinforcement learning,Timothy P. Lillicrap,8,2015,,,,VERIFIED,venue ICLR 2016 not stated in the arXiv record; author review recommended
+13,arXiv:1803.11485,arXiv API,QMIX: Monotonic Value Function Factorisation for Deep Multi-Agent Reinforcement Learning,Tabish Rashid,6,2018,,,,VERIFIED,arXiv comment: ICML 2018 camera-ready
+14,arXiv:1706.02275,arXiv API,Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments,Ryan Lowe,6,2017,,,,VERIFIED,venue NeurIPS 2017 not stated in the arXiv record; author review recommended
+15,10.1609/aaai.v32i1.11794,Crossref,Counterfactual Multi-Agent Policy Gradients,Jakob Foerster,5,2018,Proceedings of the AAAI Conference on Artificial Intelligence,32,,VERIFIED,
+16,10.1097/HP.0000000000001210,Crossref,Guidelines for Limiting Exposure to Electromagnetic Fields (100 kHz to 300 GHz),ICNIRP,0,2020,Health Physics,118,483-524,VERIFIED,corporate author (ICNIRP); no personal authors in Crossref

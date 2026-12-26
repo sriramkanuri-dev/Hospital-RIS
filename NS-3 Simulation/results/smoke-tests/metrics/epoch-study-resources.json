@@ -1,0 +1,24 @@
+{
+  "label": "epoch-study",
+  "command": [
+    "../.venv/bin/python",
+    "results/smoke-tests/tools/investigate.py",
+    "epoch-study"
+  ],
+  "exit_code": 0,
+  "wall_s": 147.91153223899892,
+  "cpu_user_s": 171.746265,
+  "cpu_system_s": 58.828421,
+  "cpu_total_s": 230.57468599999999,
+  "mean_cpu_percent_one_core": 155.886888946179,
+  "mean_cores_busy": 1.55886888946179,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 58.1015625,
+  "peak_sampled_tree_rss_mib": 96.8359375,
+  "peak_sampled_cpu_percent_one_core": 847.595231382909,
+  "max_processes": 2,
+  "sample_interval_s": 0.2,
+  "sample_count": 692,
+  "finished_at": "2026-12-12T04:59:53+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

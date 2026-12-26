@@ -1,0 +1,7 @@
+$bin?=@/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/builds/zephyr_gateway/zephyr/zephyr.elf
+mach create "mahdrl-zephyr-gateway"
+machine LoadPlatformDescription @/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/emulation/nrf52840/nrf52840_local.repl
+sysbus LoadELF $bin
+sysbus.uart0 CreateFileBackend @/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/emulation/nrf52840/zephyr_gateway_uart.txt
+emulation RunFor "0:00:01"
+quit

@@ -1,0 +1,9 @@
+metric,before_2gw_100001,after_3gw_100101,change,status
+icu_aoi_violations,2/900 (0.22%),0/900 (0.00%),-100% (ELIMINATED),PASS
+max_icu_peak_aoi_s,0.750,0.500,-0.250 s,PASS
+scenarios_zero_violations,10/11,11/11 (+1),ALL 11 PASS,PASS
+icu_pdr_combined,99.80%,99.99%,+0.19 pp,PASS
+scenarios_100pct_pdr,9/11,10/11 (+1),10/11 AT 100%,PASS
+mean_return,-80.61,-80.32,+0.29,IMPROVED
+energy_neutrality_avg,107.4/110,107.6/110,+0.2,NO REGRESSION
+gw_handovers_per_ep,13.4,13.4,0.0,NO REGRESSION

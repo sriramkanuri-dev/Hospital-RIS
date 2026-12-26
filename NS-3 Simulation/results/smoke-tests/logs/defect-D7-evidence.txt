@@ -1,0 +1,9 @@
+5 running True py_sim_time 6.0 | service controller label: Live ns-3 epoch closed loop (heuristic) | source live ns-3 epoch events
+10 running True py_sim_time 6.0 | service controller label: Live ns-3 epoch closed loop (heuristic) | source live ns-3 epoch events
+15 running True py_sim_time 6.0 | service controller label: Live ns-3 epoch closed loop (heuristic) | source live ns-3 epoch events
+20 running True py_sim_time 6.0 | service controller label: Live ns-3 epoch closed loop (heuristic) | source live ns-3 epoch events
+25 running True py_sim_time 6.0 | service controller label: Live ns-3 epoch closed loop (heuristic) | source live ns-3 epoch events
+30 running False py_sim_time 6.0 | service controller label: Live ns-3 epoch closed loop (heuristic) | source live ns-3 epoch events
+35 running False py_sim_time 6.0 | service controller label: Live ns-3 epoch closed loop (heuristic) | source live ns-3 epoch events
+40 running False py_sim_time 6.0 | service controller label: Live ns-3 epoch closed loop (heuristic) | source live ns-3 epoch events
+45 running False py_sim_time 6.0 | service controller label: Live ns-3 epoch closed loop (heuristic) | source live ns-3 epoch events

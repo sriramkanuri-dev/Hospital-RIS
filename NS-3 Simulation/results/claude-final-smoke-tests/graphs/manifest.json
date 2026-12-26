@@ -1,0 +1,90 @@
+{
+  "g01-test-status.png": {
+    "sources": [
+      "results/claude-final-smoke-tests/logs/repository-suite-final.xml",
+      "results/claude-final-smoke-tests/logs/package-tests-final.xml",
+      "results/claude-final-smoke-tests/runs/browser",
+      "results/claude-final-smoke-tests/runs/website-smoke",
+      "results/claude-final-smoke-tests/logs/campaign-modes.out",
+      "results/claude-final-smoke-tests/metrics/robustness.json"
+    ],
+    "description": "Pass/fail/skip counts per test campaign after all corrections."
+  },
+  "g02-epoch-vs-persistent-pdr.png": {
+    "sources": [
+      "results/claude-final-smoke-tests/metrics/epoch-study.json",
+      "results/claude-final-smoke-tests/runs/persistent-vs-epoch"
+    ],
+    "description": "PDR for the same 8 s of traffic, seeds 2711-2713: epoch mode with 1-16 rebuilds vs persistent mode."
+  },
+  "g03-tpc-rules.png": {
+    "sources": [
+      "results/claude-final-smoke-tests/runs/energy-consistency"
+    ],
+    "description": "Per-patient PDR and per-packet sensor energy for three TPC rules (persistent ns-3)."
+  },
+  "g04-tpc-rssi-floor.png": {
+    "sources": [
+      "results/claude-final-smoke-tests/runs/persistent-dev/fixed-tpc-python-rule-seed9001.json"
+    ],
+    "description": "Seed 9001, 10 s, simulator SINR-only TPC rule: patient PDR against predicted post-TPC RSSI."
+  },
+  "g05-one-hour-battery.png": {
+    "sources": [
+      "results/claude-final-smoke-tests/runs/one-hour"
+    ],
+    "description": "Executed one-hour outage (minimum battery) and a clearly labelled linear six-hour estimate from the measured per-sensor rate."
+  },
+  "g06-one-hour-qos.png": {
+    "sources": [
+      "results/claude-final-smoke-tests/runs/one-hour"
+    ],
+    "description": "Per-tick PDR and priority-weighted AoI over the one-hour runs."
+  },
+  "g13-stopped-six-hour-traces.png": {
+    "sources": [
+      "results/claude-final-smoke-tests/runs/six-hour-stopped-partial"
+    ],
+    "description": "Minimum battery of the stopped six-hour runs, measured up to the stop time (no extrapolation)."
+  },
+  "g07-memory.png": {
+    "sources": [
+      "results/claude-final-smoke-tests/runs/memory-leak",
+      "results/claude-final-smoke-tests/runs/six-hour-stopped-partial"
+    ],
+    "description": "Runner and ns-3 resident memory before/after the leak fix."
+  },
+  "g08-controller-comparison.png": {
+    "sources": [
+      "results/claude-final-smoke-tests/runs/controller-comparison",
+      "results/claude-final-smoke-tests/runs/controller-comparison-watchdog3"
+    ],
+    "description": "Matched comparison: weighted AoI per seed for fixed, heuristic and MAHDRL, without and with the watchdog."
+  },
+  "g09-patient-sinr.png": {
+    "sources": [
+      "results/claude-final-smoke-tests/runs/one-hour/notpc-seed9101.json",
+      "results/smoke-tests/metrics/sinr-audit.json"
+    ],
+    "description": "Per-patient mean SINR of uplink data frames decoded by the associated AP."
+  },
+  "g10-historical-reproduction.png": {
+    "sources": [
+      "results/closed-loop-v4",
+      "results/claude-final-smoke-tests/runs/historical-closed-loop"
+    ],
+    "description": "Weighted AoI per epoch: recorded, Nemotron clock, corrected clock (seeds 2701-2703)."
+  },
+  "g11-speed.png": {
+    "sources": [
+      "results/claude-final-smoke-tests/metrics/performance-summary.json"
+    ],
+    "description": "Simulation speed by mode on the idle laptop."
+  },
+  "g12-association-watchdog.png": {
+    "sources": [
+      "results/claude-final-smoke-tests/runs/arp-diagnosis"
+    ],
+    "description": "Seed 9203, 120 s: patient 103 and hospital AoI under three recovery settings."
+  }
+}

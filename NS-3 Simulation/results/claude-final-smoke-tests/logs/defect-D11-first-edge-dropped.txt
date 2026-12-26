@@ -1,0 +1,13 @@
+D11 - Current hospital-ns3 drops the first path-loss line of every geometry file.
+Cause: src/cpp/hospital-ns3.cc reads every node line with std::getline, then calls
+std::getline(geometry, edgeLine) once more before the edge loop. That discards edge
+"0 1 ..." (sensor 0 <-> sensor 1), which then falls back to the 200 dB default loss
+(the two sensors become hidden terminals).
+Evidence (seed 1603, 8 s, 0.25 s, channel group 0, geometry captured from the adapter):
+  binary                      geometry                      generated received mac_failed mean_aoi_s
+  current (Nemotron, 07:26)   current format                1280      1279     195        0.128489
+  current (Nemotron, 07:26)   first edge line duplicated    1280      1279     200        0.128509
+  original (Claude backup)    old 3-field format            1280      1279     200        0.128509
+Duplicating the first edge line restores the original result exactly, so the drop is
+the only cause of the difference for this case. All runs made with the 07:26 binary
+(continuous-improvements/*, results/smoke-tests rerun at 07:30-07:39) are affected.

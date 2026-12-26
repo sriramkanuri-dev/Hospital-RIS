@@ -1,0 +1,22 @@
+{
+  "label": "run_matched_validation.sh",
+  "command": [
+    "NS-3 Simulation/scripts/run_matched_validation.sh"
+  ],
+  "exit_code": 0,
+  "wall_s": 12.616209447995061,
+  "cpu_user_s": 14.586574,
+  "cpu_system_s": 5.620149,
+  "cpu_total_s": 20.206723,
+  "mean_cpu_percent_one_core": 160.16477122778906,
+  "mean_cores_busy": 1.6016477122778907,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 587.984375,
+  "peak_sampled_tree_rss_mib": 595.609375,
+  "peak_sampled_cpu_percent_one_core": 725.4153983629699,
+  "max_processes": 5,
+  "sample_interval_s": 0.2,
+  "sample_count": 59,
+  "finished_at": "2026-12-12T05:03:52+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

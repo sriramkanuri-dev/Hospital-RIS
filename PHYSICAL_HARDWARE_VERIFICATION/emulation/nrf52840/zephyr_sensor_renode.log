@@ -1,0 +1,932 @@
+[12:50:11.8433] [INFO] Loaded monitor commands from: /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/toolchains/renode/scripts/monitor.py
+[0mRenode, version 1.17.1 (1.17.1+20261123gite91f8232b)
+
+[91m(monitor) [0minclude @/home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HA RDWARE_VERIFICATION/emulation/nrf52840/run_zephyr_sensor.resc
+[12:50:11.8779] [INFO] Including script(s): /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/emulation/nrf52840/run_zephyr_sensor.resc
+[12:50:11.8913] [INFO] System bus created.
+[12:50:12.5347] [INFO] sysbus: Loading block of 142968 bytes length at 0x0.
+[12:50:12.5433] [INFO] sysbus: Loading block of 1632 bytes length at 0x22E78.
+[12:50:12.5434] [INFO] sysbus: Loading block of 12 bytes length at 0x234D8.
+[12:50:12.5434] [INFO] sysbus: Loading block of 24056 bytes length at 0x20000660.
+[12:50:12.6273] [INFO] Old file /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/emulation/nrf52840/zephyr_sensor_uart.txt moved to /home/sriramkanuri/Documents/omarchy/CNNP/PROJECT/PHYSICAL_HARDWARE_VERIFICATION/emulation/nrf52840/zephyr_sensor_uart.txt.1
+[12:50:12.6984] [INFO] cpu: Guessing VectorTableOffset value to be 0x0.
+[12:50:12.7062] [INFO] cpu: Setting initial values: PC = 0x3CBD, SP = 0x200051C0.
+[12:50:12.7084] [INFO] mahdrl-zephyr-sensor: Machine started.
+[12:50:12.7304] [WARNING] sysbus: [cpu: 0x1717E] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.7306] [WARNING] sysbus: [cpu: 0x1C950] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.7306] [WARNING] sysbus: [cpu: 0x1C950] ReadDoubleWord from non existing peripheral at 0x10000130. (3)
+[12:50:12.7306] [WARNING] sysbus: [cpu: 0x17272] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.7307] [WARNING] sysbus: [cpu: 0x172AE] ReadDoubleWord from non existing peripheral at 0x10001200.
+[12:50:12.7307] [WARNING] sysbus: [cpu: 0x172B6] ReadDoubleWord from non existing peripheral at 0x10001204.
+[12:50:12.7490] [WARNING] nvic: Unhandled write to offset 0xD2C. Unhandled bits: [0, 2-29, 31] when writing value 0xFFFFFFFF. Tags: RESERVED (0x1), RESERVED (0xFFFFFFF), DEBUGEVT (0x1).
+[12:50:12.7509] [WARNING] sysbus: [cpu: 0x4958] WriteDoubleWord to non existing peripheral at 0x4001E540, value 0x1.
+[12:50:12.7547] [WARNING] clock: Unhandled write to offset 0x578 (TraceConfig+0x1c), value 0x1.
+[12:50:12.7547] [WARNING] sysbus: [cpu: 0x4968] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.7548] [WARNING] clock: Unhandled write to offset 0x580 (TraceConfig+0x24), value 0x1.
+[12:50:12.7549] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.7560] [WARNING] rng: Unhandled write to offset 0x504. Unhandled bits: [0] when writing value 0x1. Tags: DERCEN (0x1).
+[12:50:12.7587] [WARNING] uart0: Unhandled write to offset 0x514. Unhandled bits: [0-2, 4-31] when writing value 0x8. Tags: PIN (0x8), PORT (0x0), RESERVED (0x0), CONNECT (0x0).
+[12:50:12.7627] [WARNING] uart0: Unhandled write to offset 0x508. Unhandled bits: [1, 3-31] when writing value 0x5. Tags: PIN (0x5), PORT (0x0), RESERVED (0x0), CONNECT (0x0).
+[12:50:12.7630] [WARNING] uart0: Unhandled write to offset 0x510. Unhandled bits: [3-31] when writing value 0x7. Tags: PIN (0x7), PORT (0x0), RESERVED (0x0), CONNECT (0x0).
+[12:50:12.7630] [WARNING] uart0: Unhandled write to offset 0x50C. Unhandled bits: [0, 3-31] when writing value 0x6. Tags: PIN (0x6), PORT (0x0), RESERVED (0x0), CONNECT (0x0).
+[12:50:12.7630] [WARNING] uart0: Unhandled write to offset 0x50C. Unhandled bits: [0, 3-31] when writing value 0x6. Tags: PIN (0x6), PORT (0x0), RESERVED (0x0), CONNECT (0x0).
+[12:50:12.7681] [WARNING] uart0: Unhandled write to offset 0x508. Unhandled bits: [1, 3-31] when writing value 0x5. Tags: PIN (0x5), PORT (0x0), RESERVED (0x0), CONNECT (0x0).
+[12:50:12.7682] [WARNING] uart0: Unhandled write to offset 0x514. Unhandled bits: [0-2, 4-31] when writing value 0x8. Tags: PIN (0x8), PORT (0x0), RESERVED (0x0), CONNECT (0x0).
+[12:50:12.7682] [WARNING] uart0: Unhandled write to offset 0x510. Unhandled bits: [3-31] when writing value 0x7. Tags: PIN (0x7), PORT (0x0), RESERVED (0x0), CONNECT (0x0).
+[12:50:12.7705] [WARNING] rtc1: Unhandled write to offset 0x308. Unhandled bits: [1, 19] when writing value 0xF0003. Tags: OVRFLW (0x1).
+[12:50:12.7710] [WARNING] rtc1: Unhandled write to offset 0x304. Unhandled bits: [1] when writing value 0x2. Tags: OVRFLW (0x1).
+[12:50:12.7742] [WARNING] clock: Unhandled read from offset 0x414 (LFCLKStartTriggered).
+[12:50:12.7804] [INFO] Pseudorandom Number Generator was created with seed: 257366806
+[12:50:12.7873] [WARNING] clock: Unhandled write to offset 0xE00 (PowerUSBMainRegisterStatus+0x7c0), value 0xFFFFFFFF.
+[12:50:12.7873] [WARNING] clock: Unhandled write to offset 0xE04 (PowerUSBMainRegisterStatus+0x7c4), value 0xFFFFFFFF.
+[12:50:12.7873] [WARNING] clock: Unhandled write to offset 0xE08 (PowerUSBMainRegisterStatus+0x7c8), value 0x0.
+[12:50:12.7873] [WARNING] clock: Unhandled write to offset 0xE0C (PowerUSBMainRegisterStatus+0x7cc), value 0xFFFFFFFF.
+[12:50:12.7873] [WARNING] clock: Unhandled write to offset 0xE10 (PowerUSBMainRegisterStatus+0x7d0), value 0x0.
+[12:50:12.7873] [WARNING] clock: Unhandled write to offset 0xE14 (PowerUSBMainRegisterStatus+0x7d4), value 0xFFFFFFFF.
+[12:50:12.7873] [WARNING] clock: Unhandled write to offset 0xE18 (PowerUSBMainRegisterStatus+0x7d8), value 0xFFFFFFFF.
+[12:50:12.7873] [WARNING] clock: Unhandled write to offset 0xE1C (PowerUSBMainRegisterStatus+0x7dc), value 0xFFFFFFFF.
+[12:50:12.7873] [WARNING] clock: Unhandled write to offset 0xE20 (PowerUSBMainRegisterStatus+0x7e0), value 0xFFFFFFFF.
+[12:50:12.7873] [WARNING] clock: Unhandled write to offset 0xE24 (PowerUSBMainRegisterStatus+0x7e4), value 0xFFFFFFFF.
+[12:50:12.7874] [WARNING] clock: Unhandled write to offset 0xE28 (PowerUSBMainRegisterStatus+0x7e8), value 0xFFFFFFFF.
+[12:50:12.7874] [WARNING] clock: Unhandled write to offset 0xE2C (PowerUSBMainRegisterStatus+0x7ec), value 0xFFFFFFFF.
+[12:50:12.7874] [WARNING] clock: Unhandled write to offset 0xE30 (PowerUSBMainRegisterStatus+0x7f0), value 0xFFFFFFFF.
+[12:50:12.7874] [WARNING] clock: Unhandled write to offset 0xE34 (PowerUSBMainRegisterStatus+0x7f4), value 0xFFFFFFFF.
+[12:50:12.7973] [WARNING] sysbus: [cpu: 0x15236] ReadDoubleWord from non existing peripheral at 0x100000A4.
+[12:50:12.7973] [WARNING] sysbus: [cpu: 0x15242] ReadDoubleWord from non existing peripheral at 0x100000A0.
+[12:50:12.8121] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:12.8126] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:12.8127] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8148] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:12.8150] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:12.8159] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.8565] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8566] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.8567] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8567] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8569] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8569] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8569] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:12.8570] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8582] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8582] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8583] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8583] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8584] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:12.8584] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8593] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8593] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.8594] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8594] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8595] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8595] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8596] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:12.8596] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:12.8607] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.8608] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.8610] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.8650] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:12.8651] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:12.8651] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8652] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:12.8653] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:12.8655] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.8671] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8671] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.8672] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8672] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8673] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8673] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8673] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:12.8674] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8684] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8684] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8685] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8685] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8685] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:12.8685] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8695] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8695] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.8695] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8695] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8697] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8697] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8697] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:12.8697] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:12.8697] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.8698] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.8698] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.8732] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:12.8732] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:12.8732] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8734] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:12.8734] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:12.8736] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.8749] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8749] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.8751] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8751] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8753] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8753] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8753] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:12.8753] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8764] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8764] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8766] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8766] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8766] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:12.8766] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8776] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8777] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.8777] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8777] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8779] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8779] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8779] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:12.8779] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:12.8779] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.8780] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.8780] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.8820] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:12.8820] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:12.8820] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8822] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:12.8822] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:12.8824] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.8838] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8838] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.8839] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8839] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8840] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8840] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8841] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:12.8841] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8852] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8852] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8853] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8853] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8853] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:12.8853] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8863] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8863] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.8864] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8864] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8865] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8865] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8865] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:12.8866] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:12.8866] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.8866] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.8867] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.8908] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:12.8908] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:12.8908] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8910] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:12.8910] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:12.8912] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.8925] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8925] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.8926] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8926] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8927] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8927] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8927] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:12.8928] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8937] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8937] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8938] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8939] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8939] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:12.8939] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8948] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8948] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.8948] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8948] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8949] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.8950] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.8950] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:12.8950] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:12.8950] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.8951] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.8951] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.8992] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:12.8992] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:12.8992] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.8994] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:12.8994] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:12.8996] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.9010] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9010] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.9011] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9011] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9012] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9012] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9012] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:12.9012] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.9022] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9022] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9023] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9023] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9023] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:12.9023] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.9032] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9032] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.9033] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9033] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9034] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9034] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9034] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:12.9034] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:12.9035] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.9035] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.9035] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.9288] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:12.9289] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:12.9289] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.9290] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:12.9291] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:12.9293] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.9314] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9314] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.9315] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9315] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9316] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9316] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9317] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:12.9317] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.9328] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9328] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9329] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9329] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9329] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:12.9329] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.9340] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9340] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.9340] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9340] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9341] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9342] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9342] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:12.9342] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:12.9342] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.9343] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.9343] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.9663] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:12.9663] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:12.9663] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.9665] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:12.9665] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:12.9668] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:12.9689] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9689] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.9690] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9690] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9691] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9691] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9692] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:12.9692] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.9702] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9702] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9703] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9703] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9703] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:12.9703] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:12.9713] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9713] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:12.9713] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9713] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9714] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:12.9715] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:12.9715] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:12.9715] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:12.9715] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.9716] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:12.9716] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.0047] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.0048] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.0048] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.0049] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.0050] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.0051] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.0073] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0073] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.0074] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0074] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0075] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0075] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0075] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.0075] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.0086] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0086] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0088] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0088] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0088] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.0088] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.0098] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0098] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.0098] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0098] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0100] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0100] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0100] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.0100] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.0100] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.0101] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.0101] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.0423] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.0424] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.0424] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.0426] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.0426] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.0428] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.0450] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0450] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.0450] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0450] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0451] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0451] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0452] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.0452] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.0462] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0462] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0463] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0463] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0463] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.0463] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.0472] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0472] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.0472] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0472] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0474] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0474] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0474] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.0474] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.0474] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.0475] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.0475] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.0786] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.0787] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.0787] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.0788] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.0789] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.0791] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.0812] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0812] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.0813] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0813] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0814] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0814] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0814] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.0814] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.0823] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0823] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0825] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0825] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0825] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.0825] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.0835] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0835] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.0836] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0836] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0837] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.0837] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.0837] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.0837] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.0838] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.0838] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.0839] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.1219] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.1219] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.1219] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.1221] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.1222] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.1226] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.1245] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1245] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.1245] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1245] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1246] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1246] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1247] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.1247] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.1260] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1260] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1262] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1262] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1262] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.1262] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.1273] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1273] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.1273] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1273] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1275] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1275] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1275] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.1275] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.1276] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.1276] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.1277] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.1502] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.1503] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.1503] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.1504] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.1505] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.1508] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.1527] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1527] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.1527] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1528] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1529] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1529] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1529] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.1529] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.1538] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1538] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1540] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1540] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1540] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.1540] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.1549] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1549] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.1550] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1550] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1551] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1551] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1551] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.1551] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.1552] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.1552] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.1553] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.1853] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.1854] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.1854] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.1856] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.1856] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.1859] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.1879] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1880] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.1880] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1880] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1881] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1881] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1881] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.1882] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.1891] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1891] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1893] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1893] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1893] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.1893] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.1902] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1902] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.1903] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1903] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1904] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.1904] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.1904] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.1904] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.1905] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.1905] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.1906] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.2193] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.2193] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.2194] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.2195] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.2196] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.2198] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.2213] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2213] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.2214] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2214] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2215] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2215] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2215] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.2216] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.2224] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2224] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2225] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2225] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2225] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.2226] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.2234] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2234] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.2234] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2234] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2235] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2235] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2235] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.2236] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.2236] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.2236] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.2237] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.2559] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.2560] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.2560] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.2561] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.2562] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.2564] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.2582] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2582] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.2583] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2583] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2584] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2584] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2584] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.2585] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.2597] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2597] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2599] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2599] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2599] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.2599] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.2608] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2608] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.2608] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2608] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2610] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2610] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2610] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.2610] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.2610] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.2611] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.2611] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.2890] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.2891] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.2891] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.2893] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.2893] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.2895] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.2915] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2915] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.2915] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2915] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2916] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2916] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2917] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.2917] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.2925] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2925] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2927] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2927] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2927] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.2927] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.2935] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2935] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.2936] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2936] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2937] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.2937] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.2937] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.2937] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.2938] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.2938] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.2939] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.3211] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.3212] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.3212] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.3213] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.3214] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.3216] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.3236] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3236] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.3236] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3237] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3238] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3238] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3238] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.3238] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.3247] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3247] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3248] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3248] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3249] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.3249] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.3257] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3257] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.3258] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3258] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3259] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3259] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3259] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.3259] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.3260] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.3260] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.3260] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.3568] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.3569] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.3569] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.3570] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.3571] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.3573] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.3592] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3592] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.3593] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3593] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3594] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3594] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3594] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.3594] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.3603] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3603] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3604] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3604] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3604] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.3604] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.3612] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3612] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.3613] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3613] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3614] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3614] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3614] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.3614] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.3615] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.3615] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.3616] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.3917] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.3918] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.3918] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.3919] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.3920] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.3922] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.3943] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3943] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.3944] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3944] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3945] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3945] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3945] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.3945] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.3954] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3954] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3955] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3955] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3955] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.3956] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.3963] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3963] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.3964] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3964] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3965] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.3965] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.3965] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.3965] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.3965] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.3966] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.3966] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.4233] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.4233] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.4233] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.4235] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.4235] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.4237] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.4257] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4257] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.4257] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.4257] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4258] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.4258] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4259] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.4259] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.4267] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.4267] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4268] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.4268] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4269] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.4269] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.4277] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4277] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.4277] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.4277] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4278] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.4278] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4279] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.4279] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.4279] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.4280] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.4280] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.4621] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.4621] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.4621] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.4623] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.4623] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.4626] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.4646] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4646] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.4647] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.4647] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4648] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.4648] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4648] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.4648] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.4657] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.4657] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4658] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.4658] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4658] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.4658] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.4667] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4667] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.4667] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.4667] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4669] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.4669] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.4669] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.4669] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.4669] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.4670] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.4670] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.5003] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.5004] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.5004] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.5006] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.5006] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.5009] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.5029] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5029] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.5030] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5030] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5031] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5031] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5031] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.5031] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.5040] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5040] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5041] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5041] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5041] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.5042] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.5050] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5050] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.5050] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5050] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5051] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5051] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5052] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.5052] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.5052] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.5052] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.5053] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.5357] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.5357] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.5358] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.5359] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.5360] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.5362] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.5382] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5382] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.5383] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5383] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5384] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5385] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5385] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.5385] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.5396] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5397] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5398] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5398] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5398] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.5398] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.5406] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5406] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.5407] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5407] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5408] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5408] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5409] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.5409] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.5409] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.5410] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.5410] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.5699] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.5699] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.5699] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.5700] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.5701] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.5704] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.5723] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5723] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.5723] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5723] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5725] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5725] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5725] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.5725] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.5737] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5737] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5739] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5739] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5739] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.5739] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.5748] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5748] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.5749] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5749] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5749] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.5750] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.5750] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.5750] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.5750] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.5751] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.5751] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.6021] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.6022] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.6022] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.6023] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.6024] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.6026] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.6046] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6046] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.6046] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6046] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6047] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6047] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6048] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.6048] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.6056] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6056] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6057] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6057] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6058] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.6058] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.6069] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6069] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.6069] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6069] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6070] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6070] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6070] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.6070] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.6071] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.6071] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.6072] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.6413] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.6414] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.6414] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.6415] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.6416] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.6418] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.6438] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6438] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.6438] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6438] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6439] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6439] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6439] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.6440] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.6448] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6448] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6448] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6449] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6449] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.6449] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.6457] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6457] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.6458] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6458] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6459] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6459] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6459] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.6459] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.6460] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.6460] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.6460] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.6750] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.6750] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.6751] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.6752] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.6752] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.6754] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.6775] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6775] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.6776] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6776] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6777] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6777] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6777] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x26.
+[12:50:13.6777] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.6787] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6787] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6788] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6788] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6788] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x27.
+[12:50:13.6788] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.6796] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6796] [WARNING] radio: Unhandled read from offset 0x410 (DeviceAddressMatchIndex).
+[12:50:13.6797] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6797] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6798] [WARNING] radio: Unhandled write to offset 0x114 (DeviceMatch), value 0x0.
+[12:50:13.6798] [WARNING] radio: Unhandled read from offset 0x114 (DeviceMatch).
+[12:50:13.6798] [WARNING] radio: Unhandled read from offset 0x640 (DeviceAddressMatchConfiguration).
+[12:50:13.6798] [WARNING] radio: Unhandled write to offset 0x640 (DeviceAddressMatchConfiguration), value 0x0.
+[12:50:13.6799] [WARNING] timer0: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.6799] [WARNING] timer1: Unhandled write to offset 0x10 (Shutdown), value 0x1.
+[12:50:13.6799] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.7081] [WARNING] radio: Unhandled write to offset 0x650. Unhandled bits: [0] when writing value 0x201. Tags: RU (0x1).
+[12:50:13.7081] [WARNING] radio: Unhandled write to offset 0x554 (DataWhiteningInitialValue), value 0x25.
+[12:50:13.7081] [WARNING] radio: Unhandled write to offset 0x518. Unhandled bits: [25] when writing value 0x2030025. Tags: WHITEEN (0x1).
+[12:50:13.7083] [WARNING] timer0: Unhandled write to offset 0x508 (BitMode), value 0x2.
+[12:50:13.7083] [WARNING] timer1: Unhandled write to offset 0x508 (BitMode), value 0x0.
+[12:50:13.7085] [WARNING] sysbus: [cpu: 0x1CA12] ReadDoubleWord from non existing peripheral at 0x10000130.
+[12:50:13.7120] [INFO] mahdrl-zephyr-sensor: Machine paused.
+[92mR[0m[92me[0m[92mn[0m[92mo[0m[92md[0m[92me[0m[92m [0m[92mi[0m[92ms[0m[92m [0m[92mq[0m[92mu[0m[92mi[0m[92mt[0m[92mt[0m[92mi[0m[92mn[0m[92mg[0m[92m[0m[92m
+[0m[92m[0m[0m[0m[12:50:13.7350] [INFO] mahdrl-zephyr-sensor: Disposed.

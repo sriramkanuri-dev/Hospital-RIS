@@ -1,0 +1,11 @@
+*** Booting Zephyr OS build v4.5.1 ***
+[00:00:00.000,549] [0m<inf> bt_hci_core: HW Platform: Nordic Semiconductor (0x0002)[0m
+[00:00:00.000,549] [0m<inf> bt_hci_core: HW Variant: nRF52x (0x0002)[0m
+[00:00:00.000,549] [0m<inf> bt_hci_core: Controller: Zephyr Bluetooth Controller (0x00) manufacturer 0x05f1 Version 4.5 Build 1[0m
+[00:00:00.000,671] [1;33m<wrn> bt_id: No static addresses stored in controller[0m
+[00:00:00.000,732] [0m<inf> bt_hci_core: HCI transport: Controller[0m
+[00:00:00.000,732] [0m<inf> bt_hci_core: Identity: R:FC:A3:F3:52:08:11[0m
+[00:00:00.000,732] [0m<inf> bt_hci_core: HCI: version 5.4 (0x0d) revision 0x0000, manufacturer 0x05f1[0m
+[00:00:00.000,732] [0m<inf> bt_hci_core: LMP: version 5.4 (0x0d) subver 0xffff[0m
+BOOT: MAHDRL V3 nRF52840 Zephyr BLE Sensor (payload=12B, tx=0dBm)
+V3_SENSOR: advertising (0dBm, 5Hz ICU cadence)

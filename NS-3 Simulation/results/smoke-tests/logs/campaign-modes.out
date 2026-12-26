@@ -1,0 +1,24 @@
+python-matched-seed1603 exit=0
+python-default-seed1603 exit=0
+ns3-reflected-seed1603 exit=0
+replay-recorded-seed1603 exit=0
+replay-new-seed1603 exit=0
+ns3-direct-seed1603 exit=0
+ns3-blocked-seed1603 exit=0
+ns3-combined-seed1603 exit=0
+ns3-wifi6-seed1603 exit=0
+python-mahdrl-seed2801 exit=0
+python-mahdrl-geometry-seed2801 exit=0
+python-aoi-seed2801 exit=0
+python-edf-seed2801 exit=0
+python-equal-seed2801 exit=0
+python-geometry-seed2801 exit=0
+closed-loop-heuristic-seed2701 exit=0
+closed-loop-heuristic-seed2702 exit=0
+closed-loop-heuristic-seed2703 exit=0
+closed-loop-fixed-seed2701 exit=0
+closed-loop-mahdrl-seed2801 exit=0
+dynamic-expand-shrink exit=0
+static-rejection exit=1
+{"exit_code": 0, "orphan_ns3_processes": 0, "epochs_completed": 50}
+CAMPAIGN_MODES_DONE

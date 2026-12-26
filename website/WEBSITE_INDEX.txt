@@ -1,0 +1,10 @@
+MAHDRL local website (index only; files stay where the package imports them)
+
+Launch:      scripts/start-mahdrl-web.sh      -> http://127.0.0.1:8510  (local only, not deployed)
+API:         wardrl/mahdrl/web_api.py         (FastAPI; endpoints read the frozen evidence and replay episodes
+                                               through wardrl.mahdrl with the frozen checkpoints)
+Front end:   wardrl/mahdrl/web/index.html, style.css, app.js
+Tests:       tests/test_mahdrl_web.py
+Screenshots: figures/fig16_website_playback.jpg, figures/fig17_website_validation_panel.jpg
+
+The files are not moved into website/ because web_api.py serves them from the package folder.

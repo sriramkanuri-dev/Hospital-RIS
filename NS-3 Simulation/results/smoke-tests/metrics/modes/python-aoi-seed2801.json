@@ -1,0 +1,32 @@
+{
+  "label": "python-aoi-seed2801",
+  "command": [
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/scripts/run.sh",
+    "--mode",
+    "python",
+    "--controller",
+    "aoi",
+    "--seed",
+    "2801",
+    "--duration",
+    "4",
+    "--output",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/smoke-tests/runs/modes/python-aoi-seed2801.json"
+  ],
+  "exit_code": 0,
+  "wall_s": 1.1492411520011956,
+  "cpu_user_s": 1.719136,
+  "cpu_system_s": 1.235654,
+  "cpu_total_s": 2.95479,
+  "mean_cpu_percent_one_core": 257.1079181122924,
+  "mean_cores_busy": 2.5710791811229243,
+  "logical_cpus": 16,
+  "peak_single_process_rss_mib": 48.046875,
+  "peak_sampled_tree_rss_mib": 47.796875,
+  "peak_sampled_cpu_percent_one_core": 720.6685645025955,
+  "max_processes": 1,
+  "sample_interval_s": 0.2,
+  "sample_count": 6,
+  "finished_at": "2026-12-12T07:30:43+0530",
+  "method": "os.wait4 rusage for CPU and single-process peak RSS; /proc sampling for tree RSS"
+}

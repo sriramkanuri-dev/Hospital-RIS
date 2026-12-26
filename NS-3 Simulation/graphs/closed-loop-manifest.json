@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/closed-loop-v4/heuristic-seed2701.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/closed-loop-v4/heuristic-seed2702.json",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/results/closed-loop-v4/heuristic-seed2703.json"
+  ],
+  "figures": [
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/graphs/closed-loop-pdr.png",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/graphs/closed-loop-aoi.png",
+    "/home/ideapad/Documents/CNNP/PROJECT/NS-3 Simulation/graphs/closed-loop-battery.png"
+  ],
+  "dpi": 300
+}
